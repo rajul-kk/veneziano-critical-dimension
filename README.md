@@ -95,3 +95,8 @@ for z*, θ* calibrated to the Planck 2018 mean cosmology.
 
 Data for `data/` (not in the repository): github.com/CobayaSampler `bao_data` (desi_bao_dr2) and `sn_data` (PantheonPlus as pp.dat/pp.cov, Union3,
 DESY5, DES-Dovekie).
+
+## Licence
+
+[BSD 3-Clause](LICENSE), except the titles and abstracts of other papers quoted in `independent/lit34/*.txt`, which belong to their
+authors.
