@@ -1,0 +1,24 @@
+=== INSPIRE CITING 2612.00152 (recid 2612.00152, total 0, showing >= 2024) ===
+=== INSPIRE CITING 2610.10712 (recid 2610.10712, total 16, showing >= 2024) ===
+=== INSPIRE CITING 2610.01101 (recid 2610.01101, total 1, showing >= 2024) ===
+=== INSPIRE CITING 2609.29919 (recid 2609.29919, total 1, showing >= 2024) ===
+=== INSPIRE CITING 2610.02124 (recid 2610.02124, total 1, showing >= 2024) ===
+=== INSPIRE CITING 2601.11705 (recid 2601.11705, total 19, showing >= 2024) ===
+  [2412.19879] (2024-12-27)
+=== INSPIRE CITING 2603.04485 (recid 2603.04485, total 42, showing >= 2024) ===
+=== INSPIRE CITING 1602.01674 (recid 1602.01674, total 10, showing >= 2024) ===
+=== INSPIRE CITING 2212.13998 (recid 2212.13998, total 42, showing >= 2024) ===
+  [2611.16141] (2026-11-12)
+  [2609.19175] (2026-09-15)
+  [3189614] (2026-08-04)
+  [2974146] (2025-09-18)
+  [2504.02592] (2025-04-03)
+  [2411.07852] (2024-11-12)
+  [2407.06009] (2024-07-08)
+=== INSPIRE CITING 1803.05452 (recid 1803.05452, total 10, showing >= 2024) ===
+=== INSPIRE CITING 2504.21676 (recid 2504.21676, total 2, showing >= 2024) ===
+=== INSPIRE CITING 1106.2645 (recid 1106.2645, total 0, showing >= 2024) ===
+INSPIRE citing failed for 1304.7267: IncompleteRead(385764 bytes read, 167994 more expected)
+INSPIRE lookup failed for 2302.04895: <urlopen error [Errno 11001] getaddrinfo failed>
+INSPIRE lookup failed for 2106.12600: <urlopen error [Errno 11001] getaddrinfo failed>
+INSPIRE lookup failed for 2609.25025: <urlopen error [Errno 11001] getaddrinfo failed>

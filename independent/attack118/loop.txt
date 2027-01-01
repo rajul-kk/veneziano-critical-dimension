@@ -1,0 +1,4 @@
+bosons only: t^-4 stripped growth exponent in 1/t, over pi: 0.9999999999999989 (1 = closed tachyon, 0 = massless)
+bosons minus fermions: 3.552713678800501e-15
+c(.5,.502) = 0.0021165247454010623  c(.498,.5) = 0.0020057165269353216
+identity for F: 7.062807495613573e-15  max w/(u^2/4) = 0.4932273339522301

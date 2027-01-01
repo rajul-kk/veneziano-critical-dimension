@@ -1,0 +1,192 @@
+part 0 of 192: all covered, depth 12, {"('r', 1.5708)": 2048, "('e', 1.8)": 145, "('e', 1.65)": 11, 'circle*': 2268}
+part 1 of 192: all covered, depth 13, {"('r', 1.8)": 1310, "('r', 1.5708)": 919, "('e', 1.35)": 48, "('e', 1.5)": 295, "('e', 1.95)": 69, "('e', 1.8)": 58, 'circle*': 458}
+part 2 of 192: all covered, depth 13, {"('r', 1.8)": 2104, "('e', 1.35)": 327, 'circle*': 182}
+part 3 of 192: all covered, depth 11, {"('r', 2.0)": 509, "('r', 1.8)": 1539, 'circle*': 136, "('e', 1.35)": 28}
+part 4 of 192: all covered, depth 11, {'void': 353, "('r', 1.8)": 486, "('r', 2.0)": 1066, 'circle*': 75}
+part 5 of 192: all covered, depth 9, {'void': 127, 'circle*': 4}
+part 6 of 192: all covered, depth 1, {'void': 2, 'circle*': 3}
+part 7 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 8 of 192: all covered, depth 12, {"('r', 1.5708)": 3072, "('e', 1.8)": 133, "('e', 1.65)": 9, 'circle*': 2087}
+part 9 of 192: all covered, depth 14, {"('r', 2.0)": 24, "('r', 1.8)": 2376, "('r', 1.5708)": 877, "('e', 1.5)": 306, "('e', 1.95)": 72, "('e', 1.8)": 48, 'circle*': 417}
+part 10 of 192: all covered, depth 14, {"('r', 2.0)": 3032, "('r', 1.8)": 1042, "('e', 1.35)": 239, "('e', 1.5)": 38, 'circle*': 168}
+part 11 of 192: all covered, depth 12, {"('r', 2.0)": 3072, 'circle*': 121, "('e', 1.5)": 5, "('e', 1.35)": 66}
+part 12 of 192: all covered, depth 12, {'void': 592, "('r', 2.0)": 1544, 'circle*': 73}
+part 13 of 192: all covered, depth 6, {'void': 9, 'circle*': 3}
+part 14 of 192: all covered, depth 1, {'void': 2, 'circle*': 3}
+part 15 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 16 of 192: all covered, depth 12, {"('r', 1.5708)": 4096, "('e', 1.8)": 125, "('e', 1.65)": 4, 'circle*': 1882}
+part 17 of 192: all covered, depth 12, {"('r', 2.0)": 1359, "('r', 1.8)": 1972, "('r', 1.5708)": 765, "('e', 1.5)": 217, "('e', 1.65)": 7, "('e', 1.95)": 54, "('e', 1.8)": 52, 'circle*': 377}
+part 18 of 192: all covered, depth 14, {"('r', 2.0)": 5334, "('e', 1.5)": 225, "('e', 1.35)": 58, 'circle*': 152}
+part 19 of 192: all covered, depth 12, {"('r', 2.0)": 4096, 'circle*': 104, "('e', 1.5)": 118, "('e', 1.35)": 11}
+part 20 of 192: all covered, depth 12, {'void': 856, "('r', 2.0)": 1121, 'circle*': 74}
+part 21 of 192: all covered, depth 3, {'void': 4, 'circle*': 4}
+part 22 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 23 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 24 of 192: all covered, depth 12, {"('r', 1.5708)": 4096, "('e', 1.8)": 117, 'circle*': 1621}
+part 25 of 192: all covered, depth 12, {"('r', 2.0)": 2824, "('r', 1.8)": 972, "('r', 1.5708)": 300, "('e', 1.5)": 146, "('e', 1.65)": 30, "('e', 1.95)": 39, "('e', 1.8)": 52, 'circle*': 338}
+part 26 of 192: all covered, depth 14, {"('r', 2.2)": 407, "('r', 2.0)": 4884, "('e', 1.5)": 252, 'circle*': 137}
+part 27 of 192: all covered, depth 14, {'void': 130, "('r', 2.0)": 1652, "('r', 2.2)": 3306, "('e', 1.5)": 128, 'circle*': 71}
+part 28 of 192: all covered, depth 12, {'void': 692, "('r', 2.0)": 158, 'circle*': 92, "('e', 1.5)": 2}
+part 29 of 192: all covered, depth 2, {'void': 2, 'circle*': 5}
+part 30 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 31 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 32 of 192: all covered, depth 13, {"('r', 1.8)": 343, "('r', 1.5708)": 5801, "('e', 1.8)": 103, 'circle*': 1268}
+part 33 of 192: all covered, depth 13, {"('r', 2.2)": 176, "('r', 2.0)": 4877, "('r', 1.8)": 1091, "('e', 1.5)": 119, "('e', 1.65)": 42, "('e', 1.95)": 40, "('e', 1.8)": 55, 'circle*': 300}
+part 34 of 192: all covered, depth 13, {"('r', 2.2)": 5405, "('r', 2.0)": 739, "('e', 1.5)": 256, 'circle*': 122}
+part 35 of 192: all covered, depth 15, {'void': 915, "('r', 2.2)": 5983, "('e', 1.5)": 128, 'circle*': 65}
+part 36 of 192: all covered, depth 10, {'void': 119, 'circle*': 80, "('e', 1.5)": 33}
+part 37 of 192: all covered, depth 5, {'void': 2, 'circle*': 10}
+part 38 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 39 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 40 of 192: all covered, depth 13, {"('r', 1.8)": 1391, "('r', 1.5708)": 6801, "('e', 1.8)": 90, "('e', 1.95)": 8, 'circle*': 1052}
+part 41 of 192: all covered, depth 13, {"('r', 2.2)": 3230, "('r', 2.0)": 4227, "('r', 1.8)": 735, "('e', 1.5)": 78, "('e', 1.65)": 72, "('e', 1.95)": 50, "('e', 1.8)": 56, 'circle*': 285}
+part 42 of 192: all covered, depth 13, {"('r', 2.2)": 8192, "('e', 1.5)": 256, 'circle*': 108}
+part 43 of 192: all covered, depth 13, {'void': 1486, "('r', 2.2)": 3353, "('e', 1.5)": 153, 'circle*': 65}
+part 44 of 192: all covered, depth 7, {'void': 4, 'circle*': 35, "('e', 1.65)": 39, "('e', 1.5)": 40}
+part 45 of 192: all covered, depth 5, {'void': 1, 'circle*': 19}
+part 46 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 47 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 48 of 192: all covered, depth 13, {"('r', 2.0)": 223, "('r', 1.8)": 2200, "('r', 1.5708)": 5769, "('e', 1.8)": 52, "('e', 1.95)": 52, 'circle*': 534}
+part 49 of 192: all covered, depth 13, {"('r', 2.2)": 6021, "('r', 2.0)": 2124, "('r', 1.8)": 47, "('e', 1.65)": 95, "('e', 1.5)": 41, "('e', 1.95)": 61, "('e', 1.8)": 59, 'circle*': 155}
+part 50 of 192: all covered, depth 13, {'void': 126, "('r', 2.2)": 8066, "('e', 1.5)": 241, "('e', 1.65)": 15, 'circle*': 55}
+part 51 of 192: all covered, depth 13, {'void': 1299, "('r', 2.2)": 719, "('e', 1.65)": 24, "('e', 1.5)": 164, 'circle*': 33}
+part 52 of 192: all covered, depth 7, {'void': 2, "('e', 1.65)": 103, 'circle*': 8}
+part 53 of 192: all covered, depth 6, {'void': 1, 'circle*': 38, "('e', 1.65)": 9}
+part 54 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 55 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 56 of 192: all covered, depth 14, {"('r', 2.0)": 1939, "('r', 1.8)": 3357, "('r', 1.5708)": 6992, "('e', 1.95)": 74, "('e', 1.8)": 18, 'circle*': 512}
+part 57 of 192: all covered, depth 14, {"('r', 2.2)": 10186, "('r', 2.0)": 2102, "('e', 1.65)": 96, "('e', 1.5)": 34, "('e', 1.95)": 67, "('e', 1.8)": 57, 'circle*': 155}
+part 58 of 192: all covered, depth 14, {'void': 1703, "('r', 2.2)": 8258, "('e', 1.5)": 186, "('e', 1.65)": 70, 'circle*': 49}
+part 59 of 192: all covered, depth 11, {'void': 96, "('e', 1.65)": 97, "('e', 1.5)": 63, 'circle*': 33}
+part 60 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 91, 'circle*': 4}
+part 61 of 192: all covered, depth 6, {'void': 1, 'circle*': 35, "('e', 1.65)": 29}
+part 62 of 192: all covered, depth 3, {'void': 1, 'circle*': 6}
+part 63 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 64 of 192: all covered, depth 14, {"('r', 2.0)": 4636, "('r', 1.8)": 4211, "('r', 1.5708)": 7537, "('e', 1.95)": 88, "('e', 1.8)": 5, 'circle*': 487}
+part 65 of 192: all covered, depth 14, {"('r', 2.2)": 15215, "('r', 2.0)": 1169, "('e', 1.65)": 92, "('e', 1.5)": 34, "('e', 1.95)": 86, "('e', 1.8)": 41, 'circle*': 154}
+part 66 of 192: all covered, depth 14, {'void': 2597, "('r', 2.2)": 4930, "('e', 1.65)": 239, "('e', 1.5)": 17, 'circle*': 46}
+part 67 of 192: all covered, depth 8, {'void': 3, "('e', 1.65)": 141, 'circle*': 30}
+part 68 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 67, 'circle*': 2}
+part 69 of 192: all covered, depth 6, {'void': 1, 'circle*': 15, "('e', 1.8)": 26, "('e', 1.65)": 25}
+part 70 of 192: all covered, depth 6, {'void': 1, 'circle*': 23}
+part 71 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 72 of 192: all covered, depth 15, {"('r', 2.2)": 2062, "('r', 2.0)": 8621, "('r', 1.8)": 5463, "('r', 1.5708)": 8430, "('e', 1.95)": 87, 'circle*': 462}
+part 73 of 192: all covered, depth 15, {'void': 2272, "('r', 2.2)": 19947, "('e', 1.65)": 92, "('e', 1.5)": 30, "('e', 1.95)": 96, "('e', 1.8)": 20, 'circle*': 152}
+part 74 of 192: all covered, depth 14, {'void': 1017, "('r', 2.2)": 132, "('e', 1.65)": 212, 'circle*': 45}
+part 75 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 118, 'circle*': 28}
+part 76 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 6, "('e', 1.65)": 58, 'circle*': 2}
+part 77 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 63, "('e', 1.65)": 1, 'circle*': 2}
+part 78 of 192: all covered, depth 6, {'void': 1, 'circle*': 35, "('e', 1.8)": 12}
+part 79 of 192: all covered, depth 0, {'void': 1, 'circle*': 3}
+part 80 of 192: all covered, depth 15, {"('r', 2.2)": 7891, "('r', 2.0)": 10416, "('r', 1.8)": 6014, "('r', 1.5708)": 8447, "('e', 1.95)": 87, 'circle*': 436}
+part 81 of 192: all covered, depth 15, {'void': 4757, "('r', 2.2)": 11939, "('e', 1.65)": 91, "('e', 1.5)": 26, "('e', 1.95)": 103, "('e', 1.8)": 5, 'circle*': 150}
+part 82 of 192: all covered, depth 8, {'void': 3, "('e', 1.65)": 194, 'circle*': 46}
+part 83 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 107, 'circle*': 26}
+part 84 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 32, "('e', 1.65)": 32, 'circle*': 2}
+part 85 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 64, 'circle*': 2}
+part 86 of 192: all covered, depth 6, {'void': 1, 'circle*': 29, "('e', 1.8)": 37}
+part 87 of 192: all covered, depth 6, {'void': 1, 'circle*': 10}
+part 88 of 192: all covered, depth 16, {'void': 4727, "('r', 2.2)": 10040, "('r', 2.0)": 12335, "('r', 1.8)": 6609, "('r', 1.5708)": 8653, "('e', 1.95)": 87, 'circle*': 411}
+part 89 of 192: all covered, depth 15, {'void': 1238, "('r', 2.2)": 282, "('e', 1.65)": 77, "('e', 1.5)": 19, "('e', 1.95)": 88, 'circle*': 149}
+part 90 of 192: all covered, depth 8, {'void': 1, "('e', 1.65)": 148, 'circle*': 46}
+part 91 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 82, 'circle*': 23}
+part 92 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 55, "('e', 1.65)": 9, 'circle*': 2}
+part 93 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 64, 'circle*': 2}
+part 94 of 192: all covered, depth 6, {'void': 1, "('e', 1.95)": 37, 'circle*': 5, "('e', 1.8)": 24}
+part 95 of 192: all covered, depth 6, {'void': 1, 'circle*': 35, "('e', 1.95)": 3}
+part 96 of 192: all covered, depth 18, {'void': 14962, "('r', 2.0)": 12991, "('r', 1.8)": 15811, "('r', 1.5708)": 29845, "('e', 1.95)": 83, 'circle*': 384}
+part 97 of 192: all covered, depth 8, {'void': 1, "('e', 1.8)": 1, "('e', 1.65)": 58, "('e', 1.5)": 18, "('e', 1.95)": 74, 'circle*': 147}
+part 98 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 127, "('e', 1.8)": 1, 'circle*': 47}
+part 99 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 13, "('e', 1.65)": 64, 'circle*': 18}
+part 100 of 192: all covered, depth 6, {'void': 1, "('e', 1.8)": 64, 'circle*': 2}
+part 101 of 192: all covered, depth 6, {'void': 1, "('e', 1.95)": 7, "('e', 1.8)": 57, 'circle*': 2}
+part 102 of 192: all covered, depth 6, {'void': 1, "('e', 1.95)": 64, 'circle*': 2}
+part 103 of 192: all covered, depth 6, {'void': 40, 'circle*': 4, "('e', 1.95)": 21}
+part 104 of 192: all covered, depth 19, {'void': 1616, "('r', 1.5708)": 7703, "('e', 1.95)": 53, "('e', 2.1)": 75, 'circle*': 344}
+part 105 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 2, "('e', 1.65)": 40, "('e', 1.5)": 10, "('e', 1.95)": 76, 'circle*': 146}
+part 106 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 113, "('e', 1.8)": 15, 'circle*': 47}
+part 107 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 67, "('e', 1.65)": 61, 'circle*': 17}
+part 108 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 128, 'circle*': 2}
+part 109 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 68, "('e', 1.8)": 60, 'circle*': 2}
+part 110 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 128, 'circle*': 2}
+part 111 of 192: all covered, depth 7, {'void': 81, "('e', 1.95)": 15, 'circle*': 2}
+part 112 of 192: all covered, depth 19, {'void': 334, "('r', 1.5708)": 2604, "('e', 1.95)": 34, "('e', 2.1)": 94, 'circle*': 256}
+part 113 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 40, "('e', 1.5)": 4, "('e', 2.1)": 6, "('e', 1.95)": 78, 'circle*': 148}
+part 114 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 47, "('e', 1.65)": 81, 'circle*': 48}
+part 115 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 115, "('e', 1.65)": 13, 'circle*': 16}
+part 116 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 128, 'circle*': 2}
+part 117 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 115, "('e', 1.8)": 13, 'circle*': 2}
+part 118 of 192: all covered, depth 7, {'void': 10, "('e', 1.95)": 119, 'circle*': 2}
+part 119 of 192: all covered, depth 7, {'void': 69, 'circle*': 2}
+part 120 of 192: all covered, depth 20, {'void': 215, "('r', 1.5708)": 2122, "('e', 1.95)": 23, "('e', 2.1)": 105, 'circle*': 180}
+part 121 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 37, "('e', 2.1)": 12, "('e', 1.95)": 79, 'circle*': 151}
+part 122 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 126, "('e', 1.65)": 2, 'circle*': 48}
+part 123 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 128, 'circle*': 13}
+part 124 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 31, "('e', 1.8)": 97, 'circle*': 2}
+part 125 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 128, 'circle*': 2}
+part 126 of 192: all covered, depth 7, {'void': 34, "('e', 1.95)": 95, 'circle*': 2}
+part 127 of 192: all covered, depth 7, {'void': 42, 'circle*': 2}
+part 128 of 192: all covered, depth 21, {'void': 105, "('r', 1.5708)": 1171, "('e', 1.95)": 14, "('e', 2.1)": 114, 'circle*': 176}
+part 129 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 34, "('e', 2.1)": 14, "('e', 1.95)": 80, 'circle*': 151}
+part 130 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 125, "('e', 1.65)": 3, 'circle*': 51}
+part 131 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 128, 'circle*': 12}
+part 132 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 71, "('e', 1.8)": 57, 'circle*': 2}
+part 133 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 128, 'circle*': 2}
+part 134 of 192: all covered, depth 7, {'void': 58, "('e', 1.95)": 71, 'circle*': 2}
+part 135 of 192: all covered, depth 7, {'void': 15, 'circle*': 2}
+part 136 of 192: all covered, depth 21, {'void': 95, "('r', 1.5708)": 968, "('e', 1.95)": 7, "('e', 2.1)": 121, 'circle*': 177}
+part 137 of 192: all covered, depth 7, {'void': 1, "('e', 1.65)": 30, "('e', 2.1)": 16, "('e', 1.95)": 82, 'circle*': 145}
+part 138 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 123, "('e', 1.65)": 5, 'circle*': 58}
+part 139 of 192: all covered, depth 7, {'void': 1, "('e', 1.8)": 128, 'circle*': 13}
+part 140 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 111, "('e', 1.8)": 17, 'circle*': 2}
+part 141 of 192: all covered, depth 7, {'void': 1, "('e', 1.95)": 128, 'circle*': 2}
+part 142 of 192: all covered, depth 7, {'void': 64, "('e', 1.95)": 47, 'circle*': 2}
+part 143 of 192: all covered, depth 4, {'void': 8, 'circle*': 2}
+part 144 of 192: all covered, depth 22, {'void': 75, "('r', 1.5708)": 821, "('e', 2.1)": 255, "('e', 1.95)": 1, 'circle*': 201}
+part 145 of 192: all covered, depth 8, {'void': 1, "('e', 1.65)": 46, "('e', 2.1)": 44, "('e', 1.95)": 166, 'circle*': 205}
+part 146 of 192: all covered, depth 8, {'void': 1, "('e', 1.8)": 241, "('e', 1.65)": 15, 'circle*': 76}
+part 147 of 192: all covered, depth 8, {'void': 1, "('e', 1.95)": 52, "('e', 1.8)": 204, 'circle*': 13}
+part 148 of 192: all covered, depth 8, {'void': 1, "('e', 1.95)": 256, 'circle*': 2}
+part 149 of 192: all covered, depth 8, {'void': 1, "('e', 2.1)": 101, "('e', 1.95)": 155, 'circle*': 2}
+part 150 of 192: all covered, depth 8, {'void': 118, "('e', 1.95)": 28, "('e', 2.1)": 13, 'circle*': 2}
+part 151 of 192: all covered, depth 3, {'void': 5, 'circle*': 2}
+part 152 of 192: all covered, depth 23, {'void': 67, "('r', 1.5708)": 702, "('e', 2.1)": 1024, 'circle*': 281}
+part 153 of 192: all covered, depth 10, {'void': 1, "('e', 1.65)": 64, "('e', 2.1)": 344, "('e', 1.95)": 616, 'circle*': 475}
+part 154 of 192: all covered, depth 10, {'void': 1, "('e', 1.8)": 940, "('e', 1.65)": 84, 'circle*': 110}
+part 155 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 662, "('e', 1.8)": 362, 'circle*': 20}
+part 156 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 1024, 'circle*': 2}
+part 157 of 192: all covered, depth 10, {'void': 200, "('e', 2.1)": 540, "('e', 1.95)": 250, 'circle*': 2}
+part 158 of 192: all covered, depth 10, {'void': 113, 'circle*': 2}
+part 159 of 192: all covered, depth 2, {'void': 4, 'circle*': 2}
+part 160 of 192: all covered, depth 23, {'void': 58, "('r', 1.5708)": 502, "('e', 2.1)": 1024, 'circle*': 355, "('e', 1.8)": 3}
+part 161 of 192: all covered, depth 10, {'void': 1, "('e', 2.1)": 469, "('e', 1.65)": 11, "('e', 1.95)": 583, 'circle*': 522, "('e', 1.35)": 4, "('e', 1.5)": 80, "('e', 1.8)": 17}
+part 162 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 552, "('e', 1.8)": 362, "('e', 1.65)": 106, "('e', 2.1)": 4, 'circle*': 148}
+part 163 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 1024, 'circle*': 23}
+part 164 of 192: all covered, depth 10, {'void': 1, "('e', 2.1)": 125, "('e', 1.95)": 899, 'circle*': 2}
+part 165 of 192: all covered, depth 10, {'void': 246, "('e', 2.1)": 595, "('e', 1.95)": 5, 'circle*': 2}
+part 166 of 192: all covered, depth 8, {'void': 53, 'circle*': 2}
+part 167 of 192: all covered, depth 1, {'void': 3, 'circle*': 2}
+part 168 of 192: all covered, depth 24, {'void': 57, "('r', 1.5708)": 508, "('e', 2.1)": 1024, "('e', 1.8)": 134, 'circle*': 232, "('e', 1.65)": 1}
+part 169 of 192: all covered, depth 10, {'void': 1, "('e', 2.1)": 604, "('e', 1.95)": 560, "('e', 1.35)": 145, 'circle*': 113, "('e', 1.5)": 278, "('e', 1.8)": 87}
+part 170 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 518, "('e', 1.8)": 366, "('e', 1.65)": 80, "('e', 2.1)": 60, 'circle*': 259, "('e', 1.35)": 9}
+part 171 of 192: all covered, depth 10, {'void': 1, "('e', 1.95)": 1024, 'circle*': 27}
+part 172 of 192: all covered, depth 10, {'void': 1, "('e', 2.1)": 507, "('e', 1.95)": 517, 'circle*': 3}
+part 173 of 192: all covered, depth 10, {'void': 276, "('e', 2.1)": 402, 'circle*': 2}
+part 174 of 192: all covered, depth 5, {'void': 9, 'circle*': 2}
+part 175 of 192: all covered, depth 1, {'void': 3, 'circle*': 2}
+part 176 of 192: all covered, depth 25, {'void': 51, "('r', 1.5708)": 426, "('e', 2.1)": 1536, "('e', 1.8)": 164, 'circle*': 85, "('e', 1.65)": 11}
+part 177 of 192: all covered, depth 11, {'void': 1, "('e', 2.1)": 1370, "('e', 1.95)": 275, "('e', 1.35)": 159, "('e', 1.5)": 200, "('e', 1.8)": 88, 'circle*': 34}
+part 178 of 192: all covered, depth 11, {'void': 1, "('e', 1.95)": 708, "('e', 1.8)": 560, "('e', 1.65)": 47, "('e', 2.1)": 221, 'circle*': 135, "('e', 1.35)": 162}
+part 179 of 192: all covered, depth 11, {'void': 1, "('e', 2.1)": 82, "('e', 1.95)": 1454, 'circle*': 40}
+part 180 of 192: all covered, depth 11, {'void': 1, "('e', 2.1)": 1441, "('e', 1.95)": 95, 'circle*': 4}
+part 181 of 192: all covered, depth 11, {'void': 349, "('e', 2.1)": 265, 'circle*': 2}
+part 182 of 192: all covered, depth 3, {'void': 5, 'circle*': 2}
+part 183 of 192: all covered, depth 1, {'void': 3, 'circle*': 2}
+part 184 of 192: all covered, depth 26, {'void': 52, "('r', 1.5708)": 1443, "('e', 2.1)": 1014, "('e', 2.4)": 10, "('e', 1.8)": 150, 'circle*': 68, "('e', 1.65)": 14}
+part 185 of 192: all covered, depth 11, {'void': 1, "('r', 1.8)": 320, "('e', 2.1)": 1024, "('r', 1.5708)": 704, "('e', 1.35)": 114, "('e', 1.5)": 238, "('e', 1.95)": 72, "('e', 1.8)": 81, 'circle*': 32}
+part 186 of 192: all covered, depth 11, {'void': 1, "('r', 1.8)": 1024, "('e', 1.95)": 439, "('e', 1.8)": 377, "('e', 2.1)": 206, "('e', 1.65)": 2, 'circle*': 38, "('e', 1.35)": 264}
+part 187 of 192: all covered, depth 11, {'void': 1, "('r', 1.8)": 1024, "('e', 2.1)": 446, "('e', 1.95)": 578, 'circle*': 63}
+part 188 of 192: all covered, depth 11, {'void': 79, "('e', 2.1)": 1024, "('r', 1.5708)": 39, "('r', 1.8)": 907, 'circle*': 7}
+part 189 of 192: all covered, depth 11, {'void': 422, "('e', 2.1)": 35, 'circle*': 2}
+part 190 of 192: all covered, depth 2, {'void': 4, 'circle*': 2}
+part 191 of 192: all covered, depth 0, {'void': 2, 'circle*': 2}

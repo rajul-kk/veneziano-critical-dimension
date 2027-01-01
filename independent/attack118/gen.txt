@@ -1,0 +1,8 @@
+level 1, up to 3 gluons, 30 vectors, Fock dim 24: |eigenvalues| around the expected rank 7
+   [4.78024966 3.83216408 3.08654497] | [ 3.41119497e-15 -2.75972745e-15 -2.58791806e-15]  negative above 1e-7: 0
+level 2, up to 3 gluons, 70 vectors, Fock dim 116: |eigenvalues| around the expected rank 24
+   [0.7916913  0.7390626  0.32797989] | [ 9.66718985e-15 -8.71089129e-15  8.46819726e-15]  negative above 1e-7: 0
+level 3, up to 3 gluons, 110 vectors, Fock dim 440: |eigenvalues| around the expected rank 68
+   [2.18733437e-02 1.64281641e-02 1.27300979e-14] | [ 1.15326053e-14  9.10782468e-15 -9.02701600e-15]  negative above 1e-7: 0
+level 3, up to 4 gluons, 90 vectors, Fock dim 440: |eigenvalues| around the expected rank 68
+   [0.03841669 0.02976394 0.02309165] | [ 7.44684033e-15  5.79253820e-15 -5.39730504e-15]  negative above 1e-7: 0

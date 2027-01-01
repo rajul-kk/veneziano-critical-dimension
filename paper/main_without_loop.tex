@@ -1,0 +1,1197 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amssymb,booktabs,enumitem,microtype,cite}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\YM}{\mathrm{YM}}
+\newcommand{\str}{\mathrm{str}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\hyp}[1]{\textup{(#1)}}
+
+\title[Uniqueness of gluon trees]{Yang--Mills theory and the open superstring\\ from conditions on gluon amplitudes}
+\author{[Author]}
+\address{[Affiliation]}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Which properties of gluon scattering single out string theory? We give two answers at tree level, in ten dimensions and for any number of gluons. Insert one gluon in every possible place in an ordering of the others. In Yang--Mills theory and in the open superstring the resulting amplitudes obey two linear relations. Our first theorem assumes that there are exactly two such relations, whose coefficients are unknown functions of the momentum invariants, subject to regularity and to one rule for all labels. Together with standard conditions on poles, the absence of tachyons, and a bound on the growth at large complex momenta, this leaves only the amplitudes of Yang--Mills theory and those of the open superstring. The string monodromy relations, the equal spacing of the levels and the single scale $\alpha'$ are conclusions, and neither supersymmetry nor positivity is used. Our second theorem does not assume the relations for every number of legs. It derives them, and with them the superstring amplitudes, from the relation of four gluons, a high-energy condition on other trees with four legs, factorisation on massive states of positive norm without tachyons, and falling Regge behaviour. Several algebraic steps of the proofs are checked in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Tree amplitudes of open strings are very special functions, and it is natural to ask which of their properties determine them. With four external particles this question has been studied for a long time, but for an arbitrary number much less is known. An answer tells us how much of string theory is forced by the properties of its scattering amplitudes alone. In this paper we study gluons, and give conditions that do not mention a worldsheet and whose only solutions, for any number of gluons, are Yang--Mills theory and the open superstring.
+
+\subsection*{The first result: counting relations}
+Fix an ordering of gluons $2,3,\dots,n$ and insert gluon $1$ in each of the $n-1$ possible places, which we call slots. The $n-1$ amplitudes obtained in this way are not independent. In Yang--Mills theory they obey two linear relations, $U(1)$ decoupling \cite{Kleiss:1988ne} and the fundamental Bern--Carrasco--Johansson (BCJ) relation \cite{Bern:2008qj,Feng:2010my}. In the open string they also obey two, the real and imaginary parts of the monodromy relation \cite{Plahte:1970wy,Bjerrum-Bohr:2009ulz,Stieberger:2009hq}. The coefficients differ between the two theories, but the number of relations is the same. We take this number as our starting point and leave the coefficients open.
+
+Precisely, we make three assumptions, which are stated in full in Section~\ref{sec:setting}:
+\begin{itemize}
+\item the \emph{counting rule} \hyp{R}: there are exactly two relations for every $n$, with coefficients that are functions of the invariants $s_{ij}$, regular where two channels meet, and given by one rule for all labels;
+\item the \emph{pole condition} \hyp{P}: the poles are simple and planar, there are no tachyons, and the massless poles come from gluon exchange with the Yang--Mills vertex;
+\item the \emph{growth condition} \hyp{G}: under complexified boosts of two neighbouring legs the amplitudes grow more slowly than for the exchange of spin two.
+\end{itemize}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $A_n$, $n\ge3$, be colour-ordered tree amplitudes of gluons in $D=10$ that obey hypotheses \hyp{R}, \hyp{P}, \hyp{G} and reflection, stated in Section~\ref{sec:setting}. Then exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A_n=A_n^{\YM}$ for all $n$.
+\item There is one $\alpha'>0$ such that for all $n$
+\[
+A_n(\sigma)=\sum_{\rho}F_n(\sigma,\rho)\,A_n^{\YM}(\rho),
+\]
+where $\sigma$ and $\rho$ run over a basis of $(n-3)!$ orderings (the other orderings follow from the relations) and $F_n=F_n(\alpha')$ is the matrix of disk integrals of the open superstring, that is \eqref{eq:F} with every $s_{ij}$ replaced by $\alpha's_{ij}$. The massive poles lie at $M^2=k/\alpha'$, $k=1,2,\dots$.
+\end{enumerate}
+\end{theorem}
+
+The product $F\,A^{\YM}$, in which $A^{\YM}$ is the vector of Yang--Mills amplitudes in a basis of orderings, is the tree amplitude of the open superstring. This is the result of Mafra, Schlotterer and Stieberger \cite{Mafra:2011nv,Mafra:2011nw}, reviewed in \cite{Mafra:2022wml}. Our proof uses the matrix $F$ but not its derivation.
+
+The proof has two parts. In the first we show that the counting rule determines its own coefficients (Theorem~\ref{thm:phases}). Up to a change of basis they are $\cos\kappa\Sigma_k$ and $\sin(\kappa\Sigma_k)/\kappa$, where $\Sigma_k$ is the sum of the $s_{1j}$ over the legs before slot $k$, and the constant $\kappa^2$ is the same for all $n$. When $\kappa^2>0$ these are the string monodromy relations with $\alpha'=\kappa/\pi$, and when $\kappa=0$ they are the relations of field theory. All other values of $\kappa^2$ are excluded by the amplitude of four gluons. In the second part we show that, once the relations are known, the amplitudes are unique. This step holds in lower dimensions too, and we state it separately.
+
+\begin{theorem}\label{thm:unique}
+Let $4\le D\le10$, and let $A_n$, $n\ge3$, be colour-ordered tree amplitudes of gluons that obey \hyp{P}, \hyp{G} and, for all $n$, the string monodromy relations with one $\alpha'>0$,
+\begin{equation}\label{eq:mono}
+\sum_{k=1}^{n-1}e^{\pm i\pi\alpha'\Sigma_k}\,A_n(1\text{ in slot }k)=0\qquad\text{for both signs},
+\end{equation}
+and the same with any leg in place of $1$ and any ordering of the others. Then $A_n=F_n(\alpha')\,A_n^{\YM}$ for all $n$.
+\end{theorem}
+The field-theory relations are the limit $\alpha'\to0$ of \eqref{eq:mono}: $\sum_kA_n(1\text{ in slot }k)=0$ and $\sum_k\Sigma_kA_n(1\text{ in slot }k)=0$, again for every leg and every ordering. The proof does not use the bound $D\le10$, which is the range in which $F\,A^{\YM}$ is the amplitude of a superstring reduced to $D$ dimensions.
+
+The idea is to write $A=FB$ and to show that $B$ is the Yang--Mills amplitude. By construction $B$ obeys the relations of field theory. It has no massive poles, for the following reason. The determinant of $F$ is a product of Gamma functions whose zeros sit only at tachyonic positions, so for each massive channel we can choose a basis of orderings in which $\det F$ is finite and non-zero there; planarity and the absence of tachyons then remove the pole. The massless poles of $B$ are those of Yang--Mills theory, and so the difference $\Delta=B-A^{\YM}$ has no poles at all. Finally, the growth condition and the BCJ relations together make $\Delta$ invariant under separate rotations of pairs of legs, which is impossible unless $\Delta=0$. The equal spacing of the string levels is never put in; it comes out through $F$.
+
+\subsection*{The second result: relations from four legs}
+The counting rule is a condition for every $n$. One would like to assume less about large $n$, and our second theorem does this at the price of conditions of a different kind. Besides gluons it involves the massive states that gluons can make by repeated scattering, which we call the tower. Its hypotheses are stated in Section~\ref{sec:tower}.
+
+\begin{theorem}[Second main theorem]\label{thm:second}
+Let $D=10$, and let the trees of the tower of the gluon obey the hypotheses of Section~\ref{sec:tower}: factorisation on states of positive norm without tachyons \hyp{U}, the exchange relation of four gluons with some $\alpha'>0$ \hyp{E}, the condition on the crossing time for two gluons and two states of the tower \hyp{C}, and falling Regge behaviour for every $n$ \hyp{H}. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\alpha'M^2$ is an integer for every state of the tower, and the string monodromy relations \eqref{eq:mono} hold for every $n$, with leg $1$ a gluon and any states of the tower as the other legs.
+\item The gluon trees are $A_n=F_n(\alpha')\,A_n^{\YM}$ for all $n$.
+\end{enumerate}
+The open superstring obeys the hypotheses.
+\end{theorem}
+Neither the counting rule nor the growth condition \hyp{G} is assumed here. Above four legs we use only factorisation and falling Regge behaviour, and no relation between orderings. We do not prescribe the rate of the falloff or its phase, except that in part (ii) the Regge intercept for gluon trees must be below two.
+
+To see how this works, let $W_n$ be the left side of \eqref{eq:mono}. Each residue of $W_n$ is a sum of products of a smaller $W_m$ and a tree. So if all smaller $W_m$ vanish, $W_n$ has no poles. For $n\ge5$ we can boost two neighbouring legs while gluon $1$ stays at rest, and then the coefficients in $W_n$ are constant. A function of finite order that has no poles and falls in almost all directions is zero, so $W_n=0$. For $n=4$ no such boost exists, and this is where the condition on the crossing time enters. Once the relations are known, part (ii) follows from the proof of Theorem~\ref{thm:unique}, with \hyp{H} in place of \hyp{G}.
+
+\subsection*{How much is assumed}
+The assumptions are strong, and the theorems should be read with the following in mind.
+
+In Theorem~\ref{thm:main} the strongest input is the counting rule. It is imposed for all $n$ and can be thought of as ``monodromy with unknown phases''. We do not derive it from unitarity or locality, and at a given number of legs it does not follow from the condition of minimal rank used in earlier bootstraps, that the orderings span at most $(n-3)!$ dimensions (Section~\ref{sec:rank}). Next in strength come planarity and the absence of tachyons, which together remove the massive poles of $B$. That gluons are the only massless particles exchanged, and that the cubic vertex has no $F^3$ term, are also inputs. Section~\ref{sec:planar} shows that for massive poles, outside the field-theory case, planarity can be replaced by finite spin at each mass. Simplicity of the massive poles is not used in the proof, and that they lie at real masses is used only in Proposition~\ref{prop:real}.
+
+The growth condition in Theorems~\ref{thm:main} and \ref{thm:unique} concerns the analytically continued amplitude. It bounds the growth at complex values of the boost parameter and not only along the real axis, which at four gluons cannot be left out (Section~\ref{sec:rank}), and for $n\ge5$ it refers to a region of momenta that contains no real Lorentzian points. Unitarity is used only through factorisation on massless poles. The dimension $D=10$ is assumed and not derived; the proof of Theorem~\ref{thm:main} also needs the invariants of six gluons to be independent, which fails in $D=4$. Gauge invariance, cyclicity, reflection and the normalisation of $A_3$ are assumed as usual.
+
+Theorem~\ref{thm:second} trades the counting rule for assumptions that are in part stronger. It uses factorisation on massive states of positive norm, and falling Regge behaviour under complexified boosts, for trees with any number of legs, massive ones included. The boosts with a leg at rest need a metric with more than one time direction. The condition on the crossing time involves only four legs, but it is imposed for all states of the tower, and given the other hypotheses it is equivalent to the string relations for these trees. The scale $\alpha'$ enters through the relation of four gluons. Yang--Mills theory does not obey the hypotheses, since its trees do not fall, so for given $\alpha'$ the superstring is the only solution for the gluon trees. We do not show that the trees with massive legs are unique.
+
+\subsection*{Relation to earlier work}
+Boels and Hansen \cite{Boels:2014dka} argued that the tree-level string S-matrix can be obtained from target-space properties, with monodromy relations and shifts of Britto--Cachazo--Feng--Witten type as the main inputs. Theorem~\ref{thm:unique} can be read as a proof, for gluons and all $n$, of a statement in the spirit of that programme. They also ask whether the monodromy relations themselves could be derived from shifts of non-adjacent legs, and hope to remove them from the input. Theorem~\ref{thm:second} goes in this direction: it derives them for all $n$ from factorisation, falloff and four-point input. In field theory the BCJ relations were derived by induction on $n$ from factorisation and large shifts in \cite{Feng:2010my}; our induction for $n\ge5$ is similar, but keeps leg $1$ at rest.
+
+For the string, Boels, Marmiroli and Obers \cite{Boels:2010bv} studied large shifts of disk amplitudes, including the exponential suppression of non-adjacent shifts, and noted that recursion determines all trees from those with three legs, at least in principle. There the suppression follows from monodromy; here we use it at four points in the other direction. For four gluons Wan, Wang and Zhou \cite{Wan:2026zss} impose this suppression near the forward direction. When a bound on a Wilson coefficient is saturated, they obtain the four-gluon relation by cancelling the poles of a combination of the three orderings and showing that the entire remainder vanishes. Step~2 of our proof of Lemma~\ref{lem:four} is the same argument, applied to two gluons and two states of the tower. In their work saturation supplies the integer levels and the parity of the residues; here \hyp{E} and the induction along the tower do. What we add is the passage to the whole tower and to all $n$. Barreiro and Medina \cite{Barreiro:2013dpa} derive gluon disk amplitudes, explicitly for five, six and seven legs, from a revisited S-matrix approach. For case (i) of Theorem~\ref{thm:main} the natural comparison is \cite{Arkani-Hamed:2016rak}, where Yang--Mills trees are fixed by gauge invariance, locality and minimal power counting.
+
+That string monodromy can emerge from weaker assumptions was found by Chen, Elvang and Herderschee \cite{Chen:2022shl,Chen:2023dcx}, following the Kawai--Lewellen--Tye (KLT) bootstrap \cite{Chi:2021mio}. In effective field theories of bi-adjoint scalars, where amplitudes carry two colour orderings, one can impose the field-theory relations on the first ordering, or ask for a self-consistent double-copy map at six points. The second ordering must then obey string monodromy or the field-theory relations. In four-dimensional maximally supersymmetric gauge theory, four-point monodromy and a differential equation for its kernel follow to all orders from six-point consistency with a parity condition \cite{Sheng:2026gxf}; see also \cite{Huang:2026ghg,Elvang:2026pmc}. The differential equation $\varphi''=-\kappa^2\varphi$ in Step 6 of our proof of Theorem~\ref{thm:phases} is of the same type. The difference is that we start from the counting rule, need no supersymmetry, and obtain the relations for all $n$. In the same four-dimensional theory Sung \cite{Sung:2026kej} constructs, also at fixed disk monodromy, large families of all-multiplicity amplitudes that factorise in the derivative expansion. So monodromy and massless factorisation alone do not suffice. In Theorem~\ref{thm:unique} the additional conditions are the absence of tachyons, planarity, and the growth.
+
+For the scalar disk integrals, all-multiplicity uniqueness results from quite different axioms were obtained in \cite{Remmen:2026zmd} (zeros, a monotonicity condition and softness) and \cite{Cao:2026ytl} (analytic dual resonance). Four-point bootstraps that combine monodromy with unitarity are in \cite{Huang:2020nqy,Chiang:2023quf}, with an analytic proof of uniqueness in \cite{Wan:2026pjq}. An equally spaced spectrum is an output also in \cite{Cheung:2024uhn}, at four points, from high-energy behaviour and the cancellation of higher-spin exchange at a sequence of momentum transfers, and in \cite{Sung:2026euf}, from six-point consistency with maximal supersymmetry and positivity. Factorisation of higher-point amplitudes on massive poles, which we use only in Theorem~\ref{thm:second}, excludes many deformations of the string \cite{Arkani-Hamed:2023jwn,Basile:2026gnd}. For gluon amplitudes with gravity and maximal supersymmetry in four dimensions see \cite{Chiang:2026ubv,Huang:2026hzr}. We are not aware of an earlier version of Theorem~\ref{thm:main}, \ref{thm:unique} or \ref{thm:second}.
+
+\subsection*{Plan of the paper}
+Section~\ref{sec:setting} states the hypotheses and shows that both theories obey them. Section~\ref{sec:phases} proves that the counting rule fixes its coefficients. Section~\ref{sec:tools} collects the tools for the uniqueness proof: relations that move one leg imply all relations, the determinant of $F$, and the growth of $A^{\YM}$ and $F$ under boosts. Section~\ref{sec:unique} proves Theorem~\ref{thm:unique} by induction on $n$. Section~\ref{sec:main} completes the proof of Theorem~\ref{thm:main} and extends it to gravitons by the double copy. Section~\ref{sec:tower} proves Theorem~\ref{thm:second}. Section~\ref{sec:planar} replaces planarity by finite spin, Section~\ref{sec:rank} discusses which hypothesis excludes which known amplitude, and Section~\ref{sec:open} lists open questions. Appendix~\ref{app:growth} proves the growth of Yang--Mills trees, Appendix~\ref{app:tower} shows that the open superstring obeys the hypotheses of Theorem~\ref{thm:second}, and Appendix~\ref{app:checks} says which steps were checked by machine, and how.
+
+\section{Setting and hypotheses}\label{sec:setting}
+
+All momenta are incoming, massless and complex. The metric has mostly plus signs, $s_I=(\sum_{i\in I}p_i)^2$ and $s_{ij}=2p_i\cdot p_j$, so an exchanged particle of mass $M$ gives a pole at $s_I=-M^2$. A \emph{channel} is a set $I$ of legs with $2\le|I|\le n-2$, identified with its complement. It is \emph{planar} in an ordering if its legs are neighbours there. $A_n(1,2,\dots,n)$ is multilinear in the polarisations $\eps_i$ and gauge invariant, cyclic, and defined for all orderings by relabelling. We write $A_n^{\YM}$ for the tree amplitude of Yang--Mills theory. \emph{Reflection} means $A_n(n,\dots,1)=(-1)^nA_n(1,\dots,n)$. Couplings are normalised so that $A_3=A_3^{\YM}$. A sum over $h$ runs over the $D-2$ polarisations of an exchanged gluon. In $D=4$ we write $p_i=\lambda_i\tilde\lambda_i$, and $\ang{ij}$, $[ij]$ are the determinants of $(\lambda_i,\lambda_j)$ and $(\tilde\lambda_i,\tilde\lambda_j)$, so that $s_{ij}=\pm\ang{ij}[ij]$ with a sign that depends on conventions and plays no role.
+
+\subsection{The counting rule}
+For fixed $(2,3,\dots,n)$ number the slots for leg $1$ by $k=1,\dots,n-1$, and let $\Sigma_k$ be the sum of $s_{1j}$ over the legs $j$ before slot $k$.
+
+\smallskip\noindent\textbf{Hypothesis (R) (counting rule).} For every $n\ge4$ the $n-1$ insertions of leg $1$ obey exactly two independent linear relations
+\begin{equation}\label{eq:R}
+\sum_{k=1}^{n-1} r_k\,A_n(1\text{ in slot }k)=0,\qquad r_k\in\C^2,
+\end{equation}
+at fixed momenta and for all polarisations. (The $r_k$ are defined up to a common $\mathrm{GL}(2)$ transformation.) Moreover:
+\begin{enumerate}[label=(R\arabic*)]
+\item The $r_k$ can be chosen to depend on the $s_{ij}$ only, and neighbouring $r_k$ are linearly independent at generic points.
+\item They follow one rule for all labels: a relabelling, including a cyclic rotation of $(2,\dots,n)$, carries the two-dimensional space of relations into that of the relabelled problem.
+\item For three consecutive slots write $r_{k+2}=-u\,r_k+v\,r_{k+1}$. The coefficients $u,v$ are meromorphic. They are regular at generic points of each locus $s_{1B}=0$, where $B$ is a set of neighbouring legs with total momentum $P_B$, $s_{1B}=(p_1+P_B)^2$ and $2\le|B|\le n-3$, and at generic points of the intersection of two such loci. There we also ask that the limit does not depend on the direction of approach.
+\end{enumerate}
+
+\smallskip
+At $s_{1i}=0$ the coefficients have poles even in field theory, which is why $|B|\ge2$ is required. Equality of the rule for different $n$ is not assumed; it is proved in Section~\ref{sec:phases}.
+
+\subsection{Poles}
+\noindent\textbf{Hypothesis (P) (poles).} $A_n(\text{ordering})$ is meromorphic. Its poles are simple and lie at real $s_I=-m$, $m\ge0$, in channels $I$ that are planar in that ordering. The residue at $s_I=0$ is that of gluon exchange, $\sum_h A_{|I|+1}A_{n-|I|+1}$, and $A_3$ is the Yang--Mills vertex. This refers to generic points, where no other channel vanishes. In $D=4$ it holds on each of the branches $\ang{ij}=0$ and $[ij]=0$ of $s_{ij}=0$.
+
+\smallskip
+In Theorems~\ref{thm:main} and \ref{thm:unique} nothing is assumed about the massive residues, their factorisation, or the values of $m$.
+
+\subsection{Growth}\label{sec:growth}
+Take legs $1,2$ adjacent in the ordering, with $P=p_1+p_2$ and $P^2=s_{12}\neq0$. Choose null vectors $q,\tilde q$ orthogonal to $P$ with $q\cdot\tilde q\ne0$, and let $\Lambda_z$ be the boost $q\mapsto zq$, $\tilde q\mapsto\tilde q/z$ that fixes the vectors orthogonal to both. Apply $\Lambda_z$ to the momenta \emph{and} polarisations of legs $1$ and $2$ and to nothing else. This preserves $P$, and for $3\le j\le n$
+\begin{equation}\label{eq:boost}
+s_{2j}=c_jz+b_j+d_j/z,\qquad s_{1j}=-c_jz+b_j'-d_j/z,\qquad \sum_{j=3}^n c_j=\sum_{j=3}^nd_j=0 .
+\end{equation}
+Let $\mathcal R$ be the region of momenta and boosts where $c_j>0$ and $d_j>0$ for $3\le j\le n-1$, and all $s_{ij}$ with $3\le i<j\le n$ are positive. There $s_{12}=\sum_{3\le i<j\le n}s_{ij}>0$. Scaling all momenta makes $s_{12}$ as small as we like.
+
+\begin{lemma}\label{lem:region}
+For every $n\ge4$ and $D\ge4$, $\mathcal R$ contains an open set of real momenta and boosts for a metric with two time directions.
+\end{lemma}
+\begin{proof}
+Let $p^2=-E^2+x^2-y^2+w^2$. For $E>0$ and small $y,w$ let $p(E;y,w)=E(1,x,y,w)$ with $x=\sqrt{1+y^2-w^2}$. To leading order
+\[
+p(E;y,w)\cdot p(E';y',w')=\tfrac12EE'\bigl[(y-y')^2-(w-w')^2\bigr].
+\]
+Take $p_j=p(E_j;y_j,0)$ for $3\le j\le n$ with distinct $y_j$. Then $s_{ij}>0$ for $3\le i<j\le n$. Put $P=-\sum_{j\ge3}p_j$ and $q,\tilde q=p(1;y_n,\pm\eta)$ with $\eta$ smaller than all $|y_j-y_n|$. Then $q\cdot p_j>0$ for $j<n$ and $q\cdot p_n<0$, and the same holds for $\tilde q$. Choose $E_n$ such that $q\cdot P=0$. By the symmetry $w\to-w$ also $\tilde q\cdot P=0$. Finally $q\cdot\tilde q<0$ and $P^2>0$, so $p_2=\frac12P+\alpha q+\tilde\alpha\tilde q$ is null for suitable $\alpha,\tilde\alpha>0$, and $p_1=P-p_2$. The remaining conditions are open.
+\end{proof}
+
+\noindent\textbf{Hypothesis (G) (growth).} There are $\delta>0$ and $b<2$ such that, in $\mathcal R$ with $0<s_{12}<\delta$ and for all polarisations,
+\begin{enumerate}[label=(G\arabic*)]
+\item $A_n(1,2,\sigma,n)=O(z^{b})$ as $z\to+\infty$ along the real axis;
+\item $A_n(1,2,\sigma,n)$ is bounded by a power of $|z|$ in a half-plane $\Rea z\ge a$ with $a>0$;
+\item $A_n(1,2,\sigma,n)$ has finite order in $\{|\Rea z|\le a\}$ for large $|\Ima z|$.
+\end{enumerate}
+Here $\sigma$ is any ordering of $3,\dots,n-1$, and finite order means a bound $\exp|z|^N$ for some $N$. The numbers $\delta$ and $b$ may depend on $n$, while $a$, $N$ and the powers may also depend on the momenta. We ask the same (i) for $A_n(2,1,\sigma,n)$ with $z$ replaced by $-z$, (ii) with $q$ and $\tilde q$ exchanged, which is $z\to1/z$, and (iii) for every relabelling, in any combination.
+
+\smallskip
+The change of sign for the ordering $(2,1,\sigma,n)$ is needed because its planar invariants contain $s_{1j}$. The number $b$ is a bound on the Regge intercept of the exchange in $s_{12}$; Yang--Mills theory and the string have $b=1$. The Regge slope is not an input: (G1) does not mention the relations. For $n\ge5$ the region $\mathcal R$ contains no real Lorentzian momenta, since three of the legs $3,\dots,n$ would need pairwise opposite signs of the energy.
+
+\subsection{The hypotheses hold in both theories}
+
+\begin{proposition}\label{prop:nonempty}
+Yang--Mills theory and, for every $\alpha'>0$, the amplitudes $F\,A^{\YM}$ obey \hyp{R}, \hyp{P}, \hyp{G} and reflection in $D=10$.
+\end{proposition}
+\begin{proof}
+Reflection and \hyp{P} are standard. \hyp{G} is Lemma~\ref{lem:growth} and Remark~\ref{rem:stringgrowth} below. For \hyp{R}, two relations are known: $r_k=(1,\Sigma_k)$ in Yang--Mills theory and $r_k=(\cos\pi\alpha'\Sigma_k,\sin\pi\alpha'\Sigma_k)$ for the string. Their $u$ and $v$ are \eqref{eq:phiuv} below with $\varphi(x)=x$ or $\sin\pi\alpha'x$, which are regular at the loci required. We must show that there is no third relation, that is, that the matrix of insertions (rows: slots, columns: polarisations of all legs) has rank $n-3$.
+
+For Yang--Mills theory take four-dimensional kinematics and use induction on $n$. For $n=4$ the claim is $A_4\neq0$. Let $n\ge5$ and approach $\ang{n-1,n}=0$ with $[n-1,n]\ne0$. Multiply the $n-2$ rows other than the slot between $n-1$ and $n$ by $\ang{n-1,n}$. In the limit they become, up to a common factor, $\sum_hA_{n-1}(1\text{ in slot }k,P^h)\,A_3(-P^{-h},n-1,n)$. The choices $(+,+)$ and $(+,-)$ for the helicities of $n-1,n$ give both values of $h$, so these rows have rank $n-4$ by induction. For the helicities $(1^+,2^+,3^-,\dots,n^-)$ the three-point factor vanishes at $\ang{n-1,n}=0$, so in this column all these rows vanish, while the remaining row has the entry $[12]^4/([23]\cdots[n-1,1][1n][n2])\neq0$. Hence the rank is at least $n-3$ in the limit, and so generically.
+
+For the string, $F=1+O(\alpha'^2)$, where $F$ is the matrix \eqref{eq:F}. Scaling the momenta to zero is the same as $\alpha'\to0$, so the rank is at least $n-3$ near the origin and hence generically.
+\end{proof}
+
+\section{The counting rule determines its coefficients}\label{sec:phases}
+
+\begin{theorem}\label{thm:phases}
+Let $D=10$. Under \hyp{R}, reflection and the condition of \hyp{P} on massless poles there is a constant $\kappa^2\in\C$, the same for all $n$, such that up to $\mathrm{GL}(2)$
+\begin{equation}\label{eq:phases}
+r_k=\Bigl(\cos\kappa\Sigma_k,\ \frac{\sin\kappa\Sigma_k}{\kappa}\Bigr),\qquad\text{with } r_k=(1,\Sigma_k)\text{ for }\kappa=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\sigma_j=s_{1j}$, so $\sum_j\sigma_j=0$. The slots are cyclically ordered, because $A_n$ is cyclic. For neighbouring legs $i,j$ let $r,r',r''$ belong to the slots before $i$, between $i$ and $j$, and after $j$. Then
+\begin{equation}\label{eq:uv}
+r''=-u\,r+v\,r' .
+\end{equation}
+Let $T$ be the $2\times2$ matrix that takes $(r,r')$ to $(r',r'')$.
+
+\emph{Step 1: restriction to a block.} Let $B$ be a block of neighbouring legs, $2\le|B|\le n-3$. We show that at $s_{1B}=0$ the $u,v$ for neighbouring legs inside $B$ are those of the smaller problem with legs $1,B,P$, where $P$ is the exchanged gluon.
+
+The insertions of $1$ inside $B$ or at its ends have a pole at $s_{1B}=0$. Its residue is $\sum_hA(1\text{ in slot }k,B,P^h)\,A_h$, where $A_h$ is the amplitude of the other legs with $P$ and is the same for all these slots. The other insertions have no pole there. By (R1) we can choose, at generic momenta, the $\mathrm{GL}(2)$ frame in which the first two $r_k$ of the slots of $B$ are the basis vectors of $\C^2$. By (R3) $u$ and $v$ are regular at generic points of $s_{1B}=0$, so in this frame all other $r_k$ stay finite there. The residue of \eqref{eq:R} is then
+\begin{equation}\label{eq:resR}
+\sum_h\Bigl(\sum_kr_k\,A(1\text{ in slot }k,B,P^h)\Bigr)A_h=0 ,
+\end{equation}
+where $k$ runs over the slots of $B$. The $r_k$ do not depend on the polarisations. We claim that the vectors $(A_h)_h$ span all $D-2$ polarisations of $P$ when the polarisations of the other legs vary. Then the bracket in \eqref{eq:resR} vanishes for each $h$ separately. These are two independent relations for the amplitudes with legs $1,B,P$, and by \hyp{R} there are no others. So they are the relations of the smaller problem, which proves the statement about $u,v$.
+
+\emph{Proof of the claim.} Let first $P$ meet two other legs $x,y$. The Yang--Mills vertex is proportional to $\eps_P\cdot w$ with
+\[
+w=(\eps_x\cdot\eps_y)\,p_x+(p_y\cdot\eps_x)\,\eps_y-(p_x\cdot\eps_y)\,\eps_x ,
+\]
+and we must show that the $w$ span $P^\perp/P$, which has dimension $D-2$. All three momenta are null, so $p_x\cdot p_y=0$.
+\begin{itemize}
+\item With $p_y\cdot\eps_x=p_x\cdot\eps_y=0$ and $\eps_x\cdot\eps_y=1$ we get $w=p_x$.
+\item With $p_x\cdot\eps_y=0$ and $p_y\cdot\eps_x=1$ we get $w=\eps_y$ up to a multiple of $p_x$, where $\eps_y$ is any vector orthogonal to $p_x$ and $p_y$. Modulo $P$ these vectors have dimension $D-3$, and $p_x$ is one of them.
+\item With $p_x\cdot\eps_y\neq0$ and $p_y\cdot\eps_x\ne0$ we have $w\cdot p_x=(p_y\cdot\eps_x)(p_x\cdot\eps_y)\neq0$, so $w$ is not among the vectors found so far.
+\end{itemize}
+Together they span $P^\perp/P$. For more legs let $x$ be the neighbour of $P$ and go to the pole $s_{Px}=0$ with exchanged gluon $Q$. By induction the amplitude of the remaining legs spans all polarisations of $Q$, independently of $\eps_x$. So the residues span the same space as the vertex of $P,x,Q$ with all $\eps_x$ and $\eps_Q$, which is everything by the first case. The span at generic points is at least that of the residue. This proves the claim.
+
+\emph{Step 2: $u,v$ depend on $\sigma_i,\sigma_j,s_{ij}$ only.} Take neighbours $i,j$ in an $n$-point problem, $n\ge5$, with legs $1$, $B=(C,i,j)$ and $P$, where $P$ comes after $j$ and $C$ is the block of all other legs. We embed it into an amplitude with $n+2$ legs, in which $B$ is followed by a leg $k$ and two more legs whose momenta add up to $P-p_k$.
+\begin{itemize}
+\item By Step 1 at $s_{1B}=0$, $u$ and $v$ of the large problem are those of the $n$-point problem with legs $1,C,i,j,P$.
+\item Let $B'=(i,j,k)$. By Step 1 at $s_{1B'}=0$ they are those of the five-point problem with legs $1,i,j,k,P'$, where $P'$ has the momentum $-(p_1+p_i+p_j+p_k)$.
+\end{itemize}
+The two channels cross, so there is no residue on both at once. But by (R3) both statements extend to $s_{1B}=s_{1B'}=0$. So there the $n$-point and the five-point $u,v$ agree.
+
+This can be reached from any generic momenta of the $n$-point problem: choose a null $p_k$ with $2p_k\cdot(p_1+p_i+p_j)=-s_{1ij}$, which is $s_{1B'}=0$, and split $P-p_k$ into two null momenta. Then $s_{1k}$ and $s_{jk}$ can still take any values. The $n$-point side does not depend on $p_k$. So the five-point side, a function of $\sigma_i,\sigma_j,s_{ij},s_{1k},s_{jk}$, does not depend on the last two. Hence both sides depend on $\sigma_i,\sigma_j,s_{ij}$ only, and by (R2) $T=T(\sigma_i,\sigma_j,s_{ij})$ is the same function for all $n\ge5$ and all pairs of neighbours.
+
+\emph{Step 3: no dependence on $s_{ij}$.} At $n=6$, going once around the five slots gives
+\[
+\prod_{j}T(\sigma_j,\sigma_{j+1},s_{j,j+1})=1,
+\]
+an ordered product over the five neighbouring pairs of the cycle $(2\,3\,4\,5\,6)$. Four of the $\sigma_j$ and the five $s_{j,j+1}$ are nine independent variables, which is the number of independent invariants at six points. Vary $s_{23}$ alone. All other factors are fixed, so $T(\sigma_2,\sigma_3,s_{23})$ does not change. Hence $T=T(\sigma_i,\sigma_j)$, and it can be read off at $\sigma_i+\sigma_j+s_{ij}=0$, where by Step 1 with $B=\{i,j\}$ it is given by the four-point problem.
+
+\emph{Step 4: four points.} Put $x_1=A(1,2,3,P)$, $x_2=A(2,1,3,P)$ and $x_3=A(2,3,1,P)$. By \hyp{R} we have $r\,x_1+r'x_2+r''x_3=0$, where $r$ and $r'$ are independent, so \eqref{eq:uv} gives $x_1:x_2:x_3=u:-v:1$ with $u=u(\sigma_2,\sigma_3)$ and $v=v(\sigma_2,\sigma_3)$. By reflection and cyclicity $A(1,3,2,P)=A(P,2,3,1)=A(2,3,1,P)$, so exchanging legs $2$ and $3$ exchanges $x_1$ and $x_3$. So $u(\sigma,\tau)\,u(\tau,\sigma)=1$.
+
+\emph{Step 5: $u$ factorises.} From \eqref{eq:uv}, $\det(r',r'')=u\det(r,r')$. Around the five slots,
+\[
+u(\sigma_2,\sigma_3)u(\sigma_3,\sigma_4)u(\sigma_4,\sigma_5)u(\sigma_5,\sigma_6)u(\sigma_6,\sigma_2)=1\quad\text{whenever}\quad\textstyle\sum\sigma_j=0 .
+\]
+Fix $\sigma_3=b$, $\sigma_6=e$ and $\sigma_4+\sigma_5=m$, which fixes $\sigma_2$. Then $u(b,c)u(c,m-c)u(m-c,e)$ does not depend on $c=\sigma_4$. Comparing two values of $b$ at the same $m$ and $e$, $u(b,c)/u(b_0,c)$ does not depend on $c$. So $u$ is a function of $b$ times a function of $c$, $u(\sigma,\tau)=f(\sigma)\varphi(\tau)$, and $u(\sigma,\tau)u(\tau,\sigma)=1$ says that $f\varphi=\pm1$. Hence $u(\sigma,\tau)=\pm\varphi(\tau)/\varphi(\sigma)$. The minus sign would make the product over five slots equal to $-1$. So $x_1/x_3=\varphi(\sigma_3)/\varphi(\sigma_2)$. In words: each $x_k$ is proportional to $\varphi(s_{1l})$, where $l$ is the leg opposite to leg $1$. This is leg $3$ in $x_1$ and leg $2$ in $x_3$. In $x_2$ the leg opposite to leg $1$ is $P$, with $s_{1P}=-\sigma_2-\sigma_3$. By (R2) we may relabel the legs $2,3,P$, so the same statement holds for $x_2$:
+\begin{equation}\label{eq:phi}
+x_1:x_2:x_3=\varphi(\sigma_3):\varphi(-\sigma_2-\sigma_3):\varphi(\sigma_2).
+\end{equation}
+At $\sigma_2=0$ only $x_1$ and $x_2$ have a pole, and their residues are opposite because $A_3$ is antisymmetric. So $x_3/x_1\to0$ and $x_2/x_1\to-1$. The first gives that $\varphi$ is regular at $0$ with $\varphi(0)=0$, and the second that $\varphi$ is odd. Hence
+\begin{equation}\label{eq:phiuv}
+u(\sigma_i,\sigma_j)=\frac{\varphi(\sigma_j)}{\varphi(\sigma_i)},\qquad v(\sigma_i,\sigma_j)=\frac{\varphi(\sigma_i+\sigma_j)}{\varphi(\sigma_i)} .
+\end{equation}
+
+\emph{Step 6: functional equation.} Take $n=6$ and scale the $r_k$ so that the determinant of the two slots next to leg $j$ is $\varphi(\sigma_j)$, which is possible by \eqref{eq:phiuv}. Then the determinant of the slots before $i$ and after $j$ is $v\varphi(\sigma_i)=\varphi(\sigma_i+\sigma_j)$. Take four consecutive slots $r_1,\dots,r_4$, separated by three legs with $s_{1j}=x,y,z$. The relation around the back of the cycle, where the other two legs have total $-x-y-z$, gives $\det(r_4,r_1)=\varphi(-x-y-z)$, so $\det(r_1,r_4)=\varphi(x+y+z)$. With these values the Pl\"ucker identity for four vectors in $\C^2$, $\det(r_1,r_3)\det(r_2,r_4)=\det(r_1,r_2)\det(r_3,r_4)+\det(r_2,r_3)\det(r_1,r_4)$, reads
+\begin{equation}\label{eq:functional}
+\varphi(x+y)\varphi(y+z)=\varphi(x)\varphi(z)+\varphi(y)\varphi(x+y+z).
+\end{equation}
+The derivative in $y$ at $y=0$ gives $\varphi'(x)\varphi(z)+\varphi(x)\varphi'(z)=\varphi'(0)\varphi(x+z)$. If $\varphi'(0)=0$, then $\varphi(x)\varphi(z)$ depends on $x-z$ only, so $\varphi(x)^2=\varphi(0)^2=0$, which is excluded. Scale to $\varphi'(0)=1$. Applying $\partial_x-\partial_z$ gives $\varphi''(x)\varphi(z)=\varphi(x)\varphi''(z)$. So $\varphi''=-\kappa^2\varphi$ and $\varphi(x)=\sin(\kappa x)/\kappa$, or $\varphi(x)=x$ for $\kappa=0$.
+
+\emph{Step 7: all $n$.} By Steps 2 and 3 the recursion \eqref{eq:uv} has the coefficients \eqref{eq:phiuv} with this $\varphi$ for every $n$. It is solved by \eqref{eq:phases}, and its solution is unique up to $\mathrm{GL}(2)$.
+\end{proof}
+
+\begin{remark}
+To find the coefficients at $n$ points the proof uses \hyp{R} at $n+2$ points for $n\ge6$, and at up to eight points for $n=4,5$, because Steps 3, 5 and 6 go through $n=6$. In Step 3 the nine variables are independent in $D\ge5$; in $D=4$ a Gram determinant relates them, which is one reason why the theorem is stated for $D=10$.
+\end{remark}
+
+\begin{proposition}\label{prop:real}
+Under the hypotheses of Theorem~\ref{thm:main}, $\kappa^2\ge0$.
+\end{proposition}
+\begin{proof}
+Suppose $\kappa\notin\R$. Put four momenta in a four-dimensional subspace and take constant polarisations orthogonal to it, $\eps_1=\eps_2=e_5$ and $\eps_3=\eps_4=e_6$. Write $s=s_{12}$, $t=s_{23}$, $u=s_{13}$. Up to a common normalisation $A_4^{\YM}(1,2,3,4)=2u/s$ and $A_4^{\YM}(1,3,2,4)=2$. Eliminating the third ordering from the two relations of Theorem~\ref{thm:phases} gives $\sin(\kappa s)A_4(1,2,3,4)=\sin(\kappa u)A_4(1,3,2,4)$. Let $t_0=\pi/\kappa\notin\R$. Near $(s,t)=(0,t_0)$ neither $t$ nor $u=-s-t$ is real, so $A_4(1,3,2,4)$, whose poles are at real $t$ or $u$, is holomorphic there. So near $t_0$ the residue of $A_4(1,2,3,4)$ at $s=0$ is $-\frac{\sin\kappa t}{\kappa}A_4(1,3,2,4)|_{s=0}$, which vanishes at $t=t_0$. By \hyp{P} it is that of Yang--Mills theory, $-2t$, which does not vanish.
+\end{proof}
+
+\section{Tools}\label{sec:tools}
+
+From here to the end of Section~\ref{sec:unique} we take $\kappa=\pi$, that is $\alpha'=1$. A \emph{basis} of orderings is $(a,\rho,b,c)$ with $a,b,c$ fixed and $\rho$ any permutation of the other $n-3$ legs. At generic momenta the monodromy relations, and likewise the field-theory relations, express every ordering through a basis \cite{Bern:2008qj,Bjerrum-Bohr:2009ulz,Stieberger:2009hq}, and their solution spaces have dimension $(n-3)!$. The next lemma shows that the relations in which a single leg is moved are enough. This is essential here, because \hyp{R} speaks of one leg only. For the string it was shown in \cite{Ma:2011um}, where the field-theory case is discussed as a limit.
+
+\begin{lemma}\label{lem:oneleg}
+Let $D\ge4$ and $n\ge3$. At generic momenta the functions $A$ on cyclic orderings that obey the two relations \eqref{eq:R} with $r_k=(1,\Sigma_k)$, for every leg and every ordering of the others, form a space $V_n$ of dimension $(n-3)!$. (Here $A$ stands for the unknowns of a linear system, one for each cyclic ordering, at fixed momenta.) The same holds for $r_k=(\cos\kappa\Sigma_k,\sin\kappa\Sigma_k)$ with $\kappa\neq0$. So the one-leg relations imply all field-theory relations, or all monodromy relations.
+\end{lemma}
+\begin{proof}
+The solutions of all relations obey the one-leg relations and form a space of dimension $(n-3)!$, so only the upper bound is needed. The kernel of a matrix at generic points is not larger than in a limit. Replace $\Sigma$ by $\epsilon\Sigma$ and divide the second component by $\epsilon$: for $\epsilon\to0$ the pair $(\cos\kappa\Sigma,\sin(\kappa\Sigma)/\kappa)$ becomes $(1,\Sigma)$, so the second case follows from the first.
+
+We use induction on $n$. For $n=3$ the first relation leaves one solution and the second is empty. For $n\ge4$ let one leg $k$ become soft, $s_{kj}=\epsilon t_j$ with $t_j\ne0$, $\sum_jt_j=0$, and divide the second relation of $k$ by $\epsilon$. In the limit the other legs have generic momenta of an $(n-1)$-point problem, $k$ obeys two relations with weights $1$ and the partial sums of the $t_j$, and in the relations of a leg $i\neq k$ the two slots next to $k$ have the same weight.
+
+For a cyclic ordering $w$ of the other $n-1$ legs let $D_{xy}(w)$ be the sum of $A$ over the positions of $k$ met on the way from $x$ to $y$. The first relation of $k$ says that the sum over all positions vanishes, so $D_{xy}+D_{yz}=D_{xz}$ and $D_{xx}=0$. The $D_{xy}$ with $x,y$ neighbours are the values of $A$.
+
+(a) If $i\ne x,y$, then $D_{xy}$ obeys the two $(n-1)$-point relations of leg $i$. To see this, fix the ordering of the legs other than $i$ and $k$, and add the relations of $i$ over the positions of $k$ between $x$ and $y$.
+
+(b) $D_{iy}$ obeys the relations of leg $i$ as well. Summation by parts turns the second relation of $k$ into
+\begin{equation}\label{eq:soft}
+\sum_xt_x\,D_{xy}(w)=0\qquad\text{for every }y .
+\end{equation}
+Here the partial sums of the $t_x$ multiply the values of $A$, and $\sum_xt_x=0$ removes the dependence on the starting point. Now let $i\neq y$, let $w_1,w_2,\dots$ be the orderings with $i$ inserted in slot $1,2,\dots$ of a fixed ordering of the others, and let $\omega_s$ be the weights of one of the two relations of $i$. Multiply \eqref{eq:soft} for $w_s$ by $\omega_s$ and add:
+\[
+\sum_xt_x\sum_s\omega_s\,D_{xy}(w_s)=0 .
+\]
+For $x\neq i$ the inner sum vanishes by (a). What is left is $t_i\sum_s\omega_sD_{iy}(w_s)=0$, and $t_i\neq0$.
+
+So every $D_{xy}=-D_{yx}$ lies in $V_{n-1}$, which has dimension $(n-4)!$ for $n\geq4$ by induction. Fix $y$. The $n-2$ functions $D_{xy}$ with $x\ne y$ determine $A$. Since $t_x\ne0$, \eqref{eq:soft} expresses one of them by the others, so $n-3$ of them suffice. So $\dim V_n\le(n-3)\,(n-4)!=(n-3)!$.
+\end{proof}
+
+\subsection{The matrix of disk integrals}
+Let $y_c=\infty$, $y_b=0$ and $y_a=1$. These are positions on the boundary of the disk; the letter $z$ is kept for the boost. In the basis $(a,\rho,b,c)$ put
+\begin{equation}\label{eq:F}
+F(\sigma,\rho)=\int_{\sigma}\prod_{i<j}|y_{ij}|^{s_{ij}}\;\prod_{k}\Bigl(\sum_{m}\frac{s_{mk}}{y_{mk}}\Bigr)dy_k ,
+\end{equation}
+where $y_{ij}=y_i-y_j$. The integral runs over the $n-3$ integrated points in $(0,1)$, in the order given by $\sigma$; $k$ runs over the integrated legs, and $m$ over $a$ and the legs before $k$ in $\rho$ \cite{Mafra:2011nv,Mafra:2011nw}. (Factors with $y_c=\infty$ are left out. We use the orientation and the signs for which $F\to1$ at zero momentum. For an ordering $\sigma$ outside the basis the same integrand is integrated over the region of the real line where the points lie in the order $\sigma$.) The string amplitude is $A^{\str}(\sigma)=\sum_\rho F(\sigma,\rho)A^{\YM}(\rho)$. We need the following facts.
+\begin{enumerate}[label=(F\arabic*),start=0]
+\item\label{F0} For two bases of columns, $F'=F\,C$, where $C$ is the matrix of the field-theory relations, $A^{\YM}(\rho)=\sum_{\rho'}C(\rho,\rho')A^{\YM}(\rho')$.
+\item\label{F1} $A^{\str}$ obeys the monodromy relations and factorises on massless gluon poles; $F=1+O(\alpha'^2)$; and $F$ has poles only at planar $s_I=-1,-2,\dots$.
+\item\label{F2} The determinant formula of Proposition~\ref{prop:det}.
+\item\label{F3} If the exponents in \eqref{eq:F} are shifted by integers, $s_{ij}\to s'_{ij}$, then $F'=F\,R$ with a matrix $R$ of rational functions of the $s_{ij}$.
+\end{enumerate}
+For \ref{F0}, write $F=Z\,m^{-1}$ up to sign \cite{Mafra:2022wml,Cachazo:2013iea}. Here $Z(\sigma,\tau)$ are the disk integrals of Parke--Taylor forms, and $m(\rho|\tau)$ are the doubly ordered amplitudes of the bi-adjoint scalar. Both obey the field-theory relations in $\tau$, the first by integration by parts, so the basis for $\tau$ can be chosen freely. The $m(\rho|\tau)$ obey them in $\rho$ too, so $m=C\,m'$ and $F'=Z\,m'^{-1}=F\,C$. \ref{F1} is in \cite{Mafra:2011nv,Mafra:2011nw}. For \ref{F3}, the shift multiplies the integrand by a product of integer powers of the $y_{ij}$. The shifted integrand is again a twisted top form on the moduli space $\mathcal M_{0,n}$. For generic $s$ the twisted cohomology is spanned over the rational functions of $s$ by the $(n-3)!$ forms in \eqref{eq:F} \cite{Esnault:1992,Mafra:2011nw}, and exact terms integrate to zero by analytic continuation.
+
+\begin{proposition}\label{prop:det}
+Let $m_I=(|I|-2)!\,(n-|I|-2)!$. In the basis $(a,\rho,b,c)$
+\begin{equation}\label{eq:det}
+\det F=\prod_{I}\Gamma(1+s_I)^{m_I}\Big/\prod_{S}\Gamma(1-s_{\{c\}\cup S})^{m_{\{c\}\cup S}} .
+\end{equation}
+Here $S$ runs over the non-empty subsets of the $n-3$ integrated legs, and $I$ over the sets $\{a\}\cup S$ and $S\cup\{b\}$, and the sets $S$ with $|S|\ge2$.
+\end{proposition}
+\begin{proof}
+The bounded chambers of the arrangement of hyperplanes $y_i=0$, $y_i=1$, $y_i=y_j$ in $\R^{n-3}$ are the $(n-3)!$ domains $\sigma$. For a weighted real arrangement the theorem of Varchenko and of Douai and Terao \cite{Douai:1997,Markov:1997} states that, for a certain basis of top forms, the determinant of the period matrix over the bounded chambers is a product of critical values times
+\[
+\prod_{X\text{ finite}}\Gamma(1+\lambda_X)^{\mathrm{vol}X}\prod_{X\text{ at infinity}}\Gamma(1-\lambda_X)^{-\mathrm{vol}X}.
+\]
+Here $X$ runs over the edges of the arrangement, $\lambda_X$ is the sum of the exponents of the hyperplanes through $X$ (the hyperplane at infinity has minus the sum of all exponents), and $\mathrm{vol}X=|\chi|\cdot|\chi'|$, where $\chi$ is the Euler characteristic of the complement of the arrangement induced on $X$ and $\chi'$ that of the projectivised normal arrangement. Here an edge is an intersection of some of the hyperplanes, the arrangement induced on it is cut out by the others, and the normal arrangement consists of the hyperplanes through it. The critical value of a chamber is the maximum on it of the absolute value of one linear factor.
+
+The simplest case shows what this says. For $n=4$ there is one variable $y_k\in(0,1)$, and the edges are the points $0$, $1$ and $\infty$. The formula becomes the Beta function,
+\[
+F=s_{ak}\int_0^1y^{s_{bk}}(1-y)^{s_{ak}-1}dy=\frac{\Gamma(1+s_{ak})\,\Gamma(1+s_{bk})}{\Gamma(1+s_{ak}+s_{bk})},\qquad s_{ak}+s_{bk}=-s_{ck}.
+\]
+
+\emph{Critical values.} These are powers of the maxima of $|y_i|$, $|1-y_i|$ and $|y_i-y_j|$ on the chambers, which are all $1$.
+
+\emph{Edges.} Edges whose normal arrangement is a product have $\chi'=0$. The others are those where the points of one set collide, $S$ with $|S|\ge2$, $S\cup\{b\}$ or $\{a\}\cup S$, with $\lambda_X=s_I$, and at infinity those where the points of a non-empty $S$ go to $y_c$. For the latter $\lambda_X$ is minus the sum of all $s_{ij}$ with $i\in S$ and $j\ne c$, each pair counted once. By momentum conservation this is $s_{\{c\}\cup S}$. For the edge that belongs to $I$ the two complements are $\mathcal M_{0,n-|I|+1}$ and $\mathcal M_{0,|I|+1}$, and $|\chi(\mathcal M_{0,k})|=(k-3)!$, so $\mathrm{vol}X=m_I$.
+
+\emph{Change of forms.} The forms used in \cite{Douai:1997} and those in \eqref{eq:F} are both logarithmic forms whose coefficients are homogeneous of degree $n-3$ in the $s_{ij}$, and both are bases of the same twisted cohomology for generic $s$. (The $s_{ij}$ with $i,j\ne c$ are independent apart from $s_{ab}$, which does not enter. The theorem is first used where they are positive, and the result is then continued.) The relations between logarithmic forms in that cohomology are generated by $\sum_{i<j}s_{ij}\,d\log y_{ij}\wedge\eta=0$, where $\eta$ is a logarithmic form with constant coefficients \cite{Esnault:1992}. They are linear in the $s_{ij}$, hence homogeneous. So the two bases are related by a matrix of rational functions, homogeneous of degree $0$. Let $R(s)$ be its determinant, so that $\det F$ is $\pm R(s)$ times the right-hand side of \eqref{eq:det}. Let all exponents be positive and scale $s\to\epsilon s$, $\epsilon\to0^+$. Then $\det F\to1$ by \ref{F1} and the product of Gamma functions tends to $1$, while $R(\epsilon s)=R(s)$. So $\pm R(s)=1$.
+\end{proof}
+
+What we use is the location of the zeros and poles of $\det F$.
+\begin{corollary}\label{cor:zeros}
+Consider a point of $s_I=x$ at which no other channel is an integer. Call $I$ \emph{special} for the basis if $I$ or its complement is $\{c\}\cup S$ with $S$ a non-empty set of integrated legs. Then $\det F$ is finite and non-zero in each of the following cases: $x$ is not a non-zero integer; $x$ is a positive integer and $I$ is not special; $x$ is a negative integer and $I$ is special.
+\end{corollary}
+\begin{proof}
+Take the side of $I$ that does not contain $c$.
+\begin{itemize}
+\item If it contains at most one of $a$ and $b$, it is one of the sets $S$, $\{a\}\cup S$, $S\cup\{b\}$ in the numerator of \eqref{eq:det}. So $I$ is not special, and it enters $\det F$ through $\Gamma(1+s_I)^{m_I}$ only.
+\item If it contains both, the other side is $\{c\}\cup S$. So $I$ is special, and it enters through $\Gamma(1-s_I)^{-m_I}$ only.
+\end{itemize}
+$\Gamma$ has no zeros, and its poles are at $0,-1,-2,\dots$. So $\Gamma(1+x)$ is finite and non-zero unless $x$ is a negative integer, and $\Gamma(1-x)$ is so unless $x$ is a positive integer. The factors of the other channels are finite and non-zero, because no other $s_J$ is an integer.
+\end{proof}
+
+\subsection{Growth of Yang--Mills theory and of the string}
+
+\begin{lemma}\label{lem:growth}
+Under the boost of Section~\ref{sec:growth}, $A_n^{\YM}(1,2,\sigma,n)=O(z)$ as $|z|\to\infty$ at generic points and in $\mathcal R$, for every $n\geq4$, $D\ge4$ and all polarisations.
+\end{lemma}
+This is the statement, known in the language of shifts \cite{Arkani-Hamed:2008bsc,Boels:2010nw}, that the hard line through the adjacent legs $1$ and $2$ has intercept one. A proof for boosts is in Appendix~\ref{app:growth}. The relation between shifts and boosts is discussed in \cite{Fu:2013cza}.
+
+\begin{lemma}\label{lem:limitF}
+Use the basis $(1,2,\sigma,n)$ for rows and columns, that is $c=1$, $a=2$, $b=n$, in the region $\mathcal R$. Then $z^{s_{12}}F\to M$ as $|z|\to\infty$, uniformly in $|\arg z|\le\theta$ for every $\theta<\pi/2$, with $M$ independent of $\arg z$. With $c_T=\sum_{j\in T}c_j$ and $\kappa_T=-\sum s_{ij}$ over $i\in T$, $j\in\{3,\dots,n\}\setminus T$,
+\begin{equation}\label{eq:detM}
+\det M=\prod_{T}\bigl(c_T^{\,\kappa_T}\,\Gamma(1+s_{T\cup n})\bigr)^{(|T|-1)!(n-|T|-3)!}\prod_{|T|\ge2}\Gamma(1+s_T)^{(|T|-2)!(n-|T|-2)!}\neq0,
+\end{equation}
+where $T$ runs over the non-empty subsets of $\{3,\dots,n-1\}$.
+\end{lemma}
+\begin{proof}
+With $y_1=\infty$, $y_2=1$, $y_n=0$ the exponents $s_{1j}$ do not appear. The factors that depend on $z$ are $\prod_j(1-y_j)^{s_{2j}}$ and the explicit $s_{2j}$ in the forms, with $s_{2j}=c_jz+O(1)$. For large $z$ the first confines all $y_j$ to a region of size $1/|z|$ around $0$. So substitute $y_j=tx_j$, where $t$ is the largest $y_j$, and $t=\tau/|z|$. Then
+\[
+\prod_j(1-tx_j)^{s_{2j}}\to\exp\Bigl(-\frac z{|z|}\,\tau\sum_jc_jx_j\Bigr),
+\]
+and the left side is bounded by a decaying exponential in $\tau$. An explicit $s_{2j}$ appears in the combination $s_{2j}\,dy_j/(1-y_j)$, which tends to $\frac z{|z|}c_j\,d(\tau x_j)$ and stays finite. The other forms $s_{mj}\,dy_j/y_{mj}$ do not depend on $z$ and do not change when all $y$ are scaled. The remaining exponents of $t$ add up to $\sum_{3\le i<j\le n}s_{ij}=s_{12}$, which gives the factor $|z|^{-s_{12}}$. All integrals converge because these $s_{ij}$ are positive, and dominated convergence gives the limit of $|z|^{s_{12}}F$. In the limit the integral over $\tau$ is $\int_0^\infty\tau^{s_{12}-1}e^{-(z/|z|)C\tau}d\tau$ with $C=\sum_jc_jx_j>0$, up to integer powers of $\tau$ matched by explicit factors of $z$. Rotating its contour gives $(z/|z|)^{-s_{12}}$ times a quantity that does not depend on $\arg z$.
+
+In \eqref{eq:det} the factors that depend on $z$ are $\Gamma(1+s_{2T})/\Gamma(1-s_{1T})$ to the power $(|T|-1)!(n-3-|T|)!$, where $s_{2T}$ is short for $s_{\{2\}\cup T}$. By momentum conservation $s_{2T}+s_{1T}=\kappa_T$, so by Stirling's formula each such factor behaves as $(c_Tz)^{\kappa_T}$. The rest of \eqref{eq:det} does not depend on $z$ and gives the other factors in \eqref{eq:detM}. The powers of $z$ add up to $-(n-3)!\,s_{12}$: each pair $i,j\in\{3,\dots,n\}$ occurs with the total weight $(n-3)!$. No factor in \eqref{eq:detM} vanishes in $\mathcal R$.
+\end{proof}
+
+\begin{lemma}\label{lem:strip}
+In $\mathcal R$, let $a>0$ be large enough. Then $F$ and $F^{-1}$ in the basis $(1,2,\sigma,n)$ are bounded by a power of $|z|$ for $\Rea z\ge a$, and for $|\Rea z|\le a$ with $|\Ima z|$ large.
+\end{lemma}
+\begin{proof}
+The entries of $F^{-1}$ are minors of $F$ divided by $\det F$, so it is enough to bound $F$ and $1/\det F$. For $\Rea z\ge a$ the integrals converge uniformly, so $F$ is bounded by a power. The Gamma functions in \eqref{eq:det} that depend on $z$ come in quotients $\Gamma(1+s_{2T})/\Gamma(1-s_{1T})$, where $s_{2T}+s_{1T}$ does not depend on $z$ and both arguments have positive real part. By Stirling's formula each quotient behaves as a power, so $1/\det F$ is bounded by a power.
+
+For the strip choose an integer $K$ and shift $s_{2j}\to s_{2j}+K$, $s_{1j}\to s_{1j}-K$ for $3\le j\le n-1$, $s_{2n}\to s_{2n}-(n-3)K$ and $s_{1n}\to s_{1n}+(n-3)K$. This respects momentum conservation. It multiplies the integrand by $\prod_j(1-y_j)^K$ and changes the explicit factors $s_{2j}$ in the forms. For $K$ large and $|\Ima z|$ larger than some $Y$ the shifted matrix $F'$ is bounded by a power and $\det F'$ has no zeros. By \ref{F3}, applied to the inverse shift, $F=F'R$ with $R=F'^{-1}F$ rational in the $s_{ij}$, hence rational in $z$, with finitely many poles. So $F$ is bounded by a power for $|\Ima z|$ large. There the arguments of the $z$-dependent Gamma functions in $\det F$ have large imaginary part and bounded real part. They come in quotients $\Gamma(1+s_{2T})/\Gamma(1-s_{1T})$ whose arguments have the same imaginary part up to a bounded amount, so the exponential factors cancel and $1/\det F$ is also bounded by a power.
+\end{proof}
+
+\begin{remark}\label{rem:stringgrowth}
+Lemmas~\ref{lem:growth}, \ref{lem:limitF} and \ref{lem:strip} show that $A^{\str}(1,2,\sigma,n)=O(z^{1-s_{12}})$ in $\mathcal R$ and that it obeys (G2) and (G3). So the string obeys \hyp{G} with $b=1$. The other clauses follow by relabelling and because $\mathcal R$ is symmetric under $q\leftrightarrow\tilde q$.
+\end{remark}
+
+\subsection{Independence of channels}
+
+\begin{lemma}\label{lem:channels}
+Let $D\ge4$, $n\ge5$, and let $I\ne J$ be two channels. Then $s_J$ is not constant on any component of $\{s_I=x\}$. (For a pair $I=\{i,j\}$ and $x=0$ in $D=4$ the components are the two branches.)
+\end{lemma}
+\begin{proof}
+Write $P_J=\sum_{i\in J}p_i$, and $J^c$ for the complement of $J$. There are two legs $a\in J$, $b\notin J$ on the same side of $I$; otherwise $J$ would be $I$ or its complement. Rotate $p_a$ and $p_b$ with $p_a+p_b$ fixed. These rotations form a connected group, so they preserve components, and they do not change $s_I$. They change $s_J$ unless $K=P_J-p_a$ is parallel to $p_a+p_b$, or $s_{ab}=0$ on the whole component.
+
+\emph{$K$ parallel to $p_a+p_b$.} Then $P_{J^c}-p_b=-(K+p_a+p_b)$ is parallel to $p_a+p_b$ too. Let $s_{ab}\neq0$, so that $p_a+p_b$ is not null. If $K$ or $P_{J^c}-p_b$ is a single momentum, it is null and parallel to a vector that is not null, so it has to vanish, which has codimension at least two. Otherwise both are sums of at least two momenta, and the condition has codimension at least three. So it cannot hold on a whole component of the hypersurface $s_I=x$.
+
+\emph{$s_{ab}=0$ on the component.} If $I$ or its complement is $\{a,b\}$, use a pair on the other side of $I$; there is one, because neither $J$ nor $J^c$ is a single leg. If not, the side of $I$ that contains $a,b$ has a third leg $c$. Apply the first case to $J'=\{a,b\}$ with the pairs $(a,c)$ and $(b,c)$: $s_{ab}$ can stay zero only if also $s_{ac}=s_{bc}=0$ on the component. But $s_{ab}=s_{ac}=s_{bc}=0$ has codimension at least two for $n\ge5$.
+\end{proof}
+
+\subsection{Non-adjacent legs}
+
+\begin{lemma}\label{lem:nonadjacent}
+Let $\Delta$ obey the field-theory relations, and let $\Delta(1,2,\rho,n)=O(z^\beta)$ under the boost of legs $1,2$ for all $\rho$. Then $\Delta(\alpha)=O(z^{\beta-1})$ for every ordering $\alpha$ in which $1$ and $2$ are not adjacent.
+\end{lemma}
+\begin{proof}
+Let $m(\alpha|\rho)$ be the doubly ordered tree amplitudes of the bi-adjoint scalar \cite{Cachazo:2013iea}. In $\alpha$ they obey the same relations as $\Delta$, and their columns span all solutions. So
+\[
+\Delta(\alpha)=\sum_\rho C(\alpha,\rho)\Delta(1,2,\rho,n),\qquad C=m(\alpha|\cdot)\,m(\cdot|\cdot)^{-1},
+\]
+with both indices of the second factor in the basis $(1,2,\rho,n)$. Consider $m(1,2,\sigma,n|1,2,\rho,n)$ as $z\to\infty$. Diagrams in which $1$ and $2$ meet in one vertex have the propagator $1/s_{12}$ and do not depend on $z$. In all others there is a propagator between $1$ and $2$ with invariant of order $z$. So the limit is $1/s_{12}$ times the matrix of doubly ordered amplitudes $(P,\sigma,n|P,\rho,n)$ with $n-1$ legs, of which $P$ has $P^2=s_{12}\neq0$. This matrix has size $(n-3)!$ and is invertible, although it has only $n-1$ legs: $P$ is off shell, so the field-theory relations that would lower its rank do not hold. Its inverse is, up to sign, the momentum kernel \cite{Bjerrum-Bohr:2010pnr,Mafra:2016ltu}. So $m^{-1}=O(1)$. If $1$ and $2$ are not adjacent in $\alpha$, no diagram has the propagator $1/s_{12}$, so $m(\alpha|\cdot)=O(1/z)$ and $C=O(1/z)$.
+\end{proof}
+
+\section{Uniqueness for given monodromy}\label{sec:unique}
+
+In this section we prove Theorem~\ref{thm:unique} by induction on $n$. For $n=3$ it is \hyp{P}. Let $n\ge4$ and assume it for fewer legs. In $D=4$ the case $n=4$ is completed with the help of $n=5$, see Section~\ref{sec:d4}.
+
+\subsection{Dividing by $F$}
+For a basis put $B=F^{-1}A$. Both $A(\sigma)$ and, for each $\rho$, $F(\sigma,\rho)$ obey the monodromy relations in $\sigma$, whose solution space has the dimension of the basis. So a change of the basis of rows acts on $A$ and on $F$ by the same matrix, and $B$ does not depend on that choice. By \ref{F0} a change of the basis of columns turns $B$ into $B'$ with $B=CB'$, as for $A^{\YM}$. So the $B$'s are the values, in different bases, of one object that obeys the field-theory relations. The coefficients of these relations are singular only at $s_J=0$.
+
+\subsection{$B$ has no massive poles}\label{sec:massive}
+Let $s_I=x\neq0$ at a generic point. For $n\geq5$ no other channel is constant there, by Lemma~\ref{lem:channels}; for $n=4$ this is clear. So at generic points no other channel is an integer, as Corollary~\ref{cor:zeros} requires.
+\begin{itemize}
+\item Let $x$ not be a positive integer. Choose a basis $(a,\rho,b,c)$ with $c\in I$ and $a,b\notin I$. The neighbours of $c$ in every ordering of the basis are $a$ and $b$, so $I$ is not planar in any of them. By \hyp{P} and \ref{F1} neither $A$ nor $F$ has a pole. $I$ is special, so by Corollary~\ref{cor:zeros} $\det F$ is finite and non-zero. So $B$ is regular.
+\item Let $x$ be a positive integer. Choose a basis with $b\in I$ and $a,c\notin I$. There are no tachyons, so $A$ has no pole at $s_I=x>0$, and neither has $F$. $I$ is not special, so by Corollary~\ref{cor:zeros} $\det F$ is finite and non-zero. So $B$ is regular.
+\end{itemize}
+The choices are possible because $2\le|I|\le n-2$. By the previous subsection the result holds in every basis. In particular $A=FB$ has massive poles only where $F$ has them: \emph{the massive poles lie at $s_I=-1,-2,\dots$}.
+
+\subsection{Massless poles}\label{sec:massless}
+At $s_I=0$ the residue of $A$ is made of amplitudes with fewer legs, which by induction are those of the string. (Only gluons are exchanged there in the string's gluon trees.) So $\Res A=\Res A^{\str}=F\Res A^{\YM}$. By Corollary~\ref{cor:zeros} $F$ is invertible there, so $\Res B=\Res A^{\YM}$. In $D=4$ this holds on each branch. Hence
+\[
+\Delta=B-A^{\YM}
+\]
+is gauge invariant, obeys the field-theory relations and has no poles in codimension one, away from points where all invariants vanish. (Such points have codimension one only for $n=4$ in $D=4$, see Section~\ref{sec:d4}.) For $P^2=s_{12}\ne0$ and generic momenta of the other legs the variety of momenta is smooth along the orbit of a boost of legs $1,2$, and what is left of the singular set has codimension at least two. So by Hartogs' theorem $\Delta$ is holomorphic along the orbit, except possibly at $z=0,\infty$. For $n=4$ Lemma~\ref{lem:channels} is not available, but we keep $s_{12}\ne0$, and then $s_{23}=0$ and $s_{13}=0$ do not meet because $s_{12}+s_{23}+s_{13}=0$. At each of them the residues agree, so $\Delta$ is again holomorphic along the orbit.
+
+\subsection{Growth}\label{sec:laurent}
+Take $0<s_{12}<\min(\delta,2-b)$ in $\mathcal R$, and the basis $(1,2,\sigma,n)$ for rows and columns.
+\begin{itemize}
+\item \emph{Ray.} By (G1) and Lemma~\ref{lem:limitF}, $B=F^{-1}A=O(z^{b+s_{12}})$ as $z\to+\infty$, with $b+s_{12}<2$. With Lemma~\ref{lem:growth}, $\Delta(1,2,\sigma,n)=O(z^{b'})$ with $b'=\max(b+s_{12},1)<2$.
+\item \emph{Right half-plane.} By (G2) and Lemma~\ref{lem:strip}, $\Delta(1,2,\sigma,n)$ is bounded by a power for $\Rea z\ge a$, where we enlarge $a$ if Lemma~\ref{lem:strip} needs it. (If $a$ is enlarged, (G2) and (G3) for both orderings still give finite order in the larger strip.)
+\item \emph{Left half-plane.} The same holds for $\Delta(2,1,\sigma,n)$ with $z\to-z$. The field-theory relations carry it to $\Delta(1,2,\sigma,n)$ with coefficients that are rational in $z$. So $\Delta(1,2,\sigma,n)$ is bounded by a power for $\Rea z\le-a$ and $|z|$ large.
+\item \emph{Strip.} By (G3) and Lemma~\ref{lem:strip} $\Delta(1,2,\sigma,n)$ has finite order in each half-strip $|\Rea z|\le a$, $\pm\Ima z\ge Y$, and on the edges it is bounded by a power. By the theorem of Phragm\'en and Lindel\"of it is bounded by a power inside.
+\end{itemize}
+So $\Delta(1,2,\sigma,n)$, holomorphic for $z\in\C^*$, has at most a pole at $z=\infty$, and by exchanging the null directions also at $z=0$. It is a Laurent polynomial in $z$, and by the bound on the ray its powers are strictly below $2$ and strictly above $-2$. This was shown on an open set of real momenta and boosts. The Laurent coefficients are holomorphic functions on the smooth part of the variety of momenta and boosts. This variety is irreducible, because the momenta can be built up two at a time with irreducible quadrics as fibres, and so its smooth part is connected. Hence the coefficients of $z^k$ with $|k|\ge2$ vanish everywhere. By relabelling, for every ordering and every pair of adjacent legs only $z^{-1},z^0,z^1$ occur.
+
+Apply Lemma~\ref{lem:nonadjacent} with $\beta=1$ for $z\to\infty$, and with the null directions exchanged for $z\to0$. In an ordering where the pair is not adjacent $\Delta$ is rational in $z$ by the relations, and it is holomorphic on $\C^*$ as before, so it is again a Laurent polynomial. For such a pair only $z^0$ occurs. The generators of these boosts, for all choices of $q,\tilde q$, span the Lie algebra of the rotations that fix $P$. So we have shown:
+\begin{equation}\label{eq:inv}
+\parbox{0.85\textwidth}{\emph{$\Delta(1,2,\dots,n)$ does not change when the momenta and polarisations of two non-adjacent legs are rotated together with their total momentum fixed.}}
+\end{equation}
+
+\subsection{Rigidity for $D\ge5$}\label{sec:rigid}
+\emph{$n\ge5$.} Leg $1$ is not adjacent to legs $3$ and $4$. Rotations of legs $1,3$ that fix $p_1$ and $p_3$ form $\SO(D-2)$, acting on the polarisations of both legs, which modulo gauge transformations are vectors orthogonal to $p_1$ and $p_3$. For $D-2\ge3$ the only invariant bilinear form on two vectors is the scalar product, also when $\epsilon$-tensors are allowed. So \eqref{eq:inv} gives
+\[
+\Delta=\ang{\eps_1,R\eps_3}\,g ,
+\]
+where $R$ is an isomorphism from the polarisation space of leg $3$ to the dual one of leg $1$, and $g$ does not depend on $\eps_1$ or $\eps_3$. In the same way $\Delta=\ang{\eps_1,R'\eps_4}\,g'$, where $g'$ does not depend on $\eps_1$ or $\eps_4$. If $\Delta\neq0$, these are, for generic $\eps_3,\eps_4$, two proportional non-zero linear functions of $\eps_1$, so $R\eps_3$ and $R'\eps_4$ are parallel. This is false for generic $\eps_3,\eps_4$, since $R$ is injective on a space of dimension $D-2\geq3$. So $\Delta=0$.
+
+\emph{$n=4$.} The field-theory relations are solved by $\Delta(1,2,3,4):\Delta(1,3,4,2):\Delta(1,4,2,3)=s_{13}:s_{14}:s_{12}$, so $Y=\Delta(1,2,3,4)/s_{13}$ is symmetric in all legs. The invariant $s_{13}$ does not change when legs $1,3$ are rotated, so $Y$ is invariant under rotations of this pair, and by symmetry of every pair. The argument for $n\geq5$, with the pairs $(1,3)$ and $(1,4)$, gives $Y=0$.
+
+So $\Delta=0$ and $A=F\,A^{\YM}$. This proves Theorem~\ref{thm:unique} for $D\ge5$.
+
+\subsection{Rigidity for $D=4$}\label{sec:d4}
+Here $\SO(D-2)$ is abelian and the argument must be changed. Write $p_i=\lambda_i\tilde\lambda_i$.
+
+\emph{$n=4$.} As before $Y$ is invariant under rotations of every pair, so every pair has spin zero. Two legs of opposite helicity have total helicity $\pm2$ along their axis in their rest frame, hence spin at least two. So $Y$ vanishes unless all helicities are equal. For four positive helicities $[12][34]/(\ang{12}\ang{34})$ is totally symmetric, has the right helicity weights and is invariant under rotations of every pair. The quotient of $Y$ by it is a function of the $s_{ij}$ that is invariant as well, hence a constant $c$:
+\begin{equation}\label{eq:f3}
+\Delta_4=c\,s_{13}\,\frac{[12][34]}{\ang{12}\ang{34}} .
+\end{equation}
+This is the amplitude with one $F^3$ vertex. Its only pole is on the locus where all $\lambda_i$ are parallel. This has codimension one in four-point kinematics, but there $s_{12}=s_{23}=s_{13}=0$, and \hyp{P} says nothing about points where all channels vanish at once. So the conditions at four points do not exclude \eqref{eq:f3}. We now show that it is excluded by the conditions at $n=5$.
+
+\emph{$n=5$.} From four points we use only that $\Delta_4$ has the form \eqref{eq:f3} with some constant $c$. So there is no circularity in going to five points before $n=4$ is finished. Consider $B(1^-,2^+,3^+,4^+,5^+)$, for which the Yang--Mills amplitude vanishes. By Section~\ref{sec:massive} it has no massive poles.
+
+\emph{Its massless poles.} Let $F_4$ be the matrix $F$ at four points, here a single function. Let $I=\{i,j\}$, $s_I=0$, and let $w$ be a solution of the four-point field-theory relations. Let $A_3\ast w$ be the vector over the five-point orderings that equals $A_3(i,j,\cdot)\,w$ where $I$ is planar and zero elsewhere. Then
+\begin{equation}\label{eq:F5}
+F\,(A_3\ast w)=A_3\ast(F_4\,w)\qquad\text{at }s_I=0 .
+\end{equation}
+For $w=A_4^{\YM}$ this is the factorisation of $A^{\YM}$ and $A^{\str}$. It holds for every $w$, because at four points the solution space is one-dimensional over the functions of the $s_{ij}$, and $F$ depends on the $s_{ij}$ only. By \hyp{P} the residue of $A$ is $\sum_hA_3\ast F_4(A_4^{\YM}+\Delta_4)$, so by \eqref{eq:F5} that of $B$ is
+\[
+\Res_{s_I=0}B=\sum_hA_3\ast A_4^{\YM}+\sum_hA_3\ast\Delta_4 .
+\]
+The first sum is the residue of $A^{\YM}(1^-,2^+,3^+,4^+,5^+)=0$. Only the second is left.
+
+$\Delta_4$ needs equal helicities, so leg $1$ must sit in $A_3$. In the ordering $(1,2,3,4,5)$ this leaves the pairs $(1,2)$ and $(1,5)$. The three-point vertex then has helicities $(-,+,-)$, so it lives on $[12]=0$ or $[15]=0$. All other channels have zero residue, and so do the branches $\ang{12}=0$ and $\ang{15}=0$. Hence $G=[12][15]\,B(1^-,2^+,3^+,4^+,5^+)$ has no poles in codimension one.
+
+The variety $\sum_{i=1}^5\lambda_i\tilde\lambda_i=0$ is a complete intersection. It is singular only where all $\lambda_i$ are parallel and all $\tilde\lambda_i$ are parallel, which has codimension five. So it is normal, and $G$ is regular. On $[12]=0$, however,
+\[
+G=[15]\,\frac{A_3(1^-,2^+,-P^-)}{\ang{12}}\,\Delta_4(P^+,3^+,4^+,5^+).
+\]
+By \eqref{eq:f3} the last factor has a pole along the locus in $\{[12]=0\}$ where $\lambda_3,\lambda_4,\lambda_5$ and $\lambda_P$ become parallel, while $[15]$ and the three-point factor stay finite and non-zero at its generic points. This contradicts regularity unless $c=0$. The case of four negative helicities is the mirror image. So Theorem~\ref{thm:unique} holds for $n=4$, and the induction can proceed.
+
+\emph{$n\ge5$.} By \eqref{eq:inv} $\Delta$ is invariant under rotations of the pairs $(1,3)$ and $(1,4)$. Let $L$ be the $2\times3$ matrix with columns $\lambda_1,\lambda_3,\lambda_4$, and $M$ the $3\times2$ matrix with rows $\tilde\lambda_1,\tilde\lambda_3,\tilde\lambda_4$. Then $K=LM$ is the total momentum of the three legs, and $\det K\ne0$ at generic points. (This needs $n\ge5$: for $n=4$ we have $K=-p_2$ and $\det K=0$.) A matrix $g\in\mathrm{GL}(3)$ acts by $L\to Lg$, $M\to g^{-1}M$ and keeps $K$ fixed.
+
+A rotation of legs $1,3$ with $p_1+p_3$ fixed multiplies the $2\times2$ matrix $(\lambda_1\,\lambda_3)$ from the left by some $m\in\mathrm{SL}(2)$. This is the same as multiplying it from the right by $h=(\lambda_1\,\lambda_3)^{-1}m\,(\lambda_1\,\lambda_3)$. Since $p_1+p_3$ is fixed, the matrix with rows $\tilde\lambda_1,\tilde\lambda_3$ is multiplied from the left by $h^{-1}$. Every $m\in\mathrm{SL}(2)$ occurs, because $p_1+p_3$ is not null. The polarisations rotate with the spinors up to gauge transformations, so $\Delta$ is invariant as a function of the spinors. So the rotations of this pair are the subgroup $\mathrm{SL}(2)\subset\mathrm{SL}(3)$ that acts on the legs $1,3$, and likewise for the legs $1,4$. The two subgroups generate $\mathrm{SL}(3)$, because the elementary matrices that mix legs $3$ and $4$ are commutators of those that mix $1,3$ and $1,4$. The variety $\sum_i\lambda_i\tilde\lambda_i=0$ is a complete intersection whose singular set has codimension $2n-5$, so it is normal, and $\Delta$, which has no poles in codimension one, is regular on it. So $\Delta$ is defined on the whole orbit of $\mathrm{SL}(3)$. It is invariant under both subgroups, hence constant on the orbit.
+
+The $2\times2$ minors of $L$ and of $M$ give a column $v$ with $Lv=0$ and a row $w$ with $wM=0$, and $wv=\det K$ by the Cauchy--Binet formula. For $E=1+s\,vw$ we have $LE=L$, $EM=M$ and $\det E=1+s\det K$. Given $t\ne0$, choose $s$ such that $\det E=1/t$. Then $g=E\,\mathrm{diag}(t,1,1)$ is in $\mathrm{SL}(3)$, and it changes $(\lambda_1,\tilde\lambda_1)$ to $(t\lambda_1,t^{-1}\tilde\lambda_1)$ and leaves the other spinors as they are. So $\Delta$ does not change under this scaling. But it is multiplied by $t^{2}$ or $t^{-2}$, according to the helicity of leg $1$. So $\Delta=0$ for every choice of helicities. This completes the proof of Theorem~\ref{thm:unique}. \qed
+
+\section{Proof of the main theorem, and double copies}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:phases} gives the relations for the insertions of one leg for every $n$ and every labelling, and Proposition~\ref{prop:real} gives $\kappa^2\ge0$.
+
+If $\kappa^2>0$ take $\kappa>0$. The two relations are the real and imaginary parts of the monodromy relation of one leg, with $\alpha'=\kappa/\pi$. By Lemma~\ref{lem:oneleg} they imply all monodromy relations. Theorem~\ref{thm:unique}, after rescaling the momenta, gives case (ii). Its proof puts the massive poles at $\alpha's_I=-k$.
+
+If $\kappa=0$ the relations are $U(1)$ decoupling and the fundamental BCJ relation for all labellings. By Lemma~\ref{lem:oneleg} they imply all field-theory relations. The proof of Theorem~\ref{thm:unique} applies with $F=1$, and Lemmas~\ref{lem:limitF} and \ref{lem:strip} are not needed. In Section~\ref{sec:massive}, for any $x\ne0$ choose a basis with $c\in I$ and $a,b\notin I$. Then $I$ is not planar in any ordering of the basis, so by \hyp{P} there is no pole, and the relations carry this to all orderings: there are no massive poles. The massless poles are those of Yang--Mills theory by induction. Sections~\ref{sec:laurent}, \ref{sec:rigid} and \ref{sec:d4} give $\Delta=0$, with $b$ in place of $b+s_{12}$.
+
+The cases exclude each other: the string amplitudes have massive poles and those of Yang--Mills theory have none.
+\end{proof}
+
+\begin{corollary}\label{cor:klt}
+Let $M_n=\sum A_L\,\mathcal S\,A_R$ for all $n$, where $\mathcal S$ is the standard KLT kernel of field theory, or that of string theory with some $\alpha'$ \cite{Kawai:1985xq,Bjerrum-Bohr:2010pnr}. Let $A_L$ and $A_R$ obey the hypotheses of Theorem~\ref{thm:main}, with the relations that belong to $\mathcal S$. Then for all $n$ the $M_n$ are the tree amplitudes of gravitons, $B$-fields and dilatons in the double copy of Yang--Mills theory, or in the type II superstring.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} and the KLT formula.
+\end{proof}
+This is the only statement about gravity in this paper, and it does not derive the graviton. The assumption is on the two factors and on the kernel, not on $M_n$. The relations of the factors alone do not fix the kernel, which could be multiplied by a symmetric function of the $s_{ij}$.
+
+\section{The relations from trees with four legs}\label{sec:tower}
+
+In this section we prove Theorem~\ref{thm:second}. No relation is assumed above four legs. The price is that we use factorisation on massive states and ask for Regge falloff at every $n$.
+
+\subsection{Hypotheses on the tower}
+We take $D=10$. The states \emph{made from} $X$ and a gluon $g$, in this order, are the vectors $\sum_Y|Y\rangle\,A(Y,X,g)$ at each mass, and likewise for the order $(g,X)$. We also call them the \emph{neighbours} of $X$. The \emph{tower} $\mathcal T$ is the smallest space of states that contains the gluon and, with $X$, all neighbours of $X$. The distance $d(X)$ is the smallest number of gluons that must be attached, one after another, to a gluon to reach $X$. We put $d=0$ for the gluon. For massive legs we keep $s_{ij}=2p_i\cdot p_j$ and $s_I=(\sum_{i\in I}p_i)^2$, and $M_i$ is the mass of leg $i$.
+
+\smallskip\noindent\textbf{Hypothesis (U) (factorisation and unitarity).} Planar trees $A(X_1,\dots,X_n)$ are defined for legs in $\mathcal T$, and also when one or two legs are other states that are exchanged in such trees. They are cyclic, Poincar\'e and gauge invariant, and meromorphic with simple poles in planar channels. The residue at $s_I=-M^2$ is the sum over the exchanged states of mass $M$ of the products of the two smaller trees. For each $M$ there are finitely many states, all of positive norm. Residues at real Lorentzian momenta respect this: the tree with all momenta reversed, the order reversed and the states conjugated is the complex conjugate, up to the usual factors, and $\mathcal T$ is closed under conjugation. So orthogonality below refers to the hermitian product. There are no tachyons, the gluon is the only massless state of $\mathcal T$, and the three-gluon tree is that of Yang--Mills theory.
+
+\smallskip\noindent\textbf{Hypothesis (E) (exchange relation of four gluons).} There is an $\alpha'>0$ such that $\sin(\pi\alpha's_{23})A_4(1,2,3,4)=\sin(\pi\alpha's_{13})A_4(2,1,3,4)$ for four gluons and all relabellings.
+
+\smallskip
+From here on $\alpha'=1$. The other two hypotheses concern boosts. In \hyp{H} and in \hyp{C} the momenta and the null directions are real at $z=1$, for a metric of any signature, and then $z$ is made complex. As in Section~\ref{sec:growth} we boost two legs $i,j$, momenta and polarisations, with null directions $q,\tilde q$ orthogonal to $P=p_i+p_j$. For $n\ge5$ we also consider boosts for which $q,\tilde q$ are orthogonal to the momentum of one further leg $l$, a gluon. We then say that leg $l$ is \emph{at rest}; all $s_{lk}$ are constant along such a boost. The legs $i,j$ are neighbours in the ordering, or become neighbours when the leg at rest is taken out. Let $b_1,\dots,b_m$ be the legs other than $i,j$ and the leg at rest, in their cyclic order starting from $j$, and write $s_{jb_r}=c_rz+\dots+d_r/z$. The \emph{sign condition} is that $c_1+\dots+c_r>0$ and $d_1+\dots+d_r>0$ for $1\le r\le m-1$. For $r=m$ both sums vanish. For $n=4$ there is one condition, $c_1>0$ and $d_1>0$.
+
+\smallskip\noindent\textbf{Hypothesis (H) (falloff).} For all trees of \hyp{U} with $n\ge4$ and at most one leg outside $\mathcal T$, and for all these boosts, let the sign condition hold and let $P^2$ lie above a threshold that depends on the states. If there is a leg $l$ at rest, let $(P+p_l)^2$ also lie above such a threshold. Then for $z\to\infty$ and for $z\to0$:
+\begin{enumerate}[label=(H\arabic*)]
+\item for every $\eps>0$ the tree falls like a negative power of $|z|^{\pm1}$, uniformly in $|\arg z|\le\pi-\eps$;
+\item outside discs of any fixed radius, however small (in $z$ or in $1/z$), around its poles it has finite order;
+\item if all legs are gluons and none is at rest, the threshold for $P^2$ can be chosen below $2$.
+\end{enumerate}
+
+\smallskip\noindent\textbf{Hypothesis (C) (crossing time).} Let $1,2$ be gluons and $X,X'$ in $\mathcal T$. Boost legs $1,2$, so that $s_{1X}=cz+\mathrm{const}+d/z$, and let $cd>0$. Let $P^2=s_{12}$ lie above a threshold that depends on $X,X'$. Then
+\[
+e^{\pi|\Ima s_{1X}|}\,A(1,X,2,X')\to0\qquad\text{as }z\to\infty\text{ and as }z\to0
+\]
+like a negative power of $|z|^{\pm1}$, uniformly outside discs of any fixed radius, however small (in $s_{1X}$), around the poles.
+
+\smallskip
+Some comments are in order.
+\begin{itemize}
+\item (H1) extends Regge behaviour to complex $z$ and to all $n$: all poles that move with $z$ are near the negative axis, and the exchange between the pair and the other legs falls when $P^2$ is large enough. (H1) and (H2) prescribe no rate and no phase. Yang--Mills trees grow like $z$ for every $P^2$, so they are excluded.
+\item (H3) is quantitative. It says that the intercept of gluon trees is below two when measured in units of the slope, and it takes the place of \hyp{G}. For four gluons it does not follow from the other conditions on relations and growth: $A_4^{\str}(1+c\,s_{12}s_{23}s_{13})$ obeys \hyp{E}, and it obeys (H1), (H2) and \hyp{C} for $P^2>3$, but not (H3). This example has states of negative norm at high levels, so it violates \hyp{U}. We do not decide whether (H3) follows from the other hypotheses together.
+\item \hyp{C} concerns the ordering in which the two gluons are attached to \emph{opposite} edges of $X$. It prescribes a rate, and the rate contains the $\alpha'$ of \hyp{E}. In the $s$-channel with energy $E$ in the rest frame, a factor $e^{i\pi\alpha'E^2}$ is a time delay of $2\pi\alpha'E$. This is the time that light needs to run along an open string of energy $E$ from one end to the other. So \hyp{C} can be read as the statement that no signal along the string is faster. This reading is not used in the proof. For the delay in four-string scattering see \cite{Dodelson:2015uoa}. For four gluons near the forward direction the same suppression is the ``forward ultrasoftness'' of Wan, Wang and Zhou \cite{Wan:2026zss}, who also motivate it from string theory. We ask for it at large $P^2$, for all states of the tower.
+\item \hyp{C} is asked for all states of the tower, and it is strong. The proofs of Lemma~\ref{lem:four} and Proposition~\ref{prop:tower} show that under the other hypotheses it is equivalent to the string relations for trees with two gluons and two states of the tower. We do not claim to derive these relations from something weaker. What the theorem says is that nothing of this kind is needed for five or more legs.
+\end{itemize}
+
+\begin{proposition}\label{prop:tower}
+The trees of the open superstring with external states in the tower of the gluon, and with the further legs allowed in \hyp{U}, obey \hyp{U}, \hyp{E}, \hyp{H} and \hyp{C}. For gluons the threshold in \textup{(H3)} is $1$.
+\end{proposition}
+The proof is in Appendix~\ref{app:tower}.
+
+\begin{lemma}\label{lem:regionT}
+For all masses there are open sets of real momenta and boosts, in a metric of suitable signature, that obey the sign condition, with $P^2$, and $(P+p_l)^2$ if a leg is at rest, as large as we like.
+\end{lemma}
+\begin{proof}
+Use signature $(5,5)$. Let $q\cdot\tilde q=1$ and let $\Pi$ be the orthogonal complement of $q,\tilde q$, of signature $(4,4)$. In $\Pi$ there are pairs of vectors with any prescribed norms and scalar product, and the orthogonal group acts transitively on non-zero vectors of a given norm. Put $p_{b_r}=\gamma_r\tilde q+\delta_rq+v_r$, $p_j=q+\tilde q+v$, $p_i=-q-\tilde q+v'$ and $p_l=v_l$, with $v_r,v,v',v_l\in \Pi$. Then $c_r=2\gamma_r$ and $d_r=2\delta_r$, so the sign condition can be met with $\sum\gamma_r=\sum\delta_r=0$. The masses prescribe the norms of all vectors in $\Pi$. Since $m\ge2$, there are at least two vectors $v_r$, and their scalar product is free. So the norm of $S=\sum_rv_r$ is free too. We have $v+v'+v_l=-S$, so $(P+p_l)^2=S^2$. Choose $v_l$ of the prescribed norm such that $P^2=(S+v_l)^2$ has the desired value, and then split $P=v+v'$ into vectors of the prescribed norms. Without a leg at rest, put $v_l=0$; then $P^2=S^2$.
+\end{proof}
+
+The momenta with given masses form a variety. We always mean the closure of the part where all partial sums of momenta are non-null. There the momenta can be built up two at a time, with smooth affine quadrics of dimension $8$ as fibres, so the variety is irreducible. An identity between trees that holds on an open set of real momenta therefore holds everywhere.
+
+\begin{lemma}\label{lem:zero}
+Let $\Omega$ be a finite sum of trees multiplied by functions holomorphic for $z\ne0$, all for the same boost of legs $i,j$ as in \hyp{H}. Assume that the moving poles of the trees, if there are any, lie at integer values of the invariants up to a constant. Assume also that for $z\to\infty$ and for $z\to0$ each term is of finite order outside small discs and falls for $|\arg z|\le\pi-\eps$, for every $\eps>0$, outside such discs. If $\Omega$ has no poles in the channels that separate $i$ from $j$, then $\Omega=0$. In particular its residues in the channel $\{i,j\}$ vanish.
+\end{lemma}
+\begin{proof}
+Only channels that separate $i$ from $j$ move with $z$. So $\Omega$ is holomorphic for $z\neq0$. The invariants are $cz+\mathrm{const}+O(1/z)$, so small discs around the poles form clusters of bounded size, and by the maximum principle the bounds hold inside the discs too. Let $\varrho$ be the order at $z\to\infty$ and take $\eps<\pi/(2\varrho)$. By the theorem of Phragm\'en and Lindel\"of $\Omega$ is bounded in the sector $|\arg(-z)|\le\eps$. So $\Omega$ is regular at $z=\infty$, and it vanishes there. The same holds at $z=0$. So $\Omega$ is holomorphic on the whole Riemann sphere, hence constant in $z$, and the constant is zero. This holds for the momenta of Lemma~\ref{lem:regionT}, and therefore for all momenta. In particular $\Omega=0$ also near the poles in the channel $\{i,j\}$, so the residues there vanish.
+\end{proof}
+If the functions are constant along the boost, the bounds are those of \hyp{H}. The condition on the poles holds in each application below. In Lemma~\ref{lem:four} they are at integers because $X$ is good, a property defined there; in Lemma~\ref{lem:closed} there are no moving poles, and in Proposition~\ref{prop:W} all masses squared are integers.
+
+\subsection{Two gluons and two states}
+In this subsection $1$ and $2$ are gluons and $X,X'\in\mathcal T$. The letters $a,b,c$ now stand for invariants. Put
+\[
+a=s_{1X},\quad b=s_{12},\quad c=s_{2X},\quad \delta=M_X^2-M_{X'}^2,\qquad a+b+c=\delta,\qquad \mathsf s_x=\sin\pi x .
+\]
+Then $(p_1+p_X)^2=a-M_X^2$, so a state $Y$ exchanged in the channel $\{1,X\}$ gives a pole at $a=-(M_Y^2-M_X^2)$; likewise for $c$. The trees and the variables in which they have poles are
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+$T_{12}=A(X,1,2,X')$: $a,b$ & $T_{21}=A(X,2,1,X')$: $c,b$ & $Q=A(1,X,2,X')$: $a,c$\\
+$T'_{12}=A(X',1,2,X)$: $c,b$ & $T'_{21}=A(X',2,1,X)$: $a,b$ & $\bar Q=A(2,X,1,X')$: $a,c$
+\end{tabular}
+\end{center}
+Write $(X1|Y)$ and $(1X|Y)$ for the trees with three legs $A(X,1,Y)$ and $A(1,X,Y)$, that is, for the couplings of $X$, gluon $1$ and $Y$ in the two cyclic orders. In a residue the exchanged state $Y$ also couples to the other two legs, and we write this second factor as $(Y|2X')$, again in cyclic order. We call $X$ \emph{good} if for every $Y$ to which $X$ and a gluon couple $m=M_Y^2-M_X^2$ is an integer and
+\begin{equation}\label{eq:good}
+(1X|Y)=-(-1)^m(X1|Y).
+\end{equation}
+
+\begin{lemma}\label{lem:four}
+Assume \hyp{U}, \hyp{E}, \hyp{H} and \hyp{C}. Then every $X\in\mathcal T$ is good, $M_X^2$ is an integer, and
+\begin{equation}\label{eq:FG}
+T_{12}=-\frac{\mathsf s_{a+b}}{\mathsf s_b}\,Q,\qquad T_{21}=\frac{\mathsf s_a}{\mathsf s_b}\,Q
+\end{equation}
+for all $X,X'\in\mathcal T$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: two gluons.} All poles of the four-gluon trees are at integers: $A_4(2,1,3,4)$ has no pole in $s_{23}$, so by \hyp{E} the poles of $A_4(1,2,3,4)$ in $s_{23}$ are at zeros of $\sin\pi s_{23}$, and the other channels follow by relabelling. At $s_{12}=-n$ we have $s_{13}=n-s_{23}$, so by \hyp{E} $\Res A_4(1,2,3,4)=-(-1)^n\Res A_4(2,1,3,4)$. Let $|12\rangle$ and $|21\rangle$ be the states at level $n$ made by the two gluons in the two orders. By the relation of the residues, $|12\rangle+(-1)^n|21\rangle$ is orthogonal to all states made by two gluons, so its norm is zero, and by positivity it vanishes. For $n\ge1$ this argument uses real Lorentzian momenta, and extends to complex ones because residues are polynomials. For $n=0$ it is the antisymmetry of the Yang--Mills vertex. So
+\begin{equation}\label{eq:twist}
+|21\rangle=-(-1)^n|12\rangle
+\end{equation}
+as vectors, in any tree. In particular the gluon is good.
+
+\emph{Step 2: if $X$ is good, then for every $X'\in\mathcal T$}
+\begin{equation}\label{eq:FGgen}
+T_{12}=-\frac{\mathsf s_c}{\mathsf s_{a+c}}Q,\quad T_{21}=-\frac{\mathsf s_a}{\mathsf s_{a+c}}\bar Q,\quad T'_{12}=-\frac{\mathsf s_a}{\mathsf s_{a+c}}Q,\quad T'_{21}=-\frac{\mathsf s_c}{\mathsf s_{a+c}}\bar Q .
+\end{equation}
+Boost legs $1,2$ and put $h=\mathsf s_cQ+\mathsf s_{a+c}T_{12}$. Here $a+c=\delta-b$ is constant along the boost. The poles of $Q$ in $c$ are at integers, because $X$ is good, and cancel against $\mathsf s_c$. At $a=-m$ we have $\mathsf s_c=(-1)^m\mathsf s_{a+c}$. The residues of $Q$ and $T_{12}$ there are $(1X|Y)(Y|2X')$ and $(X1|Y)(Y|2X')$ with the same second factor, so by \eqref{eq:good} they cancel in $h$. So $h$ has no poles in $a$ or $c$, that is, in the channels that separate leg $1$ from leg $2$. The remaining poles, in $b$, are in the channel $\{1,2\}$. We have $|\mathsf s_c|\le\mathrm{const}\,e^{\pi|\Ima a|}$, so the first term of $h$ falls by \hyp{C}, outside discs. The second falls by (H1) and has finite order by (H2), after $z\to-z$ if needed for the sign condition. By Lemma~\ref{lem:zero}, $h=0$. The other three relations follow in the same way; $\delta$ need not be an integer.
+
+\emph{Step 3: if $X$ is good, $Y$ a neighbour of $X$ and $X'\in\mathcal T$ a state to which $Y$ and a gluon couple, then $\delta$ is an integer.} Suppose $\delta\notin\mathbb Z$. Poles in $b$ are at integers $b=-n$ by Step 1 and \hyp{U}. There $\mathsf s_{a+c}\ne0$ and $Q$ is regular, so by \eqref{eq:FGgen} $T_{12}$ has no poles in $b$. Its only poles are at $a=-m$, with $m$ bounded below. At $c=-m$, \eqref{eq:FGgen} gives
+\[
+\Res Q\ \propto\ \mathsf s_{a-m}\,T_{12}\big|_{c=-m}.
+\]
+The left side is a polynomial in the momenta and polarisations, because finitely many states contribute. The right side vanishes at every large positive integer $a$, where $T_{12}$ is finite. A polynomial on an irreducible variety that vanishes on infinitely many of the hypersurfaces $a=N$ is zero. So $\sum_Y(X2|Y)(Y|X'1)=0$, where the sum is over the states of mass $M_Y$. The same argument with $T'_{21}$ and $\bar Q$, and \eqref{eq:good} for $X$, gives $\sum_Y(X2|Y)(Y|1X')=0$. When the directions and polarisations of $X$ and $2$ vary at fixed $p_Y$, the $(X2|Y)$ span the neighbours of $X$ of this mass. So $Y$ does not couple to $X'$ and a gluon in either order, a contradiction.
+
+\emph{Step 4: if $X$ is good, so is every neighbour $Y$ of $X$.} Let $X'\in\mathcal T$ be a state to which $Y$ and a gluon couple. Now $\delta\in\mathbb Z$, so $\mathsf s_{a+c}=-(-1)^\delta\mathsf s_b$. Let $\Psi=\bar Q-(-1)^\delta Q$. At $b=-n$ the left sides of the first two relations in \eqref{eq:FGgen} have residues related by \eqref{eq:twist}, and $\mathsf s_c=-(-1)^{\delta+n}\mathsf s_a$. This gives $\bar Q=(-1)^\delta Q$ there. At integers $b$ where the left sides have no pole, the zero of $\mathsf s_b$ on the right requires $Q=\bar Q=0$. In both cases $\Psi=0$, so $\Psi$ vanishes at every integer $b$. So
+\[
+L=\frac{\mathsf s_c}{\mathsf s_{a+c}}\Psi=(-1)^\delta T_{12}-T'_{21}
+\]
+has no poles in $b$. It only has poles in $a$, at $a=-m$ with $m$ bounded below. As in Step 3 the residue of $\Psi$ at $c=-m$ is $\mathsf s_{a-m}L$ up to a constant, a polynomial that vanishes at all large integers $a$. So it is zero. With \eqref{eq:good} for $X$ this reads
+\[
+\sum_Y(X2|Y)\bigl[(Y|X'1)+(-1)^{\delta+m}(Y|1X')\bigr]=0,\qquad \delta+m=M_Y^2-M_{X'}^2 .
+\]
+As in Step 3 the bracket vanishes for each neighbour $Y$ of $X$. This is \eqref{eq:good} for $Y$.
+
+\emph{Step 5.} By induction on $d(X)$ all of $\mathcal T$ is good and all $M_X^2$ are integers. Now $X'$ is good too. So \eqref{eq:FGgen} holds with $X$ and $X'$ exchanged. This exchanges $T_{12}$ with $T'_{12}$ and $Q$ with $\bar Q$, and replaces $a,c$ by $s_{1X'}=c-\delta$ and $s_{2X'}=a-\delta$. The third relation becomes $T_{12}=-(-1)^\delta(\mathsf s_c/\mathsf s_{a+c})\,\bar Q$. Compared with the first it gives $\bar Q=(-1)^\delta Q$. With $\mathsf s_{a+c}=-(-1)^\delta\mathsf s_b$ and $\mathsf s_c=-(-1)^\delta\mathsf s_{a+b}$, \eqref{eq:FGgen} becomes \eqref{eq:FG}.
+\end{proof}
+
+\subsection{Any number of legs}
+For a gluon $1$ and states $a_2,\dots,a_n\in\mathcal T$ let
+\[
+W_n(1;a_2,\dots,a_n)=\sum_{k=1}^{n-1}e^{i\pi\Sigma_k}A(1\text{ in slot }k),
+\]
+where $\Sigma_k$ is the sum of $s_{1j}$ over the legs before slot $k$. Since $\sum_js_{1j}=0$, a cyclic rotation of $(a_2,\dots,a_n)$ changes $W_n$ by a phase only. Everything below holds in the same way with $e^{-i\pi\Sigma_k}$.
+
+\begin{lemma}\label{lem:closed}
+Let $Y$ be orthogonal to $\mathcal T$. Then $A(X_1,\dots,X_m,Y)=0$ for all $X_i\in\mathcal T$ and $m\ge2$. So only states of $\mathcal T$ are exchanged in trees with legs in $\mathcal T$.
+\end{lemma}
+\begin{proof}
+\emph{$m=2$.} We use induction on $d(X_2)$. If $X_2$ is a gluon, the claim is the definition of $\mathcal T$. Otherwise $X_2$ is made from a gluon $g$ and a state $Z'\in\mathcal T$ with $d(Z')=d(X_2)-1$. Suppose it is made in the order $(Z',g)$, and boost $Z',g$ in $A(X_1,Z',g,Y)$. The only channel that separates them is $\{X_1,Z'\}$. A state $V$ exchanged there gives $A(X_1,Z',V)\,A(V,g,Y)$. If $V\in\mathcal T$ the second factor vanishes, and if $V$ is orthogonal to $\mathcal T$ the first vanishes by induction. By Lemma~\ref{lem:zero} the residue in $\{Z',g\}$ is zero,
+\[
+\sum_ZA(X_1,Z,Y)\,A(Z,Z',g)=0 .
+\]
+When the directions and polarisations of $Z'$ and $g$ vary at fixed $p_Z$, the second factors span the states made from $Z'$ and $g$ in this order, and by linearity we may take $X_2$ to be one of them. So $A(X_1,X_2,Y)=0$. If $X_2$ is made in the order $(g,Z')$, use $A(X_1,g,Z',Y)$ with residues $A(X_1,g,V)A(V,Z',Y)$, where $V\in\mathcal T$ and the second factor vanishes by induction. It remains to show that $A(X_2,X_1,Y)=0$, the other cyclic order. We use the same induction on $d(X_2)$, with $A(Z',g,X_1,Y)$ if $X_2$ is made in the order $(Z',g)$, and with $A(g,Z',X_1,Y)$ if it is made in the order $(g,Z')$.
+
+\emph{$m\ge3$.} In every channel, the side that contains $Y$ contains at least one and fewer than $m$ of the legs $X_i$. If the exchanged state is in $\mathcal T$, the factor with $Y$ vanishes by induction. If it is orthogonal to $\mathcal T$, the other factor does. So the tree has no poles, and it is zero by Lemma~\ref{lem:zero}.
+\end{proof}
+
+\begin{proposition}\label{prop:W}
+Under \hyp{U}, \hyp{E}, \hyp{H} and \hyp{C}, $W_n(1;a_2,\dots,a_n)=0$ for every $n\ge3$ and all $a_j\in\mathcal T$.
+\end{proposition}
+\begin{proof}
+\emph{Residues.} Every planar channel has the form $\{1\}\cup B$, where $B$ is a block of neighbours among $a_2,\dots,a_n$ in cyclic order and $1\le|B|\le n-3$. Only the slots inside $B$ and at its ends have the pole. There $\Sigma_k=\Sigma_0+\Sigma'_k$ with a common $\Sigma_0$. So
+\begin{equation}\label{eq:resW}
+\Res W_n=e^{i\pi\Sigma_0}\sum_VW_{|B|+2}(1;B,V)\,A(V,\text{other legs}),
+\end{equation}
+with $V\in\mathcal T$ by Lemma~\ref{lem:closed}.
+
+\emph{$n=3$.} $W_3=A(1,Y,X)+e^{i\pi s_{1Y}}A(Y,1,X)$, and on shell $s_{1Y}=M_Y^2-M_X^2$. So $W_3=0$ is \eqref{eq:good}.
+
+\emph{$n=4$, one of the $a_j$ a gluon.} Call it $2$ and let the cyclic order be $(2,X',X)$. The three slots for leg $1$ are $(1,2,X',X)$, $(2,1,X',X)$ and $(2,X',1,X)$. These are $T_{12}$, $T_{21}$ and $Q$ up to cyclic rotation, with $\Sigma_k=0$, $b$ and $b+s_{1X'}=-a$. So $W_4=T_{12}+e^{i\pi b}T_{21}+e^{-i\pi a}Q$, and by \eqref{eq:FG}
+\[
+\frac{\mathsf s_b}{Q}W_4=-\mathsf s_{a+b}+e^{i\pi b}\mathsf s_a+e^{-i\pi a}\mathsf s_b=0 .
+\]
+
+\emph{$n=4$, general.} We use induction on the smallest of the three distances $d(a_j)$. If it is zero this is the previous case. Otherwise let it be $d(Z)$, and let the cyclic order be $(X,Y,Z)$. Let $Z$ be made from $Z'$ and a gluon $g$ in the order $(Z',g)$, with $d(Z')=d(Z)-1$. Consider $W_5(1;X,Y,Z',g)$. By \eqref{eq:resW} its residues contain the following factors, where $V$ is the exchanged state. In the last four rows the channel is named by the two legs that $V$ replaces, which are the ``other legs'' of \eqref{eq:resW}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Channel & Factor & Zero because\\
+\midrule
+$1$ and one leg & $W_3$ & case $n=3$\\
+$\{Y,Z'\}$ & $W_4(1;X,V,g)$ & contains the gluon $g$\\
+$\{X,Y\}$ & $W_4(1;V,Z',g)$ & contains the gluon $g$\\
+$\{g,X\}$ & $W_4(1;Y,Z',V)$ & contains $Z'$, smaller distance\\
+$\{Z',g\}$ & $W_4(1;X,Y,V)$ & (not known)\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the only possible poles are in the channel $\{Z',g\}$. Boost $Z',g$ with leg $1$ at rest. The coefficients $e^{i\pi\Sigma_k}$ are constant, so by Lemma~\ref{lem:zero} the residue in $\{Z',g\}$ is zero,
+\[
+\sum_VW_4(1;X,Y,V)\,A(V,Z',g)=0 .
+\]
+As in Lemma~\ref{lem:closed} the second factors span the states made from $Z'$ and $g$ in this order, so $W_4(1;X,Y,Z)=0$. If $Z$ is made in the order $(g,Z')$, use $W_5(1;X,Y,g,Z')$: the channel $\{Y,g\}$ has the factor $W_4(1;X,V,Z')$, and $\{Z',X\}$ has $W_4(1;Y,g,V)$.
+
+\emph{$n\ge5$.} We use induction on $n$. By \eqref{eq:resW} $W_n$ has no poles. Boost any two neighbours among the $a_j$ with leg $1$ at rest. By Lemma~\ref{lem:zero}, $W_n=0$.
+\end{proof}
+The leg at rest is what makes the coefficients constant, and it needs $n\ge5$: for $n=4$ the vectors $q,\tilde q$ would be orthogonal to all momenta. This is why the relations with four legs need an input of their own.
+
+\subsection{Proof of Theorem~\ref{thm:second}}
+Part (i) is Lemma~\ref{lem:four} and Proposition~\ref{prop:W}, for both signs of the phase.
+
+For part (ii) take all legs to be gluons. Part (i) gives the relations \eqref{eq:mono} for every leg and every ordering. By \hyp{U} and Lemma~\ref{lem:closed} the gluon trees obey \hyp{P}. So only \hyp{G} is missing for Theorem~\ref{thm:unique}. We go through the proof in Section~\ref{sec:unique} for $D=10$. \hyp{G} is used only in Section~\ref{sec:laurent}, and there we now use \hyp{H}. By (H3) there are points of $\mathcal R$ with $s_{12}$ above the threshold and below $2$, because all momenta can be scaled. In $\mathcal R$ the sign condition holds for the ordering $(1,2,\sigma,n)$ with $i=1$, $j=2$.
+\begin{itemize}
+\item \emph{Ray.} $A(1,2,\sigma,n)\to0$, so by Lemma~\ref{lem:limitF} $B=F^{-1}A=O(z^{s_{12}})$ as $z\to+\infty$. With Lemma~\ref{lem:growth}, $\Delta(1,2,\sigma,n)=O(z^{b'})$ with $b'=\max(s_{12},1)<2$.
+\item \emph{Right half-plane and strip.} By (H1) $A(1,2,\sigma,n)$ is bounded for $|\arg z|\le3\pi/4$ and $|z|$ large. This contains the half-plane $\Rea z\ge a$ and the ends of the strip $|\Rea z|\le a$. There $F^{-1}$ is bounded by a power, by Lemma~\ref{lem:strip}.
+\item \emph{Left half-plane.} Apply this to $\Delta(2,1,\sigma,n)$ with $z\to-z$ and use the field-theory relations, as before.
+\end{itemize}
+The same holds for $z\to0$. So $\Delta(1,2,\sigma,n)$ is a Laurent polynomial in $z$ in which only $z^{-1},z^0,z^1$ occur. The rest of the proof, that is \eqref{eq:inv} and Section~\ref{sec:rigid}, does not use \hyp{G}. So $\Delta=0$ and $A_n=F_nA_n^{\YM}$. \qed
+
+\begin{remark}
+The number $2$ in (H3) is the same as in \hyp{G}, and has the same origin: a Laurent polynomial with $z^{\pm2}$ would be an exchange of spin two. Part (i) of the theorem does not need (H3).
+\end{remark}
+
+\section{Planar massive poles from finite spin}\label{sec:planar}
+
+We now return to Theorem~\ref{thm:main}. Hypothesis \hyp{P} asks that massive poles are planar. If $\kappa\ne0$ this follows from a more physical condition.
+
+\smallskip\noindent\textbf{Hypothesis (P$'$) (poles without planarity).} As \hyp{P}, but the massive poles, at $s_I=-m$ with $m>0$, may occur in \emph{any} channels $I$. The residue at $s_I=-m$, $m>0$, is a finite sum over exchanged states, of finite spin, of products of two amplitudes.
+
+\smallskip
+Finite spin is used as follows. On $s_I=-m$ rotate the legs of $I$ together, momenta and polarisations, with $P_I$ fixed. The two sides exchange states in a finite-dimensional representation of $\SO(D-1)$. So the residue is a Laurent polynomial in the boost parameter $z$.
+
+\begin{proposition}\label{prop:planar}
+Let $A_n$ obey reflection, \hyp{R} and \textup{(P$'$)} in $D=10$, and let $\kappa\neq0$, where $\kappa$ may be complex. Then every massive pole of $A_n$ is in a channel that is planar in the given ordering, and $\kappa m/\pi$ is an integer.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{thm:phases} uses massless poles only. So for every leg $i$ and both signs $\sum_ke^{\pm i\kappa\Sigma_k}A_n(i\text{ in slot }k)=0$, with $\Sigma_k$ now the sum of $s_{ij}$ over the legs $j$ before slot $k$. The residues at $s_I=-m$ obey the same relations. Let $J$ be the complement of $I$.
+
+\emph{The relations split.} Take $i\in I$ and boost the legs of $I$ with a null direction $q$ orthogonal to $P_I$. For $j\in J$ the invariants are $s_{ij}=c_{ij}z+b_{ij}+d_{ij}/z$ with $c_{ij}\propto q\cdot p_j$, and for $j\in I$ they do not change. The legs of $J$ cut the cyclic order into arcs. Slots in the same arc have the same $z$-dependence in $\Sigma_k$. For slots in different arcs the coefficients of $z$ differ by a multiple of $q\cdot p_T$, where $T$ is a run of consecutive legs of $J$ that is neither empty nor all of $J$, and this is not zero at generic points. Exponentials $e^{i\kappa Cz}$ with different $C$ are linearly independent over the functions that are meromorphic at $z=\infty$. The factors $e^{i\kappa d/z}$ and the residues are such functions. So the relation holds for each arc separately.
+
+\emph{One arc.} Fix everything except the order of the $k$ legs in one arc, and let $f$ be the residue as a function on the $k!$ orders. For each leg $i$ of the arc and each order of the others, $\sum_{\text{slots}}e^{i\kappa\Sigma}f=0$, where $\Sigma$ is the sum of $s_{ij}$ over the legs $j$ of the arc before $i$. Let $V(\tau,\sigma)=\prod e^{i\kappa s_{ab}}$ over the pairs $\{a,b\}$ whose order differs in $\tau$ and $\sigma$. Then $Vf=0$: for given $\tau$ let $i$ be its first leg, and sum over the slots of $i$ in $\sigma$ first. The pairs with $i$ give exactly the weight above, and the others do not depend on the slot.
+
+\emph{Determinant.} $V$ is Varchenko's bilinear form \cite{Varchenko:1993} of the braid arrangement with one weight for each pair. Its determinant is a product of powers of $1-e^{2i\kappa s_S}$ over subsets $S$ of the arc with $|S|\ge2$. For $S\ne I$ the invariant $s_S$ is not constant on $s_I=-m$, by Lemma~\ref{lem:channels} for $n\geq5$; for $n=4$ there is no such $S$. So at generic points $\det V\neq0$ and $f=0$, unless the arc contains all of $I$ and $e^{2i\kappa m}=1$. A non-zero residue therefore requires that the legs of $I$ are neighbours in the ordering and that $\kappa m/\pi$ is an integer.
+\end{proof}
+
+\begin{corollary}\label{cor:cases}
+Let gluon trees in $D=10$ obey \hyp{R}, \textup{(P$'$)} and reflection, and obey \hyp{G} if all their poles are planar. Then they are those of Yang--Mills theory, or those of the open superstring, or they obey the field-theory relations and some $A_n$ has a massive pole in a non-planar channel.
+\end{corollary}
+\begin{proof}
+If $\kappa\neq0$, all poles are planar by Proposition~\ref{prop:planar}, and Theorem~\ref{thm:main} applies. If $\kappa=0$ and all poles are planar, it applies as well. If $\kappa=0$ and some pole is not planar, we are in the third case.
+\end{proof}
+The corollary sorts the cases and does not classify the third one. The third case is not empty: it contains the single-trace gluon amplitudes of the heterotic string, see \cite{Azevedo:2018dgo}. For four-dimensional maximally supersymmetric theories with gravity, six-point consistency together with dispersion relations and finite spin at the first massive level restricts the four-gluon amplitude to two solutions, one of them heterotic \cite{Huang:2026hzr}.
+
+\section{How strong are the hypotheses?}\label{sec:rank}
+
+\subsection{What excludes what}
+Table~\ref{tab:excl} lists known amplitudes and deformations, each with a hypothesis of Theorem~\ref{thm:main} that it violates.
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}p{0.45\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Amplitude & Excluded by\\
+\midrule
+Gluons of the open bosonic string & tachyon pole; $F^3$ vertex\\
+Single-trace gluons of the heterotic string & massive poles in non-planar channels\\
+Yang--Mills theory with an $F^3$ vertex & cubic vertex in \hyp{P}\\
+Average of two strings with different $\alpha'$ & \hyp{R}: no two relations at $n=6$; factorisation in \hyp{P}\\
+$A_4^{\str}(1+c\,s_{12}s_{23}s_{13})$ & (G1): grows as $z^{3-s_{12}}$ at small $s_{12}$\\
+$A_4^{\str}(1+c\sin\pi s_{12}\sin\pi s_{23}\sin\pi s_{13})$ & (G2): exponential growth at complex $z$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Amplitudes that are not solutions, and a hypothesis they violate ($\alpha'=1$).}\label{tab:excl}
+\end{table}
+
+The last line shows that growth at complex $z$ is needed. The factor in brackets is symmetric, so all relations survive. It equals $1$ whenever one of the invariants is an integer, so poles and residues do not change. For real $z$ it is bounded. Thus relations, poles and Regge behaviour at real momenta do not fix the four-gluon amplitude. The line before shows that (G1) must be asked at small $s_{12}$: for $s_{12}>1$ the deformed amplitude would pass. The average of two strings shows that the number of relations is no test with fewer than six gluons: up to $n=5$ any matrix in the $s_{ij}$ that acts on a basis of $A^{\YM}$ leaves two relations. At $n=6$ the five insertions of a leg in the average have rank $5$ instead of $3$, as found by numerical integration.
+
+\subsection{The counting rule and minimal rank}
+Bootstraps of the double copy use \emph{minimal rank}: the orderings of $A_n$ span at most $(n-3)!$ dimensions over the functions of the $s_{ij}$ \cite{Chi:2021mio,Chen:2022shl,Chen:2023dcx}. By Theorem~\ref{thm:phases} and Lemma~\ref{lem:oneleg}, \hyp{R} for all $n$ implies this under the other conditions of that theorem. At a given number of legs the converse fails.
+
+\begin{proposition}\label{prop:rank}
+There are six-point amplitudes with minimal rank, simple planar poles, the massless residues of Yang--Mills theory and relabelling symmetry, whose insertions of one leg obey fewer than two relations.
+\end{proposition}
+\begin{proof}
+Let $A$ be the Yang--Mills amplitudes. Put
+\[
+A'(\alpha)=A(\alpha)+\lambda\Bigl(\prod_Is_I\Bigr)\sum_{k=1}^6s_{\alpha_k\alpha_{k+1}}^2\,A(\alpha\text{ with }\alpha_k\text{ and }\alpha_{k+1}\text{ exchanged}),
+\]
+where $I$ runs over all $25$ channels. The product cancels every pole of the added term, so residues do not change. The map $A\mapsto A'$ is linear with coefficients that depend on the $s_{ij}$ only, respects relabelling, and is invertible for generic $\lambda$, so the rank stays $(6-3)!=6$. The five insertions of leg $1$ now have rank $5$ instead of $3$. This was computed at random momenta, in floating-point arithmetic and exactly modulo a prime. A rank found at one point is a lower bound for the generic rank, so the computation is sufficient.
+\end{proof}
+The example has bad high-energy behaviour and is not proposed as a physical amplitude. It shows that at a given $n$ minimal rank, planar poles, the massless residues and relabelling symmetry do not imply \hyp{R}. Whether minimal rank for all $n$, perhaps with positivity, implies \hyp{R} is open.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}[label=(\arabic*)]
+\item Theorem~\ref{thm:second} replaces \hyp{R} by conditions on trees with four legs, factorisation and falloff. Its condition \hyp{C} concerns infinitely many states. Can it be reduced to finitely many, or to gluons only? Can \hyp{E} be derived?
+\item Replace \hyp{G} by a condition in physical kinematics.
+\item Classify the third case of Corollary~\ref{cor:cases} for all $n$.
+\item Does positivity, which Theorems~\ref{thm:main} and \ref{thm:unique} do not use, allow any of their hypotheses to be dropped, or (H3) in Theorem~\ref{thm:second}? For positivity of the string amplitudes themselves see \cite{Arkani-Hamed:2022gsa}.
+\end{enumerate}
+
+\appendix
+\section{Growth of Yang--Mills trees under boosts}\label{app:growth}
+
+We prove Lemma~\ref{lem:growth} by power counting along the hard line in light-cone gauge, the method of \cite{Arkani-Hamed:2008bsc,Boels:2010nw}. With a constant $\alpha\neq0$ the boosted momenta are $p_2=z\alpha q+O(1)$ and $p_1=P-p_2$ with $q$ null and $q\cdot P=0$.
+
+\emph{Background.} Legs $3,\dots,n$ make a background that solves the field equations and does not depend on $z$. Legs $1$ and $2$ are the ends of a line of fluctuations in it. For a proper block $w$ of consecutive legs of $3,\dots,n$ we have $q\cdot p_w\neq0$ at generic points and in $\mathcal R$, so its field can be put in the gauge $q\cdot A_w=0$. Only the full block has momentum $-P$ with $q\cdot P=0$. It attaches to $1$ and $2$ in a single vertex, because it contains all other legs.
+
+\emph{One gauge for everything.} Use the gauge $q_\epsilon\cdot A=0$ with $q_\epsilon$ null and $q_\epsilon\cdot P\ne0$, and let $q_\epsilon\to q$ at fixed $z$. The only term that could diverge is the part $1/(q_\epsilon\cdot P)$ of the propagator of the full block. It multiplies $P\cdot V$ or $P\cdot J$, where $V$ is the vertex of legs $1,2$ and $J$ the current of legs $3,\dots,n$. Both vanish: the first because legs $1$ and $2$ are on shell and transverse, the second because the current is conserved. So in the limit the full block contributes $A=J/P^2$ with $J$ computed in the gauge $q\cdot A_w=0$.
+
+\emph{Hard line.} For the fluctuations use $q\cdot a=0$. The line carries $k=z\alpha q+O(1)$ with $k^2=O(z)$ and $q\cdot k=O(1)$, so its propagator is $q_\mu q_\nu$ times a factor $O(1)$ plus a remainder $O(1/z)$. A boosted polarisation in this gauge is $O(z)\,q+O(1)$: before the change of gauge $q\cdot p_i$ and $q\cdot\eps_i$ are both $O(1/z)$, so their ratio is $O(1)$.
+
+\emph{Vertices.} We say that a line ending at a vertex is \emph{of type $q$} there if it enters the vertex with the vector $q$: this can be the $O(z)\,q$ part of a boosted polarisation, or either end of the part $q_\mu q_\nu$ of a propagator. With this vector and its power of $z$ split off, all vertices are $O(1)$, because the terms of order $z$ appear as $q\cdot A$ or $q\cdot a$, or as $q$ contracted with a propagator, and these vanish. A cubic or quartic vertex whose two hard ends are both of type $q$ vanishes, because $q^2=0$ and $q\cdot A=0$.
+
+\emph{Count.} Consider $m$ vertices on the line. There are $m-1$ propagators. At most one end at each vertex is of type $q$, so at most $m$ ends are. An external end of type $q$ gives a factor $z$. A propagator gives $O(1)$ if both its ends are of type $q$, and $O(1/z)$ otherwise. If $e$ external ends are of type $q$, at most $(m-e)/2$ propagators are $O(1)$, so the power of $z$ is at most
+\[
+e-(m-1)+\tfrac{m-e}2=1+\tfrac{e-m}2 .
+\]
+For $m\ge2$ this is at most $1$, since $e\le2$. For $m=1$ we have $e\le1$, which also gives $1$.
+
+\emph{Full block.} The vertex of legs $1,2$ with $A=J/P^2$ contains $(a_1\cdot a_2)\,(p_1-p_2)\cdot A$. Here $a_1,a_2$ are the polarisations of legs $1,2$ in the gauge $q\cdot a=0$, and $a_1\cdot a_2=O(1)$, because the scalar product is not changed by the boost, up to terms from the change of gauge that are $O(1)$ too. So this term is $O(z)$. The other two, such as $(P\cdot a_1)(a_2\cdot A)$, are $O(z)$ because $P\cdot a_1=O(1)$. This proves the lemma. \qed
+
+\section{The open superstring obeys the hypotheses on the tower}\label{app:tower}
+
+We prove Proposition~\ref{prop:tower}. All states below are in the Neveu--Schwarz sector after the GSO projection. \hyp{U} is standard: this sector has no tachyon, positive norms, integer $M^2$, and the gluon as its only massless state. \hyp{E} is the four-gluon monodromy relation. Large shifts of string trees were studied in \cite{Cheung:2010vn,Boels:2010bv}, and asymptotic limits of the integrals in \cite{Arkani-Hamed:2024nzc}; the following argument is a version of them that is uniform in $\arg z$ and covers massive legs. We treat in turn the integral, (H1), (H3) for gluons, (H2), a leg at rest, and \hyp{C}.
+
+\emph{The integral.} Let there be no leg at rest, so $m=n-2$. Put leg $j$ at $0$, leg $i$ at $\infty$, leg $b_m$ at $1$ and leg $b_r$ at $y_r$, with $0<y_1<\dots<y_m=1$. All states are bosons of integer level. So the integrand is
+\[
+\prod_ry_r^{s_{jb_r}}\prod_{r<t}(y_t-y_r)^{s_{b_rb_t}}
+\]
+times a Laurent polynomial in the $y_r$ and $y_t-y_r$, whose coefficients are Laurent polynomials in $z$ because of the momenta and polarisations of legs $i,j$. Put $y_r/y_{r+1}=e^{-w_r}$. Then the tree is a finite sum of such coefficients times integrals
+\begin{equation}\label{eq:I}
+I=\int_{w_r>0}d^{m-1}w\ \exp\Bigl(-\sum_{r=1}^{m-1}S_rw_r\Bigr)\prod_{r<t}\bigl(1-e^{-w_{rt}}\bigr)^{\alpha_{rt}},\qquad w_{rt}=w_r+\dots+w_{t-1},
+\end{equation}
+defined by continuation in the exponents. Here $S_r=C_rz+\mathrm{const}+D_r/z$, where $C_r,D_r$ are the partial sums in the sign condition, and $\alpha_{rt}=s_{b_rb_t}+\text{integer}$ does not depend on $z$.
+
+\emph{Falloff.} Let $w=\tau u$ with $\tau=\sum w_r$ and $u$ in the simplex $\sum u_r=1$, $u_r\ge0$. With $\phi(x)=(1-e^{-x})/x$, $u_{rt}=u_r+\dots+u_{t-1}$ and $\Lambda=m-1+\sum\alpha_{rt}$,
+\[
+I=\int du\prod_{r<t}u_{rt}^{\alpha_{rt}}\,g(u),\qquad g(u)=\int_0^\infty d\tau\,\tau^{\Lambda-1}e^{-\tau S\cdot u}\prod_{r<t}\phi(\tau u_{rt})^{\alpha_{rt}} .
+\]
+\begin{itemize}
+\item The product of the $u_{rt}^{\alpha_{rt}}$ does not depend on $z$. After blowing up the faces of the simplex on which several $u_{rt}$ vanish, it is locally a product of powers $x^\beta$ of coordinates times a smooth function. For example, near $u_1=u_2=0$ put $u_1=\rho v$ and $u_2=\rho(1-v)$. Then $u_{13}=\rho$, and with the measure $\rho\,d\rho\,dv$ the factors are $\rho^{\alpha_{12}+\alpha_{23}+\alpha_{13}+1}\,v^{\alpha_{12}}(1-v)^{\alpha_{23}}$. Each $x^\beta$ is continued by partial integration, which moves derivatives to the function it is integrated with. Finitely many partial integrations are enough, and $N_0$ is their number. So by continuation in the $\alpha_{rt}$ it is a distribution of some finite order $N_0$ on the closed simplex. Its poles in the $\alpha_{rt}$ are poles of the tree in channels that do not separate $i$ and $j$.
+\item The zeros of $\phi$ are at $2\pi ik$, $k\neq0$. In $|\arg x|\le\pi/2-\eta$ the function $\phi^\alpha$ and its derivatives are bounded by a power of $1+|x|$. So the contour of $\tau$ can be rotated to $e^{i\theta}\R_+$ with $|\theta|<\pi/2$. For $|\arg z|\le\pi-\eps$ choose $\theta$, piecewise constant in $\arg z$, with $|\theta|\le(\pi-\eps)/2$ and $|\theta+\arg z|\le(\pi-\eps)/2$. On the simplex $C\cdot u\ge\min C_r>0$. So $\Rea(e^{i\theta}S\cdot u)\ge c\,|z|$ with $c>0$ for large $|z|$.
+\item Up to order $N_0$ the derivatives of $g$ in $u$ are, for $\Lambda>0$ and some power $N_1$ from the bounds on $\phi^\alpha$, bounded by a constant times
+\[
+\int_0^\infty d\tau\,\tau^{\Lambda-1}(1+\tau|z|)^{N_0}(1+\tau)^{N_1}e^{-c\tau|z|}=O(|z|^{-\Lambda}).
+\]
+\end{itemize}
+So $I=O(|z|^{-\Lambda})$. Since $\sum_{r<t}s_{b_rb_t}=P^2+\sum_rM_{b_r}^2$, $\Lambda$ is $P^2$ plus a constant, and above a threshold it is positive and beats the powers of $z$ in the coefficients. The case $z\to0$ is the same with $D_r$. This is (H1).
+
+\emph{Gluons.} The entries of $F$ are integrals \eqref{eq:I} with explicit factors $s_{2j}$. By the counting of powers in the proof of Lemma~\ref{lem:limitF} each term is $O(|z|^{-s_{12}})$: an additional factor $z^k$ comes with $\Lambda=s_{12}+k$. The argument above extends this to $|\arg z|\le\pi-\eps$. With Lemma~\ref{lem:growth}, $A^{\str}=O(|z|^{1-s_{12}})$, which is (H3) with threshold $1$.
+
+\emph{Finite order.} Use $x_r=e^{-w_r}\in(0,1)$, with $x_r^{S_r-1}dx_r$. The other factors are singular only where $x_r=\dots=x_{t-1}=1$ for some $r<t$. Cut each integral smoothly into $x_r\ge\frac14$ and $x_r\le\frac12$. In the first part $x_r^{S_r-1}$ and its first $N_0$ derivatives are bounded by $e^{\mathrm{const}(1+|S_r|)}$. In the second the other factors are analytic for $|x_r|\le\frac34$. Expand them to an order $N$ slightly above $|S_r|+1$. The term of order $k$ contributes a bounded multiple of $(4/3)^k\int x^{S_r+k-1}\chi\,dx$ with a cutoff function $\chi$, and by partial integration this is bounded by $e^{\mathrm{const}(1+|S_r|)}/|S_r+k|$. The remainder is integrable. With several variables cut each of them in this way, and expand in all those that are in the second part. Every product $x_r\cdots x_{t-1}$ that contains one of them stays below $\frac34$ in modulus, so the expansions do not interfere. So outside discs around the points $S_r=-k$ the integral is bounded by $e^{\mathrm{const}(1+|z|)}$. This is (H2).
+
+\emph{A leg at rest.} Now $n=m+3$, and the $m$ legs $l$ and $b_1,\dots,b_{m-1}$ are integrated over.
+\begin{itemize}
+\item \emph{$l$ between two of the $b_r$.} The partial sums are those of the sign condition, one of them twice. Nothing changes.
+\item \emph{$l$ next to $j$, not between $i$ and $j$.} The first exponent is now $S=s_{jl}+\text{integer}$, which is constant, with variable $w_0$; the others are as before. For $\Rea S\le0$ the part of large $w_0$ is continued by expanding the other factors in $e^{-w_0}$: finitely many terms are integrated explicitly and give $1/(S+k)$, the remainder converges, and each coefficient is an integral of the same kind over the other $w_r$. This gives poles in the fixed channel $\{j,l\}$ only. Rotate all variables together. From now on $\tau$ is the sum of the $w_r$ with $r\geq1$ only, without $w_0$, and $u_r=w_r/\tau$. Two exponents play the role of $\Lambda$ above: $\Lambda$ when all of $w_0,\dots,w_{m-1}$ are scaled together, and $\Lambda'$ when only $w_1,\dots,w_{m-1}$ are. As before $\Lambda=P^2+\mathrm{const}$ and $\Lambda'=(P+p_l)^2+\mathrm{const}$. If $\tau$ is not small the integrand is exponentially small. If $\tau$ is small and $w_0$ is not, the argument above applies to the $w_r$ with $r\ge1$ and gives $O(|z|^{-\Lambda'})$. If both are small, the region $\tau\gtrsim w_0$ gives $O(|z|^{-\Lambda})$ by the same argument in all variables. In the region $\tau=w_0\eta$ with $\eta$ small, the factors that contain leg $l$ are powers of $w_0$ times smooth functions of $\eta$ and $u$, and the integral is bounded by
+\[
+\int_0^1dw_0\,w_0^{\Lambda-1}\int_0^1d\eta\,\eta^{\Lambda'-1}(1+w_0\eta|z|)^{N_0}e^{-cw_0\eta|z|}=O\bigl(|z|^{-\min(\Lambda,\Lambda')}\log|z|\bigr).
+\]
+So the tree falls if $P^2$ and $(P+p_l)^2$ are above thresholds.
+\item \emph{$l$ next to $i$, not between $i$ and $j$.} This is the mirror image.
+\item \emph{$l$ between $i$ and $j$.} We need this only for a gluon $l$. Moving its integration contour across the others gives $\sum_ke^{i\pi\Sigma_k}A(l\text{ in slot }k)=0$ for the string, as in \cite{Plahte:1970wy,Bjerrum-Bohr:2009ulz}: massive external states change the integrand by a Laurent polynomial only. With $l$ at rest the coefficients are constant. So this slot is a combination of the others with constant coefficients.
+\end{itemize}
+The order is finite as before. This proves \hyp{H} with a gluon at rest, which is all that is used.
+
+\emph{Crossing time.} The same contour argument gives the relations \eqref{eq:FGgen} for the string, for any states $X,X'$ of the sector; all $\delta$ are integers. We use the first and the third, solved for $Q$:
+\[
+Q=-\frac{\mathsf s_{a+c}}{\mathsf s_c}T_{12}=-\frac{\mathsf s_{a+c}}{\mathsf s_a}T'_{12},
+\]
+where $\mathsf s_{a+c}$ is constant. Outside discs around their poles, $1/|\mathsf s_c|$ and $1/|\mathsf s_a|$ are bounded by a constant times $e^{-\pi|\Ima a|}$. Since $cd>0$, the sign condition holds for $T_{12}$ with $z$ and for $T'_{12}$ with $-z$, or the other way round. So by \hyp{H} one of them falls for $|\arg z|\le\pi-\eps$ and the other for $|\arg(-z)|\le\pi-\eps$. Together these are all directions. This is \hyp{C}, and it completes the proof of Proposition~\ref{prop:tower}. The same lines, read for a general theory, show that under \hyp{U}, \hyp{E} and \hyp{H} the relations \eqref{eq:FGgen} imply \hyp{C}. \qed
+
+\section{Machine checks}\label{app:checks}
+\subsection*{Formal proofs}
+The following steps are proved in Lean~4 with its library Mathlib (v4.37.1), without additional axioms (ancillary files \texttt{Gluon.lean}, \texttt{Relations.lean} and \texttt{Laurent.lean}). In each case the hypotheses of the formal statement are those that the text derives before that step.
+\begin{center}\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Name in the files & Statement\\
+\midrule
+\texttt{four\_point\_ratios} & Theorem~\ref{thm:phases}, Step 4: the relation at four points fixes the ratios of the three orderings by $u$ and $v$\\
+\texttt{u\_factorises} & Theorem~\ref{thm:phases}, Step 5: the product over five slots gives $u(b,c)u(b_0,c_0)=u(b,c_0)u(b_0,c)$\\
+\texttt{u\_ratio} & Step 5: then $u(\sigma,\tau)=\varphi(\tau)/\varphi(\sigma)$, if also $u(\sigma,\tau)u(\tau,\sigma)=1$\\
+\texttt{slot\_determinants} & Step 6: the determinants of two slots that are neighbours or next neighbours\\
+\texttt{functional\_equation} & Step 6: the determinants of four slots obey \eqref{eq:functional}\\
+\texttt{sine\_of\_functional} & Step 6: near $0$ every solution of \eqref{eq:functional} that is holomorphic and vanishes at $0$ is a multiple of $\sin(\kappa x)/\kappa$ or of $x$\\
+\texttt{recursion\_solved} & Step 7: the recursion \eqref{eq:uv} is solved by \eqref{eq:phases}, uniquely up to $\mathrm{GL}(2)$\\
+\texttt{eliminate} & Proposition~\ref{prop:real}: elimination of the third ordering at four points\\
+\texttt{soft\_relation} & Lemma~\ref{lem:oneleg}: equation \eqref{eq:soft}\\
+\texttt{soft\_transfer} & Lemma~\ref{lem:oneleg}: by \eqref{eq:soft} the relations of leg $i$ for all $D_{xy}$ with $x\ne i$ give those for $D_{iy}$\\
+\texttt{soft\_count} & Lemma~\ref{lem:oneleg}: the dimension count at the end of the induction\\
+\texttt{det\_regular} & Corollary~\ref{cor:zeros}, given \eqref{eq:det} and the list of its factors\\
+\texttt{laurent} & Section~\ref{sec:laurent}: a function that is holomorphic on $\C^*$, is bounded by powers at $0$ and $\infty$, and obeys the bounds on the ray, has only the powers $z^{-1},z^0,z^1$\\
+\texttt{invariant\_form} & Section~\ref{sec:rigid}: for $D-2\ge3$ an invariant bilinear form is a multiple of the scalar product\\
+\texttt{rigid} & Section~\ref{sec:rigid}: the two factorised forms of $\Delta$ give $\Delta=0$\\
+\texttt{pairs\_generate} & Section~\ref{sec:d4}: the rotations of the pairs $(1,3)$ and $(1,4)$ generate $\mathrm{SL}(3)$\\
+\texttt{scaling\_in\_orbit} & Section~\ref{sec:d4}: if $\det K\ne0$, the helicity scaling of leg $1$ is a product of such rotations\\
+\texttt{four\_leg\_relations} & Lemma~\ref{lem:four}, Step 5: two of the relations, and a third with $X$ and $X^\prime$ exchanged, give the relations with an integer mass difference\\
+\texttt{w\_four} & Proposition~\ref{prop:W}: these relations give $W_4=0$ for $n=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No other step is formalised, and the theorems themselves are not. What is done only by hand includes the passage from amplitudes to linear algebra (Steps 1 to 4 of Theorem~\ref{thm:phases}, except the algebra listed above), that $\varphi$ is odd and vanishes at $0$ in Step 5, the limits and the induction in Lemma~\ref{lem:oneleg}, the determinant \eqref{eq:det}, the growth lemmas, Lemmas~\ref{lem:channels} and \ref{lem:nonadjacent}, the removal of the poles and the bounds on $\Delta$ in Section~\ref{sec:unique}, in $D=4$ the cases of four and five gluons and the regularity of $\Delta$ on the orbit, all of Theorem~\ref{thm:second} with Appendix~\ref{app:tower} except the two steps listed, Propositions~\ref{prop:nonempty} and \ref{prop:planar}, and the rest of Proposition~\ref{prop:real}. Results quoted from the literature are not formalised either.
+
+\subsection*{Numerical checks}
+The proofs above are analytic, with one exception: Proposition~\ref{prop:rank} needs ranks computed at one point. Outside the proofs one statement rests on numerics only, the rank $5$ for the average of two strings in Section~\ref{sec:rank}. The following were also checked numerically. The programs for this proposition, the determinant, Lemma~\ref{lem:oneleg}, Section~\ref{sec:tower} and Appendix~\ref{app:tower} are attached as ancillary files (\texttt{trees.py}, \texttt{determinant.py}, \texttt{sixpoint.py}, \texttt{relations.py}, \texttt{insertions.py}, \texttt{falloff.py}).
+\begin{itemize}
+\item Lemma~\ref{lem:region}: explicit momenta in $D=4$ for $n\le9$.
+\item The determinant \eqref{eq:det}: at $n=5$ and $n=6$ against direct integration. For $n\le9$ that its logarithm has no linear term in the $s_{ij}$, as $F=1+O(\alpha'^2)$ requires, and that it gives \eqref{eq:detM} with corrections that fall as $1/z$.
+\item Lemma~\ref{lem:oneleg}: the dimension of $V_n$ for $n\le7$, by exact ranks modulo a prime.
+\item Section~\ref{sec:massive}: the number of residue vectors allowed by the monodromy relations for all channels at $n=4,5,6$, at integer and non-integer $s_I$.
+\item Lemma~\ref{lem:nonadjacent}: the fall-off $1/z$ of the coefficients at $n=4,5,6$.
+\item Theorem~\ref{thm:phases}: the count of independent variables in Step 3, closure of the recursion around the slots, and the power-series solution of \eqref{eq:functional} to order nine.
+\item Proposition~\ref{prop:planar}: the determinant of $V$ for arcs of up to four legs, and the full solution spaces for $n=4,5,6$ with residues of low degree in $z$.
+\item Lemma~\ref{lem:growth}: the powers of $z$ for ten-dimensional Yang--Mills trees up to $n=8$.
+\item Proposition~\ref{prop:nonempty}: the rank $n-3$ of the insertions in ten-dimensional Yang--Mills theory for $n\le7$.
+\item Section~\ref{sec:tower}, for scalar disk integrals at $n=5$ with leg $1$ at rest: all four insertions fall in the five directions of $z$ tried, and $W_5$ vanishes up to the precision of the series. If the planar exponents are raised by two, the insertions still fall but $W_5\ne0$, so such a term must violate the relations with fewer legs.
+\item Appendix~\ref{app:tower}: the leading coefficient and the power $\Lambda$ of integrals \eqref{eq:I} with two variables for $\arg z$ up to $170$ degrees, also where the integral is defined by continuation, the power $\min(\Lambda,\Lambda')$ for a leg at rest next to the pair, and the finite order between the poles.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Kleiss:1988ne}
+R.~Kleiss and H.~Kuijf, \emph{Multi-Gluon Cross-sections and Five Jet Production at Hadron Colliders}, Nucl. Phys. B \textbf{312}, 616-644 (1989) doi:10.1016/0550-3213(89)90574-9.
+
+\bibitem{Bern:2008qj}
+Z.~Bern, J.~J.~M.~Carrasco and H.~Johansson,
+\emph{New Relations for Gauge-Theory Amplitudes},
+Phys. Rev. D \textbf{78}, 085011 (2008)
+doi:10.1103/PhysRevD.78.085011
+[arXiv:0805.3993 [hep-ph]].
+
+\bibitem{Feng:2010my}
+B.~Feng, R.~Huang and Y.~Jia,
+\emph{Gauge Amplitude Identities by On-shell Recursion Relation in S-matrix Program},
+Phys. Lett. B \textbf{695}, 350-353 (2011)
+doi:10.1016/j.physletb.2010.11.011
+[arXiv:1004.3417 [hep-th]].
+
+\bibitem{Plahte:1970wy}
+E.~Plahte, \emph{Symmetry properties of dual tree-graph n-point amplitudes}, Nuovo Cim. A \textbf{66}, 713-733 (1970) doi:10.1007/BF02824716.
+
+\bibitem{Bjerrum-Bohr:2009ulz}
+N.~E.~J.~Bjerrum-Bohr, P.~H.~Damgaard and P.~Vanhove,
+\emph{Minimal Basis for Gauge Theory Amplitudes},
+Phys. Rev. Lett. \textbf{103}, 161602 (2009)
+doi:10.1103/PhysRevLett.103.161602
+[arXiv:0907.1425 [hep-th]].
+
+\bibitem{Stieberger:2009hq}
+S.~Stieberger,
+\emph{Open {\&} Closed vs. Pure Open String Disk Amplitudes},
+[arXiv:0907.2211 [hep-th]].
+
+\bibitem{Mafra:2011nv}
+C.~R.~Mafra, O.~Schlotterer and S.~Stieberger,
+\emph{Complete N-Point Superstring Disk Amplitude I. Pure Spinor Computation},
+Nucl. Phys. B \textbf{873}, 419-460 (2013)
+doi:10.1016/j.nuclphysb.2013.04.023
+[arXiv:1106.2645 [hep-th]].
+
+\bibitem{Mafra:2011nw}
+C.~R.~Mafra, O.~Schlotterer and S.~Stieberger,
+\emph{Complete N-Point Superstring Disk Amplitude II. Amplitude and Hypergeometric Function Structure},
+Nucl. Phys. B \textbf{873}, 461-513 (2013)
+doi:10.1016/j.nuclphysb.2013.04.022
+[arXiv:1106.2646 [hep-th]].
+
+\bibitem{Mafra:2022wml}
+C.~R.~Mafra and O.~Schlotterer,
+\emph{Tree-level amplitudes from the pure spinor superstring},
+Phys. Rept. \textbf{1020}, 1-162 (2023)
+doi:10.1016/j.physrep.2023.04.001
+[arXiv:2210.14241 [hep-th]].
+
+\bibitem{Boels:2014dka}
+R.~H.~Boels and T.~Hansen,
+\emph{String theory in target space},
+JHEP \textbf{06}, 054 (2014)
+doi:10.1007/JHEP06(2014)054
+[arXiv:1402.6356 [hep-th]].
+
+\bibitem{Boels:2010bv}
+R.~H.~Boels, D.~Marmiroli and N.~A.~Obers,
+\emph{On-shell Recursion in String Theory},
+JHEP \textbf{10}, 034 (2010)
+doi:10.1007/JHEP10(2010)034
+[arXiv:1002.5029 [hep-th]].
+
+\bibitem{Wan:2026zss}
+S.~L.~Wan, J.~Y.~Wang and S.~Y.~Zhou,
+\emph{IR extremality and UV softness in string bootstrap},
+[arXiv:2610.27084 [hep-th]].
+
+\bibitem{Barreiro:2013dpa}
+L.~A.~Barreiro and R.~Medina,
+\emph{RNS derivation of N-point disk amplitudes from the revisited S-matrix approach},
+Nucl. Phys. B \textbf{886}, 870-951 (2014)
+doi:10.1016/j.nuclphysb.2014.07.015
+[arXiv:1310.5942 [hep-th]].
+
+\bibitem{Arkani-Hamed:2016rak}
+N.~Arkani-Hamed, L.~Rodina and J.~Trnka,
+\emph{Locality and Unitarity of Scattering Amplitudes from Singularities and Gauge Invariance},
+Phys. Rev. Lett. \textbf{120}, no.23, 231602 (2018)
+doi:10.1103/PhysRevLett.120.231602
+[arXiv:1612.02797 [hep-th]].
+
+\bibitem{Chen:2022shl}
+A.~S.~K.~Chen, H.~Elvang and A.~Herderschee,
+\emph{Emergence of String Monodromy in Effective Field Theory},
+Phys. Rev. Lett. \textbf{133}, no.9, 091601 (2024)
+doi:10.1103/PhysRevLett.133.091601
+[arXiv:2212.13998 [hep-th]].
+
+\bibitem{Chen:2023dcx}
+A.~S.~K.~Chen, H.~Elvang and A.~Herderschee,
+\emph{Bootstrapping the String Kawai-Lewellen-Tye Kernel},
+Phys. Rev. Lett. \textbf{131}, no.3, 031602 (2023)
+doi:10.1103/PhysRevLett.131.031602
+[arXiv:2302.04895 [hep-th]].
+
+\bibitem{Chi:2021mio}
+H.~H.~Chi, H.~Elvang, A.~Herderschee, C.~R.~T.~Jones and S.~Paranjape,
+\emph{Generalizations of the double-copy: the KLT bootstrap},
+JHEP \textbf{03}, 077 (2022)
+doi:10.1007/JHEP03(2022)077
+[arXiv:2106.12600 [hep-th]].
+
+\bibitem{Sheng:2026gxf}
+J.~Sheng,
+\emph{Four-Point String Monodromy from Six-Point Supersymmetric Consistency},
+[arXiv:2609.25025 [math-ph]].
+
+\bibitem{Huang:2026ghg}
+Y.~t.~Huang, S.~L.~Wan, Z.~H.~Wang and S.~Y.~Zhou,
+\emph{Infrared Consistency and the Uniqueness of String Amplitudes},
+[arXiv:2610.02124 [hep-th]].
+
+\bibitem{Elvang:2026pmc}
+H.~Elvang, A.~Herderschee and R.~Morales,
+\emph{String theory from maximal supersymmetry},
+JHEP \textbf{07}, 105 (2026)
+doi:10.1007/JHEP07(2026)105
+[arXiv:2601.11705 [hep-th]].
+
+\bibitem{Sung:2026kej}
+I.~Sung,
+\emph{All-multiplicity completion of maximally supersymmetric gauge amplitudes},
+[arXiv:2610.10712 [hep-th]].
+
+\bibitem{Remmen:2026zmd}
+G.~N.~Remmen and A.~Strominger,
+\emph{Bootstrapping the N-Point String Amplitude},
+[arXiv:2612.00152 [hep-th]].
+
+\bibitem{Cao:2026ytl}
+Q.~Cao,
+\emph{Analytic Dual Resonance and the String Bootstrap},
+[arXiv:2610.01101 [hep-th]].
+
+\bibitem{Huang:2020nqy}
+Y.~t.~Huang, J.~Y.~Liu, L.~Rodina and Y.~Wang,
+\emph{Carving out the Space of Open-String S-matrix},
+JHEP \textbf{04}, 195 (2021)
+doi:10.1007/JHEP04(2021)195
+[arXiv:2008.02293 [hep-th]].
+
+\bibitem{Chiang:2023quf}
+L.~Y.~Chiang, Y.~t.~Huang and H.~C.~Weng,
+\emph{Bootstrapping string theory EFT},
+JHEP \textbf{05}, 289 (2024)
+doi:10.1007/JHEP05(2024)289
+[arXiv:2310.10710 [hep-th]].
+
+\bibitem{Wan:2026pjq}
+S.~L.~Wan and S.~Y.~Zhou,
+\emph{Analytic Bootstrap of the Veneziano Amplitude},
+[arXiv:2605.11084 [hep-th]].
+
+\bibitem{Cheung:2024uhn}
+C.~Cheung, A.~Hillman and G.~N.~Remmen,
+\emph{Bootstrap Principle for the Spectrum and Scattering of Strings},
+Phys. Rev. Lett. \textbf{133}, no.25, 251601 (2024)
+doi:10.1103/PhysRevLett.133.251601
+[arXiv:2406.02665 [hep-th]].
+
+\bibitem{Sung:2026euf}
+I.~Sung,
+\emph{Six-point consistency and uniqueness of the Veneziano amplitude},
+JHEP \textbf{12}, 257 (2026)
+doi:10.1007/JHEP12(2026)257
+[arXiv:2609.29919 [hep-th]].
+
+\bibitem{Arkani-Hamed:2023jwn}
+N.~Arkani-Hamed, C.~Cheung, C.~Figueiredo and G.~N.~Remmen,
+\emph{Multiparticle Factorization and the Rigidity of String Theory},
+Phys. Rev. Lett. \textbf{132}, no.9, 091601 (2024)
+doi:10.1103/PhysRevLett.132.091601
+[arXiv:2312.07652 [hep-th]].
+
+\bibitem{Basile:2026gnd}
+I.~Basile, G.~N.~Remmen and G.~Staudt,
+\emph{Higher-spin and higher-point constraints on stringy amplitudes},
+Phys. Rev. D \textbf{114}, no.2, 026001 (2026)
+doi:10.1103/nstw-p1p5
+[arXiv:2603.04485 [hep-th]].
+
+\bibitem{Chiang:2026ubv}
+L.~Y.~Chiang, Y.~t.~Huang and H.~C.~Weng,
+\emph{Cornering the Heterotic String},
+[arXiv:2610.12318 [hep-th]].
+
+\bibitem{Huang:2026hzr}
+Y.~t.~Huang, S.~L.~Wan, Z.~H.~Wang and S.~Y.~Zhou,
+\emph{From Infrared Symmetries of Einstein-Yang-Mills Theory to the String Landscape},
+[arXiv:2612.39162 [hep-th]].
+
+\bibitem{Ma:2011um}
+Q.~Ma, Y.~J.~Du and Y.~X.~Chen,
+\emph{On Primary Relations at Tree-level in String Theory and Field Theory},
+JHEP \textbf{02}, 061 (2012)
+doi:10.1007/JHEP02(2012)061
+[arXiv:1109.0685 [hep-th]].
+
+\bibitem{Cachazo:2013iea}
+F.~Cachazo, S.~He and E.~Y.~Yuan,
+\emph{Scattering of Massless Particles: Scalars, Gluons and Gravitons},
+JHEP \textbf{07}, 033 (2014)
+doi:10.1007/JHEP07(2014)033
+[arXiv:1309.0885 [hep-th]].
+
+\bibitem{Esnault:1992}
+H.~Esnault, V.~Schechtman and E.~Viehweg, \emph{Cohomology of local systems on the complement of hyperplanes}, Invent. Math. \textbf{109}, 557-561 (1992) doi:10.1007/BF01232040; erratum \textbf{112}, 447 (1993).
+
+\bibitem{Douai:1997}
+A.~Douai and H.~Terao, \emph{The determinant of a hypergeometric period matrix}, Invent. Math. \textbf{128}, 417-436 (1997) doi:10.1007/s002220050146.
+
+\bibitem{Markov:1997}
+Y.~Markov, V.~Tarasov and A.~Varchenko, \emph{The determinant of a hypergeometric period matrix}, arXiv:alg-geom/9709017, Theorem 6.1.
+
+\bibitem{Arkani-Hamed:2008bsc}
+N.~Arkani-Hamed and J.~Kaplan,
+\emph{On Tree Amplitudes in Gauge Theory and Gravity},
+JHEP \textbf{04}, 076 (2008)
+doi:10.1088/1126-6708/2008/04/076
+[arXiv:0801.2385 [hep-th]].
+
+\bibitem{Boels:2010nw}
+R.~H.~Boels,
+\emph{On BCFW shifts of integrands and integrals},
+JHEP \textbf{11}, 113 (2010)
+doi:10.1007/JHEP11(2010)113
+[arXiv:1008.3101 [hep-th]].
+
+\bibitem{Fu:2013cza}
+C.~H.~Fu, J.~C.~Lee, C.~I.~Tan and Y.~Yang,
+\emph{BCFW Deformation and Regge Limit},
+[arXiv:1305.7442 [hep-th]].
+
+\bibitem{Bjerrum-Bohr:2010pnr}
+N.~E.~J.~Bjerrum-Bohr, P.~H.~Damgaard, T.~Sondergaard and P.~Vanhove,
+\emph{The Momentum Kernel of Gauge and Gravity Theories},
+JHEP \textbf{01}, 001 (2011)
+doi:10.1007/JHEP01(2011)001
+[arXiv:1010.3933 [hep-th]].
+
+\bibitem{Mafra:2016ltu}
+C.~R.~Mafra,
+\emph{Berends-Giele recursion for double-color-ordered amplitudes},
+JHEP \textbf{07}, 080 (2016)
+doi:10.1007/JHEP07(2016)080
+[arXiv:1603.09731 [hep-th]].
+
+\bibitem{Kawai:1985xq}
+H.~Kawai, D.~C.~Lewellen and S.~H.~H.~Tye, \emph{A Relation Between Tree Amplitudes of Closed and Open Strings}, Nucl. Phys. B \textbf{269}, 1-23 (1986) doi:10.1016/0550-3213(86)90362-7.
+
+\bibitem{Dodelson:2015uoa}
+M.~Dodelson and E.~Silverstein,
+\emph{Longitudinal nonlocality in the string S-matrix},
+[arXiv:1504.05537 [hep-th]].
+
+\bibitem{Varchenko:1993}
+A.~Varchenko, \emph{Bilinear form of real configuration of hyperplanes}, Adv. Math. \textbf{97}, 110-144 (1993) doi:10.1006/aima.1993.1003.
+
+\bibitem{Azevedo:2018dgo}
+T.~Azevedo, M.~Chiodaroli, H.~Johansson and O.~Schlotterer,
+\emph{Heterotic and bosonic string amplitudes via field theory},
+JHEP \textbf{10}, 012 (2018)
+doi:10.1007/JHEP10(2018)012
+[arXiv:1803.05452 [hep-th]].
+
+\bibitem{Arkani-Hamed:2022gsa}
+N.~Arkani-Hamed, L.~Eberhardt, Y.~t.~Huang and S.~Mizera,
+\emph{On unitarity of tree-level string amplitudes},
+JHEP \textbf{02}, 197 (2022)
+doi:10.1007/JHEP02(2022)197
+[arXiv:2201.11575 [hep-th]].
+
+\bibitem{Cheung:2010vn}
+C.~Cheung, D.~O'Connell and B.~Wecht,
+\emph{BCFW Recursion Relations and String Theory},
+JHEP \textbf{09}, 052 (2010)
+doi:10.1007/JHEP09(2010)052
+[arXiv:1002.4674 [hep-th]].
+
+\bibitem{Arkani-Hamed:2024nzc}
+N.~Arkani-Hamed, C.~Figueiredo and G.~N.~Remmen,
+\emph{Open string amplitudes: singularities, asymptotics and new representations},
+JHEP \textbf{04}, 039 (2025)
+doi:10.1007/JHEP04(2025)039
+[arXiv:2412.20639 [hep-th]].
+
+\end{thebibliography}
+\end{document}

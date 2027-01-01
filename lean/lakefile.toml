@@ -1,0 +1,22 @@
+name = "veneziano"
+defaultTargets = ["Veneziano", "Spectrum", "Forced", "Gluon", "Rank"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Veneziano"
+
+[[lean_lib]]
+name = "Spectrum"
+
+[[lean_lib]]
+name = "Forced"
+
+[[lean_lib]]
+name = "Rank"
+
+[[lean_lib]]
+name = "Gluon"

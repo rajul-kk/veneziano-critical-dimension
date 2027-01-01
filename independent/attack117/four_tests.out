@@ -1,0 +1,69 @@
+weight on K3: vector 12  gravity 24  per p1/2: 1/2 1
+CHL
+42
+1^24                                   N_V=22 level 1 index 1 m=1
+1^8 2^8                                N_V=14 level 2 index 3 m=2 with Fricke 1
+1^6 3^6                                N_V=10 level 3 index 4 m=2 with Fricke 1
+1^4 2^2 4^4                            N_V=8 level 4 index 6 m=5/2 with Fricke 5/4 non-integral charges ['1/2']
+1^4 5^4                                N_V=6 level 5 index 6 m=2 with Fricke 1
+1^2 2^2 3^2 6^2                        N_V=6 level 6 index 12 m=4 with Fricke 2
+1^3 7^3                                N_V=4 level 7 index 8 m=2 with Fricke 1
+1^2 2^1 4^1 8^2                        N_V=4 level 8 index 12 m=3 with Fricke 3/2 non-integral charges ['1/2', '1/2']
+1^2 11^2                               N_V=2 level 11 index 12 m=2 with Fricke 1
+1^1 2^1 7^1 14^1                       N_V=2 level 14 index 24 m=4 with Fricke 2
+1^1 3^1 5^1 15^1                       N_V=2 level 15 index 24 m=4 with Fricke 2
+2^12                                   N_V=10 level 2 index 3 m=3/2 non-integral charges ['1/2']
+3^8                                    N_V=6 level 3 index 4 m=4/3 non-integral charges ['1/3']
+4^6                                    N_V=4 level 4 index 6 m=3/2 non-integral charges ['1/4', '1/4']
+2^4 4^4                                N_V=6 level 4 index 6 m=2 non-integral charges ['1/2', '1/2']
+6^4                                    N_V=2 level 6 index 12 m=2 non-integral charges ['1/6', '1/3', '1/2']
+2^2 10^2                               N_V=2 level 10 index 18 m=3 non-integral charges ['1/2', '1/2']
+2^1 4^1 6^1 12^1                       N_V=2 level 12 index 24 m=4 non-integral charges ['1/2', '1/2', '1/2', '1/2']
+2^3 6^3                                N_V=4 level 6 index 12 m=3 non-integral charges ['1/2', '1/2']
+4^2 8^2                                N_V=2 level 8 index 12 m=2 non-integral charges ['1/4', '1/4', '1/2']
+1^8 2^-8 4^8                           N_V=6 level 4 index 6 m=2 with Fricke 1 zero charge cusp
+1^4 2^-2 4^-2 8^4                      N_V=2 level 8 index 12 m=2 with Fricke 1 zero charge cusp
+2^4 4^-4 8^4                           N_V=2 level 8 index 12 m=2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^3 3^-2 9^3                           N_V=2 level 9 index 12 m=2 with Fricke 1 zero charge cusp
+1^2 2^-2 3^2 4^2 6^-2 12^2             N_V=2 level 12 index 24 m=4 with Fricke 2 zero charge cusp
+1^4 2^1 3^-4 6^5                       N_V=4 level 6 index 12 m=3 zero charge cusp
+1^5 2^-4 3^1 6^4                       N_V=4 level 6 index 12 m=3 zero charge cusp
+1^2 2^1 5^-2 10^3                      N_V=2 level 10 index 18 m=3 zero charge cusp
+1^3 2^-2 5^1 10^2                      N_V=2 level 10 index 18 m=3 zero charge cusp
+1^1 2^2 3^1 4^-2 12^2                  N_V=2 level 12 index 24 m=4 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^2 3^-2 4^1 6^2 12^1                  N_V=2 level 12 index 24 m=4 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^-8 2^16                              N_V=6 level 2 index 3 m=1 zero charge cusp
+1^-3 3^9                               N_V=4 level 3 index 4 m=1 zero charge cusp
+1^-4 2^6 4^4                           N_V=4 level 4 index 6 m=3/2 non-integral charges ['1/2'] zero charge cusp
+2^-4 4^8                               N_V=2 level 4 index 6 m=1 zero charge cusp
+1^-1 5^5                               N_V=2 level 5 index 6 m=1 zero charge cusp
+1^-4 2^5 3^4 6^1                       N_V=4 level 6 index 12 m=3 zero charge cusp
+1^-2 2^4 3^-2 6^4                      N_V=2 level 6 index 12 m=2 zero charge cusp
+1^-1 2^-1 3^3 6^3                      N_V=2 level 6 index 12 m=2 zero charge cusp
+1^-2 2^3 4^1 8^2                       N_V=2 level 8 index 12 m=2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^-2 2^3 5^2 10^1                      N_V=2 level 10 index 18 m=3 zero charge cusp
+1^-2 2^2 3^2 4^1 12^1                  N_V=2 level 12 index 24 m=4 non-integral charges ['1/2', '1/2'] zero charge cusp
+islands
+22
+1^-4 2^10 4^-4                         N_V=0 level 4 index 6 m=1/2 with Fricke 1/4 non-integral charges ['1/2'] zero charge cusp
+1^-2 2^1 3^6 6^-3                      N_V=0 level 6 index 12 m=1 zero charge cusp
+1^-3 2^6 3^1 6^-2                      N_V=0 level 6 index 12 m=1 zero charge cusp
+1^6 2^-3 3^-2 6^1                      N_V=0 level 6 index 12 m=1 zero charge cusp
+1^-2 2^3 4^3 8^-2                      N_V=0 level 8 index 12 m=1 with Fricke 1/2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^4 2^-2                               N_V=0 level 2 index 3 m=1/4 non-integral charges ['1/4'] zero charge cusp
+1^3 3^-1                               N_V=0 level 3 index 4 m=1/3 non-integral charges ['1/3'] zero charge cusp
+1^-1 2^1 3^-1 4^2 6^3 12^-2            N_V=0 level 12 index 24 m=2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^-2 2^3 3^2 4^-1 6^1 12^-1            N_V=0 level 12 index 24 m=2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^2 2^1 3^-2 4^-1 6^3 12^-1            N_V=0 level 12 index 24 m=2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^-1 2^-1 3^3 4^3 6^-1 12^-1           N_V=0 level 12 index 24 m=2 with Fricke 1 zero charge cusp
+1^3 2^-3 3^-1 4^3 6^1 12^-1            N_V=0 level 12 index 24 m=2 zero charge cusp
+1^2 2^-1 3^2 6^-1                      N_V=0 level 6 index 12 m=1 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^2 2^-1 7^2 14^-1                     N_V=0 level 14 index 24 m=2 zero charge cusp
+1^-1 3^2 5^2 15^-1                     N_V=0 level 15 index 24 m=2 with Fricke 1 zero charge cusp
+1^1 2^1 3^-1 9^2 18^-1                 N_V=0 level 18 index 36 m=3 zero charge cusp
+1^-1 2^1 4^1 5^1 10^1 20^-1            N_V=0 level 20 index 36 m=3 with Fricke 3/2 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^1 4^1 5^-1 10^2 20^-1                N_V=0 level 20 index 36 m=3 non-integral charges ['1/2', '1/2'] zero charge cusp
+1^-1 2^1 3^1 8^1 12^1 24^-1            N_V=0 level 24 index 48 m=4 with Fricke 2 non-integral charges ['1/2', '1/2', '1/2', '1/2'] zero charge cusp
+1^1 3^-1 6^1 8^1 12^1 24^-1            N_V=0 level 24 index 48 m=4 non-integral charges ['1/2', '1/2', '1/2', '1/2'] zero charge cusp
+1^1 2^-1 6^1 10^1 15^1 30^-1           N_V=0 level 30 index 72 m=6 zero charge cusp
+1^1 23^1                               N_V=0 level 23 index 24 m=2 with Fricke 1

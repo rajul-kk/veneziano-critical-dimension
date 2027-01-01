@@ -1,0 +1,6 @@
+E8 half sums: 6th power 15.0  square 30.0
+D7 Gram [[2, 0, -1, 1], [0, 4, -3, 2], [-1, -3, 4, -1], [1, 2, -1, 4]] det 17 mod 8 = 1 orthogonal [0, 0, 0, 0]
+N 7 coefficients 228 10 left 255
+N 8 coefficients 248 8 left 256
+N_V=11: 504 D at most 16.229907379015746  needed 257
+2 is a square mod [7, 17] only: Z_p^7(2) != Z_p^7 at the others

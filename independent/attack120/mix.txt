@@ -1,0 +1,36 @@
+A. s-dependence of the annulus Koba-Nielsen factor, colour-disjoint boundaries (w = small closed modulus)
+  w = 0.030: max |full - (-2 w S S' cos)|/w = 0.1203
+  w = 0.010: max |full - (-2 w S S' cos)|/w = 0.0368
+  w = 0.003: max |full - (-2 w S S' cos)|/w = 0.0108
+  w = 0.001: max |full - (-2 w S S' cos)|/w = 0.0038
+B. one closed level m2, integrand (S S')^-T w^((m2-T)/2) h(s w S S'), h(x) = x exp(-x): effective exponent of s (s^2 prefactor added)
+  T = 0.3: 1.474 1.498 1.512  closed 2+(T-m2)/2 = 1.525  open 1+T = 1.300, crossing T = 2-m2 = 0.75
+  T = 0.6: 1.632 1.643 1.658  closed 2+(T-m2)/2 = 1.675  open 1+T = 1.600, crossing T = 2-m2 = 0.75
+  T = 0.9: 1.860 1.869 1.881  closed 2+(T-m2)/2 = 1.825  open 1+T = 1.900, crossing T = 2-m2 = 0.75
+C. mixed exchange int_0^L dy (L-y) s-powers of [open 1+T over L-y][closed a+dT over y]; Gaussian in b, positive term by term
+  growth exponent at b = c ln s, ln s = 3000; counterexample a = 1.9, slope 0.001: closed spin 2 at m^2 = 100 M_s^2
+   c    tower needs 11/8-c^2/2   counterexample   1.9-c sqrt(.9)   tower itself (a = 11/8, slope 1/2)   residue 7/4-c sqrt(.75)
+  0.00   1.3750                 1.8998            1.9000            1.3747                                1.7500
+  0.20   1.3550                 1.7112            1.7103            1.3547                                1.5768
+  0.40   1.2950                 1.5214            1.5205            1.2947                                1.4036
+  0.60   1.1950                 1.3316            1.3308            1.1947                                1.2304
+  0.80   1.0550                 1.1417            1.1411            1.0547                                1.0572
+  0.86   1.0052                 1.0848            1.0841            1.0051                                1.0052
+  1.00   0.8750                 0.9519            0.9513            0.8841                                0.8840
+  1.20   0.6550                 0.7621            0.7616            0.7109                                0.7108
+  1.40   0.3950                 0.5722            0.5718            0.5377                                0.5376
+  1.60   0.0950                 0.3824            0.3821            0.3645                                0.3644
+  1.73   -0.1215                 0.2590            0.2588            0.2520                                0.2518
+  1.80   -0.2450                 0.1926            0.1924            0.1900                                0.1912
+D. dimension D: tower a = (7+D)/8, slope 1/2. Draft m^2 = 4/(D-1); straight segment m^2 = (9-D)/4, valid if <= crossing T = (D-1)/4; open spin 2 at 1
+  D = 4  crossing T = 0.75 at J = 1.75   draft 1.333   segment 1.250  not below M_s
+  D = 5  crossing T = 1.00 at J = 2.00   draft 1.000   segment 1.000  not below M_s
+  D = 6  crossing T = 1.25 at J = 2.25   draft 0.800   segment 0.750  below M_s: open strings cannot supply it
+  D = 7  crossing T = 1.50 at J = 2.50   draft 0.667   segment 0.500  below M_s: open strings cannot supply it
+  D = 8  crossing T = 1.75 at J = 2.75   draft 0.571   segment 0.250  below M_s: open strings cannot supply it
+  D = 9  crossing T = 2.00 at J = 3.00   draft 0.500   segment 0.000  below M_s: open strings cannot supply it
+E. step 1 with the Regge coupling: poles at T = 3/4-2p^2; levels p whose pole lies beyond the saddle
+  c = 0.2 1.3527 1.3544 1.3549 1.3550   11/8-c^2/2 = 1.3550
+  c = 0.4 1.2943 1.2946 1.2949 1.2950   11/8-c^2/2 = 1.2950
+  c = 0.6 1.2022 1.1956 1.1953 1.1951   11/8-c^2/2 = 1.1950
+  c = 0.7 1.1480 1.1331 1.1308 1.1303   11/8-c^2/2 = 1.1300

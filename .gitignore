@@ -1,0 +1,15 @@
+__pycache__/
+.lake/
+*.aux
+*.bbl
+*.blg
+*.out.ps
+*.synctex.gz
+
+# public data, downloaded
+/data/
+
+# downloaded papers
+papers/
+dl/
+*.diff

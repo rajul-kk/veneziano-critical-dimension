@@ -1,0 +1,11 @@
+D=4, c=9: max violation of [J1,J2] = +-2(L0-1/2) S12 on odd states: 7.11e-15
+D=4, c=8: max violation of [J1,J2] = +-2(L0-1/2) S12 on odd states: 4.00e+00
+D=4, c=10: max violation of [J1,J2] = +-2(L0-1/2) S12 on odd states: 4.00e+00
+[A,J] formula, max error: 1.78e-15
+D=4 span of A, J on the gluon (levels 0..4) and dimension of the odd space: ([2, 7, 24, 68, 182], [2, 7, 24, 68, 182])
+D=4 span of A alone: [2, 4, 10, 20, 40]
+D=5: closure 1.8e-15, span vs odd space ([3, 14, 61], [3, 14, 61])
+D=6: closure 7.1e-15, span vs odd space ([4, 25, 131], [4, 25, 131])
+D=7: closure 1.8e-15, span vs odd space ([5, 41, 252], [5, 41, 252])
+D=8: closure 0.0e+00, span vs odd space ([6, 63], [6, 63])
+D=9: closure 0.0e+00, span vs odd space ([7, 92], [7, 92])

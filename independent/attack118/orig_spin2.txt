@@ -1,0 +1,1 @@
+n=7 m=1e-07: signs exact True True; max on light range 0.99999485; vacuum 0.999999; c = 0.0043779281

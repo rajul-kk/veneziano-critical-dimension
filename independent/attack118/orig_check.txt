@@ -1,0 +1,12 @@
+h* = 0.33  m/M_s < 1.149  c = 5.394e-17 at t = 0.069
+h* = 0.35  m/M_s < 1.183  c = 1.007e-09 at t = 0.140
+h* = 0.40  m/M_s < 1.265  c = 1.601e-05 at t = 0.288
+h* = 0.45  m/M_s < 1.342  c = 0.0003881 at t = 0.407
+h* = 0.50  m/M_s < 1.414  c = 0.002173 at t = 0.506
+c(1/2, 1/2) = 0.002166897799513381
+smallest G^2 + sum b^2 over 60 random tori: 4.301 (bound 0.00217 )
+M_s = 1e+04 GeV: G^2 = 1.4e-28, massive spin-2 below 1.134 M_s; spin-2 strength at least that of a Planck mass 4.31e+05 GeV
+M_s = 1e+09 GeV: G^2 = 4.2e-18, massive spin-2 below 1.147 M_s; spin-2 strength at least that of a Planck mass 7.54e+10 GeV
+M_s = 1e+13 GeV: G^2 = 8.6e-10, massive spin-2 below 1.183 M_s; spin-2 strength at least that of a Planck mass 1.08e+15 GeV
+M_s = 1e+16 GeV: G^2 = 0.0014, massive spin-2 below 1.392 M_s; spin-2 strength at least that of a Planck mass 1.37e+18 GeV
+threshold M_s at alpha = .022: hand 1.25e+16, certified 1.78e+16 GeV

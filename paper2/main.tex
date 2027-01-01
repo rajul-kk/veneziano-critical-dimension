@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amssymb,booktabs,enumitem,microtype,cite}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\hyp}[1]{\textup{(#1)}}
+
+\title[One W boson bounds all vector multiplets]{One W boson bounds all vector multiplets\\ in supergravity with 16 supercharges}
+\author{[Author]}
+\address{[Affiliation]}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We study supergravity with 16 supercharges in flat space of dimension $4\le d\le 9$, with $N_V$ vector multiplets. We assume that the moduli space has finite volume, that the charges form a lattice, that the coefficient of $F^4$ obeys a supersymmetry constraint (derived at linearised level in the literature for $4\le d\le7$, assumed here for $d=8,9$) with W bosons as the only sources, and that somewhere in moduli space one W boson is massless. We prove that $N_V\le 26-d$. If $N_V=26-d$, the charge lattice is the even unimodular lattice $\II_{26-d,10-d}$ of the heterotic string on a torus. In nine and eight dimensions only a few other values of $N_V$ remain, among them those of the known theories. The proof averages the $F^4$ constraint over the Wilson lines at a cusp of the moduli space. This gives a polynomial identity for the W charges, and Weyl reflections turn it into a short problem on root systems. The same identity gives a formula that matches the cancellation of orientifold plane charge. The bound itself is known from other arguments. String theory, string probes and completeness of the charge spectrum are not used. We then add the anomaly of the composite $U(1)$ in $d=8$ and $d=4$. In eight dimensions, if the anomaly is cancelled by a modular form with simple zeros at the W bosons, then for $N_V\ge6$ the W charges are exactly those of the heterotic string ($N_V=18$) or of the CHL string ($N_V=10$). In four dimensions we assume that the axion-dilaton space has finite area and that the anomaly is cancelled by a holomorphic function of the axion-dilaton without zeros. Then a weakly coupled limit exists, and $N_V\le24\bar n-2$, where $\bar n$ is the average $R^2$ charge of the weakly coupled limits. If no charge exceeds one, this is $N_V\le22$, with equality only for the duality group $\mathrm{SL}(2,\Z)$. The assumption of finite volume is strong, and we discuss what it does.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Which theories with massless matter can be coupled to quantum gravity? With 16 supercharges the low-energy action is fixed by the dimension $d$ and the gauge algebra, and classical supergravity allows any number $N_V$ of vector multiplets. All known string constructions have $N_V\le 26-d$. Kim, Tarazi and Vafa \cite{KTV} derived this bound from anomaly inflow on string probes, assuming that all charges are occupied and a strong form of the distance conjecture. Montero and Vafa \cite{MV} obtained the numbers that occur in $d=9$, $8$ and $7$ from the cobordism conjecture and parity anomalies. Further arguments use the compactness of brane moduli spaces \cite{BHMV}, properties of non-BPS strings \cite{BRT}, and, in $d=8$, anomaly counterterms and reflective lattices \cite{LM}.
+
+Here we give a different route. It uses one protected coupling, the coefficient of $F^4$, and one massless W boson.
+
+\subsection*{Results}
+Write $k=10-d$, so $1\le k\le 6$. The four hypotheses \hyp{M}, \hyp{L}, \hyp{F}, \hyp{W} are stated in Section~\ref{sec:setting}. In words, they say that the moduli space is an arithmetic quotient of finite volume, that charges span a lattice, that $F^4$ obeys its supersymmetry constraint with W bosons as sources, and that one W boson is massless somewhere.
+
+\begin{theorem}\label{thm:bound}
+Assume \hyp{M}, \hyp{L}, \hyp{F}, \hyp{W}. Then $N_V\le 26-d$.
+\end{theorem}
+
+\begin{theorem}\label{thm:list}
+Under the same assumptions one of the following holds: $N_V\le k+3$, or $N_V-k\le 10$, or $N_V-k=12$ and $d\le 7$, or $N_V-k=16$. Moreover, for $d=9$ and $d=8$ only the following values are possible:
+\[
+d=9:\ N_V\le 4\ \text{or}\ N_V\in\{9,10,17\};\qquad d=8:\ N_V\le 5\ \text{or}\ N_V\in\{9,10,11,18\}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:lattice}
+Assume \hyp{M}, \hyp{L}, \hyp{F}, \hyp{W}, and fix the scale of the quadratic form suitably.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $N_V=26-d$, the charge lattice is the even unimodular lattice $\II_{26-d,10-d}$.
+\item If $d=9$ and $N_V=9$, the charge lattice is $\II_{9,1}$.
+\end{enumerate}
+\end{theorem}
+
+The lattice in (i) is Narain's lattice of the heterotic string on a torus \cite{Narain}. The one in (ii) is the charge lattice of the CHL string in nine dimensions \cite{CHL}. Theorem~\ref{thm:lattice} fixes the lattice, hence the moduli space up to the choice of a subgroup $\Gamma$ of finite index. It does not show that the whole theory is the heterotic string.
+
+The known theories have $N_V=17,9,1$ in $d=9$ and $18,10,2$ in $d=8$. The parity anomaly quoted in \cite{MV} requires $N_V$ to be odd in $d=9$ and even in $d=8$. If it is added, the values above $k+3$ that remain are exactly $9,17$ and $10,18$. We do not use it.
+
+A fourth result, Theorem~\ref{thm:charge}, says which multiples of the basic charges occur when the root system at a cusp is of type $B$, $C$, $BC$ or $D$ and rank $N$. The answer has the form
+\[
+2N+s+2^{6-k}p=32,
+\]
+which is the cancellation of the total charge for $N$ branes on $T^k/\Z_2$ with $p$ planes of type $O^+$ and $s$ single half branes. No branes are assumed.
+
+The last two results use an anomaly. The scalar manifolds in $d=8$ and $d=4$ contain a composite $U(1)$ under which the fermions are chiral. The hypotheses \hyp{A8} and \hyp{A4} are stated in Sections~\ref{sec:eight} and \ref{sec:four}. They say that this anomaly is cancelled by the phase of a holomorphic modular form $\Psi$, whose weight is fixed by the massless spectrum and whose zeros in $d=8$ are the points with extra massless particles, while it has no zeros in $d=4$.
+
+\begin{theorem}\label{thm:eight}
+Let $d=8$ and $N_V\ge6$, and assume \hyp{M}, \hyp{L}, \hyp{F}, \hyp{W}, \hyp{A8}. With a suitable scale of $L$, one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $N_V=18$, $L=\II_{18,2}$, and the W charges are all vectors of norm $2$.
+\item $N_V=10$, and $L$ is $M=U\oplus U\oplus D_8$ or its odd unimodular overlattice $U\oplus U\oplus\Z^8$. In both cases the W charges are all vectors of norm $2$ in $M$, and all $Q\in M$ of norm $4$ with $Q/2\in M^*$.
+\end{enumerate}
+\end{theorem}
+These are the W charges of the heterotic string on $T^2$ and of the CHL string \cite{Mikhailov,LM}. So for $N_V\ge6$ the non-abelian gauge algebra at every point of the moduli space is the one of the string theory at that point. Here $U$ is the even unimodular lattice of signature $(1,1)$.
+
+\begin{theorem}\label{thm:four}
+Let $d=4$ and $N_V\ge0$, and assume \hyp{A4}. Let $v$ be the hyperbolic area of the space of the axion-dilaton $S$, and let $n_1,\dots,n_t$ be the $R^2$ charges of its cusps, as defined in Section~\ref{sec:four}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $N_V+2=\frac{8\pi}v\sum_cn_c$. In particular the space has a cusp, that is a weakly coupled limit in some duality frame, and some $n_c$ is positive.
+\item $N_V\le24\,\bar n-2$ with the average $\bar n=\frac1t\sum_cn_c$. Equality holds if and only if the duality group of $S$ is conjugate to $\mathrm{PSL}(2,\Z)$, and then $\Psi$ is a constant times $\Delta(S)^{\bar n}$.
+\item If all $n_c\le1$, then $N_V\le22$, and $N_V=22$ only if the duality group is conjugate to $\mathrm{PSL}(2,\Z)$ and $\Psi$ is a constant times $\Delta$.
+\item Assume also \hyp{M}, \hyp{L}, \hyp{F}, \hyp{W}. If the duality group of $S$ is $\mathrm{PSL}(2,\Z)$ and the charge of its cusp is an integer, then $N_V=22$ and $L=\II_{22,6}$.
+\end{enumerate}
+\end{theorem}
+Parts (i) to (iii) use no W boson, no charge lattice and no $F^4$ coupling. The charge of a cusp refers to the period of the axion there. If the duality group is replaced by a subgroup of finite index with the same axion periods, the average in (ii) does not change, in contrast to the area and the number of cusps. If a period grows by a factor, so does the charge. In the CHL strings of order $N\le8$, with the group $\Gamma_0(N)$, the charges are $1$ or $\frac12$. The condition $n_c\le1$ is meant for the full duality group. A shift of the axion may be accompanied by a duality of the other scalars, and if only a subgroup is used, the periods and the charges can be larger.
+
+\subsection*{Idea of the proof}
+\begin{enumerate}
+\item \emph{A cusp.} Finite volume makes the duality group $\Gamma$ arithmetic. So the moduli space has an end where $k$ independent null vectors of the charge lattice become short. They span a null space $\Lambda$. The $N=N_V-k$ remaining directions form a Euclidean lattice $K=\Lambda^\perp/\Lambda$, and moving in these directions is a compact torus of Wilson lines. (Section~\ref{sec:cusp}.)
+\item \emph{An average.} The $F^4$ constraint is a Laplace equation with W bosons as point charges. Averaged over the torus, the Laplacian drops out and only the charges remain. The result is
+\begin{equation}\label{eq:main}
+\sum_q w_q\,(q\cdot u)^6=0\qquad\text{for all } u\in K\otimes\C \text{ with } u\cdot u=0 .
+\end{equation}
+Here $q$ runs over the images in $K$ of the W charges, and $w_q>0$. (Section~\ref{sec:average}.)
+\item \emph{Reflections.} The $q$ lie along the roots of a reflection group. Equation~\eqref{eq:main} then allows only rank $N\le16$. (Section~\ref{sec:roots}.)
+\item \emph{Other cusps.} The same holds at every cusp orthogonal to a W charge. Comparing cusps removes further ranks and fixes the lattice. (Sections~\ref{sec:list} and \ref{sec:lattice}.)
+\end{enumerate}
+In ten dimensions \eqref{eq:main} is the $F^6$ part of the Green--Schwarz condition \cite{GS} that the gauge anomaly factorises. (The condition on the dimension of the gauge group is separate.) That anomaly cancellation determines related $F^4$ terms in string theory is well known \cite{BFKOV}. Here \eqref{eq:main} follows from supersymmetry in $d$ dimensions, in theories that have no such anomaly.
+
+\subsection*{What is new} The bound of Theorem~\ref{thm:bound}, and the numbers and lattices in $d=9$, have been obtained before with other assumptions \cite{KTV,MV,BHMV,BRT}. In $d=8$ and for $18$ vector multiplets, \cite{LM} is left with several lattices, and Theorem~\ref{thm:lattice} leaves one, under our assumptions. The closest method that we know is that of \cite{BLM}, which fixes the theory with $d=8$ and two vector multiplets from its protected couplings, assuming the duality group and anomaly cancellation. Theorem~\ref{thm:eight} extends the use of its weight condition to $N_V\ge6$ and to any duality group of finite index. The ranks and gauge algebras in $d=8$ have been obtained before from other assumptions \cite{MV,BHMV,HV}. The inequality $N_V\le24\kappa-2$ in $d=4$ is known from string probes \cite{KTV}. New in Theorem~\ref{thm:four} are its derivation from the $U(1)$ anomaly, the equality (i), and the case of equality. The ingredients are known, and given the weight of $\Psi$ the proof is short. We have not found the route from \eqref{eq:main} to the bound, the restriction of $N_V-k$ for $4\le d\le 7$, or Theorem~\ref{thm:charge} derived without strings, in the literature that we searched. The mathematics is standard.
+
+\section{Setting and hypotheses}\label{sec:setting}
+Vector products are written $x\cdot y$ and $x^2=x\cdot x$. A \emph{null} vector has $x^2=0$.
+
+The moduli space of half-maximal supergravity with $N_V$ vector multiplets is locally
+\[
+G/K_0,\qquad G=\SO(N_V,k),\quad K_0=\SO(N_V)\times\SO(k),
+\]
+apart from the dilaton, and in $d=4$ apart from an $\mathrm{SL}(2)$ factor. A point splits $\R^{N_V,k}$ into a positive part of dimension $N_V$ and a negative part of dimension $k$. A charge $Q$ splits into $Q_L$ and $Q_R$ with $Q^2=Q_L^2-|Q_R|^2$. The $k$ components $Q_R$ are the central charges, and a BPS particle of charge $Q$ has a mass proportional to $|Q_R|$.
+
+\begin{description}[leftmargin=1.2em]
+\item[\hyp{M}] The moduli space is $\Gamma\backslash G/K_0$, up to the factors just mentioned, and has finite volume. We exclude $N_V=k=1$.
+\item[\hyp{L}] The charges span a lattice $L$ of rank $N_V+k$ with an integral quadratic form of signature $(N_V,k)$, and $\Gamma$ maps $L$ to itself. (In $d=4$, $L$ is the lattice of electric charges, and the W boson in \hyp{W} is electric.)
+\item[\hyp{W}] At some point of the moduli space a charged vector multiplet, a \emph{W boson}, is massless.
+\end{description}
+A \emph{W charge} is the charge of a W boson that is massless somewhere. We use the following standard facts of gauge theory. If a W boson of charge $Q$ is massless, there is an unbroken $\SU(2)$. All charged fields lie in representations of it, so
+\begin{equation}\label{eq:integer}
+\frac{2\,Q\cdot X}{Q^2}\in\Z\qquad\text{for all }X\in L .
+\end{equation}
+Its Weyl group is a gauge symmetry, so the reflection $\rho_Q(X)=X-\frac{2Q\cdot X}{Q^2}Q$ lies in $\Gamma$. The W charge appears with multiplicity one, and $Q$ and $2Q$ are never charges of vectors that are massless at the same point, because no root system of a gauge algebra contains a root and its double.
+
+\subsection*{The $F^4$ constraint}
+Let $F_{abcd}$ be the coefficient of $t_8F^aF^bF^cF^d$ in the effective action, with indices of $\SO(N_V)$. It is a symmetric tensor that depends on the moduli and is covariant under $\Gamma$. Let $D_{e\hat a}$ be the covariant derivative on $G/K_0$, with $\hat a=1,\dots,k$. At regular points supersymmetry gives \cite{BCP1,BCP2,LSWY2}
+\begin{equation}\label{eq:ward}
+\textstyle D_{(e}{}^{\hat a}D_{f)\hat a}F_{abcd}=\frac{2-k}4\,\delta_{ef}F_{abcd}+(4-k)\,\delta_{(e|(a}F_{bcd)|f)}+3\,\delta_{(ab}F_{cd)ef}+c'\,\delta_{(ab}\delta_{cd}\delta_{ef)} .
+\end{equation}
+Every term on the right contains a $\delta$. We only use what is left when these terms are removed. For a complex vector $u$ with $u\cdot u=0$ write $F(u)=F_{abcd}u^au^bu^cu^d$ and $D_{u\hat a}=u^eD_{e\hat a}$. Then \eqref{eq:ward} gives
+\begin{equation}\label{eq:null}
+\sum_{\hat a}D_{u\hat a}D_{u\hat a}F(u)=0\qquad(u\cdot u=0)
+\end{equation}
+at regular points. The singularities of $F$ come from particles that become massless. The one-loop contribution of a W boson of charge $Q$ is, for $u\cdot u=0$,
+\begin{equation}\label{eq:loop}
+F_Q(u)=c_d\,(Q_L\cdot u)^4\;|Q_R|^{2-k},
+\end{equation}
+with $\log(1/|Q_R|)$ in place of the power for $k=2$. The constant $c_d$ is positive for $k\ge2$ and negative for $k=1$. This function is a multiple of the Coulomb potential in the $k$ variables $Q_R$, so away from $Q_R=0$ it obeys \eqref{eq:null}, and
+\begin{equation}\label{eq:source}
+\Delta_{Q_R}\,c_d|Q_R|^{2-k}=-c_d'\,\delta^{(k)}(Q_R),\qquad c'_d>0\text{ for all }k .
+\end{equation}
+
+\begin{description}[leftmargin=1.2em]
+\item[\hyp{F}] $F$ is covariant under $\Gamma$ and obeys \eqref{eq:null} at regular points. Near any point of the moduli space, $F$ is the sum of the contributions \eqref{eq:loop} of the W bosons that are massless there and of a smooth function. The constant $c_d$ may depend on the dilaton, but it is the same for every W charge. In $d=4$ we assume in addition that all W bosons are electric in one common duality frame, that $F(u)$ does not depend on the axion-dilaton, and that dyons which are massless at the same points give no separate contribution.
+\end{description}
+
+\begin{remark}\label{rem:F}
+Hypothesis \hyp{F} is weaker than \eqref{eq:ward} in a useful way. Tree-level terms $\delta_{(ab}\delta_{cd)}$ with any dependence on the dilaton, the constant $c'$ that supergravity loops produce in $d=4$, and all curvature terms vanish on null $u$. The constraint \eqref{eq:ward} is argued from linearised superspace in \cite{BCP2} for $4\le d\le7$. We use \eqref{eq:null} for $d=8,9$ as well. There is a direct reason for it. The fully symmetric and traceless part of $D^2F$ would be a local vertex $F^4\varphi^2$ in which the two scalars form a singlet of $\SO(k)$. Reduced to four dimensions, a supersymmetric vertex of this order with six vector multiplets is the top component of a half-BPS multiplet, and is a traceless tensor of rank two under $\SO(6)$ \cite{LSWY1,CDI}. It has no such singlet part. Exchange diagrams at this order contain a cubic vertex of supergravity, whose two matter indices are contracted with a $\delta$. We do not present this as a complete proof. So \eqref{eq:null} remains a hypothesis.
+\end{remark}
+
+\begin{remark}
+The duality group could also act on the factors that \hyp{M} leaves out. For $d\ge5$ it does not move the dilaton. An element $\gamma$ maps the W boson of charge $Q$ to that of charge $\gamma Q$, with equal mass. The mass is a fixed function of the dilaton times $|Q_R|$, and $|Q_R|$ is preserved. In $d=4$ the image of the duality group in $O(L)$ is discrete, so the group is commensurable with a product, and we pass to a subgroup of finite index. So all averages below are taken at fixed values of these extra moduli.
+\end{remark}
+
+\begin{remark}
+Finite volume is not a statement about low energies. It has been argued for from finiteness of the number of light states and of amplitudes \cite{Delgado}. It implies that $\Gamma$ is large. By \hyp{L} the group $\Gamma$ is contained in the arithmetic group $O(L)$, and a subgroup of finite covolume in it has finite index.
+\end{remark}
+
+\section{A cusp with short null vectors}\label{sec:cusp}
+If $N_V\le k+3$, then $N_V<16+k=26-d$ and Theorem~\ref{thm:bound} holds. From now on
+\[
+N_V\ge k+4 .
+\]
+
+\begin{lemma}\label{lem:null}
+Let $Q$ be a W charge. Then $L\cap Q^\perp$ contains $k$ independent, mutually orthogonal null vectors.
+\end{lemma}
+\begin{proof}
+At a point where $Q_R=0$ we have $Q^2=Q_L^2>0$. So $Q^\perp$ has signature $(N_V-1,k)$. An indefinite rational quadratic form of rank at least $5$ has a rational null vector (Meyer). Split off this vector together with a partner, and repeat. After $j<k$ steps the signature is $(N_V-1-j,k-j)$, and the rank is at least $N_V+1-k\ge5$.
+\end{proof}
+
+A null space $\Lambda\subset L$ of rank $k$, primitive in $L$, is called \emph{allowed} if it is orthogonal to some W charge. For such $\Lambda$ let
+\[
+K=\Lambda^\perp/\Lambda,\qquad N=\operatorname{rank}K=N_V-k\ge4 .
+\]
+$K$ is a positive definite lattice. We write $q$ for the image in $K$ of a charge $Q\in\Lambda^\perp$. Then $q^2=Q^2$.
+
+Let $\mathcal N\subset G$ be the group that acts trivially on $\Lambda$ and on $K$. Its Lie algebra is spanned by the elements $s\wedge v$ and $v\wedge v'$ with $v,v'\in\Lambda\otimes\R$ and $s\in K\otimes\R$, where
+\begin{equation}\label{eq:wedge}
+(a\wedge b)(x)=(b\cdot x)\,a-(a\cdot x)\,b .
+\end{equation}
+In string language these are shifts of Wilson lines and of the $B$-field. For rational $s$ and $v$ the element $s\wedge v$ is nilpotent with cube zero, so the exponential of a multiple of it preserves $L$, and a further multiple lies in $\Gamma$. Hence $\Gamma\cap\mathcal N$ is cocompact in $\mathcal N$, and every $\mathcal N$-orbit in the moduli space is a compact nilmanifold.
+
+Choose a point where a basis of $\Lambda$ has left and right parts of length at most $\varepsilon$. These lengths are constant on its $\mathcal N$-orbit $\mathcal O$.
+
+\begin{lemma}\label{lem:kept}
+For $\varepsilon$ small enough the following holds on $\mathcal O$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If a W boson of charge $Q$ is massless somewhere on $\mathcal O$, then $Q\in\Lambda^\perp$.
+\item If $Q\in\Lambda^\perp$ is a W charge, a W boson with this charge is massless somewhere on $\mathcal O$. In particular there is at least one.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) First, $Q^2$ is bounded. Write $Q=mP$ with $P$ primitive in $L$. Let $P\cdot L=c\Z$ with $c>0$ and $P^2=ct$. As $P/c$ lies in the dual lattice, $c$ divides $\det L$. By \eqref{eq:integer}, $2c/(mct)$ is an integer, so $mt$ divides $2$ and $Q^2=m^2ct\le4|\det L|$. Now let $v$ be a basis vector of $\Lambda$. Where $Q_R=0$ we have $|Q\cdot v|=|Q_L\cdot v_L|\le2|\det L|^{1/2}\varepsilon<1$. As $Q\cdot v$ is an integer, it is zero.
+
+(b) The points with $Q_R=0$ form the symmetric space of $Q^\perp$, which is connected. The set of points in it where the W boson is massless is open, because moving inside it does not break the $\SU(2)$ of $Q$. It is closed, because a limit at finite distance keeps the massless vector. So the W boson is massless wherever $Q_R=0$. On $\mathcal O$ the vector $Q_R$ is an affine function of the Wilson lines, given in \eqref{eq:QR} below. It is onto $\R^k$ because $q\ne0$, so it vanishes somewhere. By definition an allowed $\Lambda$ is orthogonal to a W charge.
+\end{proof}
+
+\section{The averaged constraint}\label{sec:average}
+\begin{proposition}\label{prop:average}
+Let $\Lambda$ be allowed. There are numbers $w_q>0$, one for each image $q\in K$ of a W charge in $\Lambda^\perp$, such that $\sum_qw_q(q\cdot u)^6=0$ for all $u\in K\otimes\C$ with $u\cdot u=0$. Equivalently, $x^2$ divides the polynomial
+\[
+P(x)=\sum_qw_q(q\cdot x)^6 ,\qquad x\in K\otimes\R .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Frames.} At a point of $\mathcal O$ choose an orthonormal frame adapted to $\Lambda$. It consists of a basis of $K\otimes\R$, of $e_1,\dots,e_k$ with $e_m^2=1$, and of $\hat e_1,\dots,\hat e_k$ with $\hat e_m^2=-1$, such that the vectors $n_m=e_m+\hat e_m$ span $\Lambda\otimes\R$. A tensor on the moduli space is a function on $G$ that transforms under $K_0$, and covariant derivatives are derivatives along $\mathfrak g$ acting from the right. The derivative $D_{u\hat m}$ belongs to $u\wedge\hat e_m$, up to a constant. Here $u$, $e_m$ and $\hat e_m$ are fixed vectors of the standard frame. On such functions, repeated derivatives along the non-compact generators are the repeated covariant derivatives, so the index $\hat m$ needs no extra connection term.
+
+\emph{The compact part drops out.} We have
+\begin{equation}\label{eq:split}
+u\wedge\hat e_m=E_m-J_m,\qquad E_m=u\wedge n_m,\quad J_m=u\wedge e_m .
+\end{equation}
+Here $J_m$ is in the complexified Lie algebra of $K_0$ and acts on the indices of $F$. By \eqref{eq:wedge},
+\[
+J_m u=(e_m\cdot u)u-(u\cdot u)e_m=0,
+\]
+\[
+[E_m,J_m]=(n_m\cdot u)\,u\wedge e_m-(u\cdot u)\,n_m\wedge e_m+(u\cdot e_m)\,n_m\wedge u=0,
+\]
+because $u\cdot u=u\cdot e_m=u\cdot n_m=0$. (The term with $(n_m\cdot e_m)\,u\wedge u$ is zero as well.) So $J_m$ annihilates $F(u)$ and commutes with $E_m$, and
+\begin{equation}\label{eq:total}
+\sum_mD_{u\hat m}D_{u\hat m}F(u)\ \propto\ \sum_mE_mE_mF(u).
+\end{equation}
+The $E_m$ are in the Lie algebra of $\mathcal N$. An adapted frame $g$ maps the standard null vectors into $\Lambda\otimes\R$, so $g\exp(tE_m)g^{-1}\in\mathcal N_{\C}$. So the right side is a derivative along the orbit $\mathcal O$.
+
+\emph{The sources.} Along $\mathcal O$, with $A\in \mathrm{Hom}(K\otimes\R,\R^k)$ the Wilson lines, a charge $Q\in\Lambda^\perp$ over $q$ has
+\begin{equation}\label{eq:QR}
+Q_R=M(\nu+A q),\qquad Q_L\cdot u=q\cdot u .
+\end{equation}
+Here $\nu\in\R^k$ is the component of $Q$ along $\Lambda$ for a fixed splitting, and $M$ is an invertible matrix that is constant on $\mathcal O$. So $E_m$ acts on $Q_R$ as $(q\cdot u)\,\partial/\partial Q_{R,m}$ up to sign, and it annihilates $Q_L\cdot u$. By \hyp{F}, \eqref{eq:loop} and \eqref{eq:source}, as distributions on $\mathcal O$,
+\[
+\sum_mE_mE_mF(u)=-c_d'\sum_Q(q\cdot u)^6\,\delta^{(k)}(Q_R).
+\]
+The sum is over the W charges in $\Lambda^\perp$, by Lemma~\ref{lem:kept}. It is locally finite, and $F$ is locally integrable. No other terms arise. The remainder in \hyp{F} is smooth and satisfies \eqref{eq:null} away from a closed null set, hence everywhere by continuity. The singular terms add linearly, so several W bosons that are massless at once cause no difficulty.
+
+\emph{The average.} Integrate over the compact space $\mathcal O$. The $E_m$ generate right translations on $\mathcal N$. These preserve the invariant measure, so the left side integrates to zero. The delta functions integrate to positive numbers. This is \eqref{eq:main}. The real polynomial $P$ vanishes on the cone $x^2=0$ in $K\otimes\C$. For $N\ge3$ the form $x^2$ is irreducible, so it divides $P$.
+\end{proof}
+
+The weight $w_q$ has a simple meaning. The W charges over a given $q$ are $\hat q+\nu$ with $\nu$ in a set $S_q\subset\Lambda\otimes\R$, for a fixed lift $\hat q$. By \eqref{eq:QR} the average of $\sum_\nu\delta^{(k)}(M(\nu+Aq))$ over $A$ is the density of $S_q$ divided by $|\det M|$. The set $S_q$ is a union of cosets of a lattice. Indeed $s\wedge v$ shifts $\nu$ by $(s\cdot q)v$, up to sign, and $\Gamma$ contains multiples of all these. So
+\begin{equation}\label{eq:density}
+w_q\propto\text{density of }S_q\text{ in }\Lambda\otimes\R .
+\end{equation}
+
+\section{Root systems}\label{sec:roots}
+Let $\Lambda$ be allowed. If $Q\in\Lambda^\perp$ is a W charge, $\rho_Q$ fixes $\Lambda$ pointwise and maps W charges to W charges. It acts on $K$ as the reflection in $q$. Let $W$ be the group generated by these reflections. It is finite, as it preserves the positive lattice $K$, and it is crystallographic. The lines $\R q$ are permuted by $W$. All mirrors of reflections in $W$ are conjugate to mirrors of the generators, so these lines are exactly the root lines of $W$. The function $P$ is invariant under $W$, and for each line only the sum of $w_q|q|^6$ over the $q$ on it matters. We call it the weight of the line. It is positive for every root line, and constant on orbits of $W$.
+
+\begin{lemma}\label{lem:span}
+The images $q$ span $K\otimes\R$.
+\end{lemma}
+\begin{proof}
+Let $x_0\ne0$ be real and orthogonal to all $q$. For real $y$ in the span of the $q$ choose $t\in\C$ with $t^2x_0^2=-y^2$. Then $u=y+tx_0$ is null, so $\sum w_q(q\cdot y)^6=0$ for all such $y$. Then all $q\cdot y=0$, and there would be no W charge in $\Lambda^\perp$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+$W$ has at most two irreducible components. If there are two, then $P(x)=c\,(x_1^2)^3+c\,(x_2^2)^3$, with $x_1,x_2$ the parts of $x$ in the two components and $c>0$.
+\end{lemma}
+\begin{proof}
+Write $P=\sum_iP_i(x_i)$ and $t_i=x_i^2$. Suppose there are at least two components. On the cone $\sum t_i=0$ one can move $x_1$ at fixed $t_1$ with the other $x_i$ fixed. So $P_1$ depends on $t_1$ only, and $P_1=c_1t_1^3$ by homogeneity. The same holds for each $i$, and $c_i>0$. For two components $c_1t_1^3+c_2t_2^3=0$ at $t_2=-t_1$ gives $c_1=c_2$. With three or more, setting all but two of the $t_i$ to zero gives equal $c_i$ again. But $t_1^3+t_2^3+t_3^3=3t_1t_2t_3$ on $t_1+t_2+t_3=0$, and this is not zero.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+Let $W$ be irreducible of rank $N\ge3$. Then either $W$ is of type $E_8$ or $F_4$, or its root lines are $e_i\pm e_j$ with weight normalised by $B>0$ and possibly $e_i$ with $A\ge0$ (types $B,C,D$), where
+\begin{equation}\label{eq:AB}
+A=(32-2N)B .
+\end{equation}
+So $N\le16$, and for $N=16$ the type is $D_{16}$ with $A=0$. Here
+\[
+P=A\sum_ix_i^6+B\sum_{i<j}\left[(x_i+x_j)^6+(x_i-x_j)^6\right].
+\]
+\end{lemma}
+\begin{proof}
+Let $p_n=\sum_ix_i^n$.
+
+\emph{Types $B$, $C$, $D$.} An elementary count gives
+\[
+P=\left[A+(2N-32)B\right]p_6+30B\,p_4p_2 .
+\]
+For $N\ge3$, $p_2$ does not divide $p_6$, so \eqref{eq:AB} holds. $B=0$ would give $A=0$, so $B>0$. Then $A\ge0$ gives $N\le16$. The type $D_3=A_3$ has $A=0\ne26B$ and fails.
+
+\emph{Type $A_N$.} In coordinates with $p_1=0$ the polynomial is a multiple of $(N+1)p_6-10p_3^2+15p_4p_2$. It is not divisible by $p_2$ for any $N\ge2$ (Appendix~\ref{app:lean}).
+
+\emph{Types $E_6$, $E_7$.} There is one orbit of lines, and $P$ is non-zero at an explicit null vector (Appendix~\ref{app:lean}). The other crystallographic types of rank at least $3$ are $E_8$ and $F_4$.
+\end{proof}
+
+$E_8$ passes, because every invariant of degree $6$ is a multiple of $(x^2)^3$. For $F_4$ the long and short lines have separate weights, and they must have a fixed ratio.
+
+\begin{lemma}\label{lem:components}
+If $W$ has two components, each is of type $A_1$, $B_2$, $G_2$, $F_4$ or $E_8$. So $N\in\{2,3,4,5,6,8,9,10,12,16\}$, and $N=16$ only for $E_8+E_8$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:two} each component satisfies $P_i=c(x_i^2)^3$. Rank one is $A_1$. For $A_2$ one has $p_4=p_2^2/2$ and $p_6=p_2^3/4+p_3^2/3$, so $P_i$ contains $-9p_3^2$ and fails. For higher rank types Lemma~\ref{lem:one} applies. In types $B$, $C$, $D$ of rank at least $3$ we would need $\alpha p_6+30Bp_4p_2=c\,p_2^3$. At $(1,0,0)$, $(1,1,0)$ and $(1,1,1)$ this gives $\alpha+30B=c$, $\alpha+60B=4c$ and $\alpha+90B=9c$, so $c=0$. That leaves the types listed, of ranks $1,2,2,4,8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Let $N_V\ge k+4$. By \hyp{W} and Lemma~\ref{lem:null} there is an allowed $\Lambda$. By Lemma~\ref{lem:span} the rank of $W$ is $N=N_V-k$. By Lemmas~\ref{lem:two}, \ref{lem:one} and \ref{lem:components}, $N\le16$. So $N_V\le16+k=26-d$. For equality the root system at every allowed cusp is $D_{16}$ or $E_8+E_8$.
+\end{proof}
+
+\begin{remark}
+Reflections are needed. The $196560$ shortest vectors of the Leech lattice form a spherical design of strength $11$, so with equal weights they satisfy \eqref{eq:main} in rank $24$. The reflections in these vectors do not preserve the lattice, so they are not W charges.
+\end{remark}
+
+\section{Multiplicities and the charge formula}
+We now determine the densities \eqref{eq:density} for types $B$, $C$, $D$.
+
+\begin{theorem}\label{thm:charge}
+Let $\Lambda$ be allowed, with $W$ irreducible of type $B$, $C$ or $D$ and rank $N\ge3$. Then in suitable units and with suitable lifts the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The images of W charges are $\pm e_i\pm e_j$, and possibly $\pm e_i$ and $\pm2e_i$.
+\item All sets $S_{\pm e_i\pm e_j}$ equal one lattice $\Lambda_B$. The set $S_{2e_i}$ consists of $p$ of the $2^k$ classes of $\Lambda_B/2\Lambda_B$, and $S_{e_i}$ of $s$ of the $2^k$ classes of $\frac12\Lambda_B/\Lambda_B$.
+\item $p,s\ge0$, $p+s\le2^k$, and $2N+s+2^{6-k}p=32$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By \eqref{eq:integer} the images of W charges form a crystallographic root system, possibly with a root and its double. So on one line only a vector and its double occur. Two roots at an angle of $60^\circ$ have equal length, so on the lines $e_i\pm e_j$ all roots have one length. Fix it as $\sqrt2$. Then \eqref{eq:integer} for the roots on $\R e_i$ and $e_i\pm e_j$ allows $e_i$ and $2e_i$ only.
+
+(ii) If $q\cdot q'=-q^2/2$ for two roots of norm $2$, the reflection in $\hat q+\nu$ maps $\hat q'+\nu'$ to the charge $\hat q+\hat q'+\nu+\nu'$. So $S_q+S_{q'}\subset S_{q+q'}$, for lifts with $\widehat{q+q'}=\hat q+\hat q'$. Choose lifts of the simple roots of $D_N$ that are W charges, and extend linearly. Then $0\in S_q$ for all roots $q$ of $D_N$. It follows that $S_q\subset S_{q+q'}$, so all $S_q$ are equal. They are closed under addition and under sign. So they equal a lattice $\Lambda_B$.
+
+The reflection of $2e_2+\mu$ in $e_1-e_2+\nu$ is $2e_1+\mu+2\nu$. So all $S_{2e_i}$ equal one set $S$ with $S+2\Lambda_B\subset S$. The reflection of $e_1-e_2+\nu$ in $2e_2+\mu$ is $e_1+e_2+\nu+\mu$. So $S\subset\Lambda_B$. In the same way all $S_{e_i}$ equal one set $T$ with $T+\Lambda_B\subset T$, and the reflection of $e_1-e_2+\nu$ in $e_2+\tau$ gives $2T\subset\Lambda_B$.
+
+(iii) Doubling maps the $s$ classes of $T$ to $s$ classes of $\Lambda_B/2\Lambda_B$. These are disjoint from the $p$ classes of $S$. Otherwise there would be W charges $Q$ and $2Q$, massless at the same points. So $p+s\le2^k$. In units of the density of $\Lambda_B$ the density of $S$ is $p/2^k$ and that of $T$ is $s$. By \eqref{eq:density} the weights of the lines are $B=1$ and $A=s+2^6p/2^k$ in the normalisation of Lemma~\ref{lem:one}. Insert this in \eqref{eq:AB}.
+\end{proof}
+
+For $N$ branes and their images on $T^k/\Z_2$ this is the condition that the total charge vanishes, with $p$ of the $2^k$ fixed planes of type $O^+$ and $s$ single half branes on others. Table~\ref{tab:examples} lists known cases. Not every solution is a known theory. For example, $k=3$, $p=1$, $s=0$ gives $N=12$, for which we know no example.
+
+\begin{table}[t]
+\begin{tabular}{llll}
+\toprule
+Theory & Root system & $(p,s)$ & Condition \\
+\midrule
+Heterotic $\SO(32)$ on $T^k$ & $D_{16}$ & $(0,0)$ & none \\
+No vector structure \cite{Witten} & $C_8$ & $(2^k/4,0)$ & $k\ge2$, so $d\le8$ \\
+CHL $\Z_2$ \cite{CHL} & $B_8$ & $(0,16)$ & $k\ge4$, so $d\le6$ \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Solutions of $2N+s+2^{6-k}p=32$ in known theories.}\label{tab:examples}
+\end{table}
+
+\begin{lemma}\label{lem:small}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $F_4$ or $G_2$ occurs as a component of $W$, then $k\ge3$.
+\item If $B_2$ occurs as a component of $W$ and there is another component, then $k\ge3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let the long roots have $r$ times the norm of the short ones, $r=2$ for $F_4$ and $r=3$ for $G_2$. No root is the double of another here, since each root of $F_4$ or $G_2$ has another of the same length at $60^\circ$. (This fixes one length per $W$-orbit of lines.) As in Theorem~\ref{thm:charge}, the sets of the short roots are one lattice $\Lambda_s$, for suitable lifts. For the long roots the sets are cosets of one group $\Lambda_l$, and reflections of long roots in short ones and conversely give $r\Lambda_s\subset\Lambda_l\subset\Lambda_s$. As $r$ is prime, the ratio of the densities of long and short roots is $r^{-j}$ with $0\le j\le k$. The condition $P_i=c(x_i^2)^3$ of Lemma~\ref{lem:two}, or divisibility by $x^2$ if $F_4$ is the only component, requires the ratio $\frac18$ for $F_4$ and $\frac1{27}$ for $G_2$. For $F_4$ this follows from
+\[
+\sum_{\text{long}}(q\cdot x)^6+8\sum_{\text{short}}(q\cdot x)^6=15\,(x^2)^3,
+\]
+with one of each pair $\pm q$, and similarly for $G_2$. So $j=3$ and $k\ge3$.
+
+(b) Let the lines be $e_1\pm e_2$ and $e_1,e_2$. In the notation of Lemma~\ref{lem:one} for $N=2$, $P=(A-28B)p_6+30Bp_4p_2$. As $p_4p_2-p_6=x_1^2x_2^2p_2$ and $p_2^3-p_6=3x_1^2x_2^2p_2$, this equals $c\,p_2^3$ only if $30B=3c$ and $A+2B=c$, so $A=8B$. By \eqref{eq:integer} the lines of the two orthogonal pairs cannot both carry a root and its double. After a rotation by $45^\circ$ we may assume that $e_1\pm e_2$ carry roots of one length $\sqrt2$, and $e_i$ carry roots $e_i$, $2e_i$ or both. Choose lifts with $0\in S_{e_1-e_2}$ and $0$ in the set of $e_1$ (or of $2e_1$). The reflections make $S_{e_1-e_2}$ and $S_{e_1+e_2}$ equal. Let $\Lambda'$ be the lattice they generate. The set is closed under $\nu\mapsto2\mu-\nu$ for $\mu,\nu$ in it, so it is a union of classes of $\Lambda'/2\Lambda'$ that contains $0$ and generates $\Lambda'$. For $k=1$ it is $\Lambda'$. For $k=2$ it has three or four classes. If it is all of $\Lambda'$, then $A/B=s+2^{6-k}p$ with $s,p\le2^k$ as before, and this is never $8$ for $k\le2$. If $k=2$ and it has three classes, then invariance under the shifts by this set leaves $s,p\le1$, with $A/B=\frac43(s+16p)\ne8$.
+\end{proof}
+
+\section{The possible ranks}\label{sec:list}
+At a single cusp, for $N\ge4$, Lemmas~\ref{lem:one}, \ref{lem:components} and \ref{lem:small} leave the following. For two components, $N\le10$, $N=12$ with $k\ge3$, or $N=16$. For $k\le2$ only $A_1$ and $E_8$ can be components, so $N=9$ or $16$. For one component there are $E_8$, $F_4$ with $k\ge3$, and types $B,C,D$ with $N\le16$. For $k=1$ Theorem~\ref{thm:charge} allows $N=16,15$, and for $k=2$ it allows $N=16,15,14,8,7$. Theorem~\ref{thm:list} follows once we show the next statement.
+
+\begin{proposition}\label{prop:second}
+If at some allowed cusp $W$ is irreducible of type $B$, $C$ or $D$ with $N\ge11$, then $N=16$, or $N=12$ and $k\ge3$. If $N=16$, then at every allowed cusp $K$ is the lattice $D_{16}^+$, or $W$ is $E_8+E_8$.
+\end{proposition}
+\begin{proof}
+\emph{The lattice $K$.} Use the units of Theorem~\ref{thm:charge}. By \eqref{eq:integer}, $x\cdot q$ is an integer for all $x\in K$ and $q=\pm e_i\pm e_j$. So $D_N\subset K\subset D_N^*$, and $K$ is $D_N$, $\Z^N$, $D_N^*$, or, for even $N$, one of the two lattices $D_N^+$ generated by $D_N$ and a spinor weight. In $D_N^+$ neither $e_i$ nor $2e_i$ is a W charge. For $e_i$ this holds because it is not in $K$. For $2e_i$, \eqref{eq:integer} with a spinor weight gives $\frac12$. So $p=s=0$ and $N=16$. Now suppose that $K$ is $D_N$, $\Z^N$ or $D_N^*$ with $11\le N\le16$.
+
+\emph{A 2-adic rotation.} Let $Q$ be a W charge over $e_1-e_2$. Let $M=E_8\oplus\Z$, embedded in the space $\Q^9$ of the last nine coordinates, with $E_8=D_8^+$. It agrees with $\Z^9$ at all odd primes. At $2$ both are odd unimodular lattices in the same space, and they are isometric. So there is $h\in\SO(\Q_2^9)$ with $h\Z_2^9=M_2$. Reflections in vectors of $\Z_2^9$ of norm $1,2,3,5$ and so on preserve $\Z_2^9$, and their spinor norms fill $\Q_2^\times/(\Q_2^\times)^2$. So $h$ can be taken in the image of the spin group.
+
+\emph{Approximation.} Choose a rational null partner of $\Lambda$ in $Q^\perp$, and identify $K\otimes\Q$ with the orthogonal complement of both. It contains $Q$. Let $h$ act trivially on $\Lambda$ and on the partner. The spin group of $Q^\perp$ is not compact over $\R$, and $Q^\perp$ has rank at least $5$. So strong approximation holds. There is a rational element $g$ that fixes $Q$, is close to $h$ at the prime $2$, and preserves $L$ at all other primes. Then $g^{-1}\Lambda$ is another null space, orthogonal to the same $Q$. Its quotient in $L$ is isometric to the quotient of $gL$ at $\Lambda$, that is, to $K$ at odd primes and to $hK$ at $2$. So the new quotient is
+\[
+K'=E_8\oplus D_{N-8},\qquad E_8\oplus\Z^{N-8},\qquad E_8\oplus D_{N-8}^* ,
+\]
+respectively. In the first case this is because $D_N$ is the even sublattice of $\Z^N$, and the third case is dual to the first.
+
+\emph{Contradiction.} All results so far hold at the new cusp. A reflection that preserves $K'$ preserves $E_8$ and its complement. So $W$ has at least two components, one in $E_8$ and one in the complement. By Lemmas~\ref{lem:span} and \ref{lem:two} there are exactly two, of ranks $8$ and $N-8$. The second is an irreducible reflection group of rank $3\le N-8\le8$ on $D_{N-8}$, $\Z^{N-8}$ or $D_{N-8}^*$. All reflections of these lattices are of type $B$, except for $D_4$ and $D_4^*$, where $F_4$ is possible. By Lemma~\ref{lem:components} only $F_4$ passes. So $N=12$, and $k\ge3$ by Lemma~\ref{lem:small}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:list}]
+Combine the list above with Proposition~\ref{prop:second}. For $k=1$ this leaves $N\in\{8,9,16\}$, and for $k=2$ it leaves $N\in\{7,8,9,16\}$. Add $k$.
+\end{proof}
+
+\section{The charge lattice}\label{sec:lattice}
+In this section $N=16$, or $k=1$ and $N=8$. Let $\Lambda$ be allowed, let $Q$ be a W charge orthogonal to it, and write $(K,Q)$ for the quotient with the image of $Q$. Let $H$ be the even unimodular hyperbolic plane over $\Z_p$.
+
+\begin{lemma}\label{lem:change}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $S$ be a finite set of primes, and for $p\in S$ let $\Lambda'_p\subset L\otimes\Z_p$ be a primitive null space of rank $k$ orthogonal to $Q$. There is an allowed $\Lambda'$ orthogonal to $Q$ whose quotient is isometric to that of $\Lambda'_p$ for $p\in S$ and to $K$ at all other primes.
+\item Let $K'$ be a positive lattice with a vector $Q'$ such that $(K',Q')$ is isometric to $(K,Q)$ at every prime. Then $(K',Q')$ is the quotient at some allowed $\Lambda'$ orthogonal to $Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Witt's theorem $\SO(Q^\perp\otimes\Q_p)$ acts transitively on null spaces of rank $k$. The stabiliser of a null space contains elements of every spinor norm, for example those that scale one null vector and its partner inversely. So the spin group acts transitively too. As in Proposition~\ref{prop:second}, strong approximation gives a rational element that is close to the required ones at $p\in S$ and preserves $L$ elsewhere.
+
+(b) By Hasse and Witt we can place $K'$ in $K\otimes\Q$ with $Q'=Q$. Then $K'_p=h_pK_p$ with $h_p$ fixing $Q$, and $h_p=1$ for almost all $p$. We can arrange $\det h_p=1$, by a reflection of $K_p$ that fixes $Q$. (By Proposition~\ref{prop:second} and Step 1 below, $K$ is $D_{16}^+$, $E_8\oplus E_8(\ell)$ or $E_8$ up to scale. Each contains a root orthogonal to $Q$.) Let $t$ be the spinor norm of $h_p$. Let $h_p$ act on $\Lambda\otimes\Q_p$ as $\operatorname{diag}(t,1,\dots,1)$ and dually on a null partner. The combined element has trivial spinor norm, fixes $Q$, preserves $\Lambda\otimes\Q_p$, and acts on the quotient as $h_p$. Now use strong approximation as in (a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+\emph{Step 1: a cusp with $E_8$.} Let $N=16$. By Proposition~\ref{prop:second}, $K$ is $D_{16}^+$ or $W=E_8+E_8$. The lattices $D_{16}^+$ and $E_8\oplus E_8$ are in one genus, also as pairs with a root. By Lemma~\ref{lem:change}(b) there is an allowed cusp of the second kind. Scale the form so that $Q$ is a root of norm $2$ in the first $E_8$. Let the roots of the second have norm $2\ell$, with $\ell>0$ rational. $K$ contains $E_8\oplus E_8(\ell)$. By \eqref{eq:integer} its projections to the two factors lie in the dual lattices for the pairing $x\mapsto2x\cdot q/q^2$, and $E_8$ is self-dual. So $K=E_8\oplus E_8(\ell)$. For $k=1$ and $N=8$, Theorem~\ref{thm:charge} has no solution and Lemma~\ref{lem:components} leaves no pair for $k=1$, so $W=E_8$ and $K=E_8$.
+
+\emph{Step 2: $\ell=1$.} At every prime $E_8$ is $H^4$, so $K_p=H^4\oplus H(\ell)^4$. There is a positive lattice $R$ of rank $8$ with a vector $r$ of norm $2$ such that $R_p=H^2\oplus H(\ell)^2$, with $r$ in the first $H^2$, for all $p$. Indeed the rational spaces $E_8(\ell)\otimes\Q$ and $E_8\otimes\Q$ are isometric, by Hasse and Minkowski, and in this space a lattice containing a given $r$ may be prescribed at finitely many primes. Then $(R\oplus R,r)$ is isometric to $(K,Q)$ at every prime. By Lemma~\ref{lem:change}(b) it is the quotient at an allowed cusp. By Proposition~\ref{prop:second} and Step 1, $R\oplus R$ is isometric to a multiple of $D_{16}^+$ or to $E_8(a)\oplus E_8(b)$. A positive lattice has a unique decomposition into indecomposable ones, and $D_{16}^+$ is indecomposable. So $R=E_8(a)$. The W charge $r$ of norm $2$ is a root of it, so $a=1$ and $\det R=1$. But $\det R=\ell^4$. So $\ell=1$.
+
+\emph{Step 3: splitting.} Now $K$ is $E_8\oplus E_8$, or $E_8$ for $k=1$, $N=8$. Lift the simple roots to W charges in $L$. Since $\Lambda$ is null and orthogonal to them, the lifts span a copy $\tilde K$ of $K$ in $L$. By \eqref{eq:integer} the product of a lifted simple root with any element of $L$ is an integer. As $\tilde K$ is unimodular, $L=\tilde K\oplus P$ with $P$ of signature $(k,k)$. From here on let $Q$ be one of the lifted simple roots.
+
+\emph{Step 4: $P$ is even and unimodular.} Fix a prime $p$. Then $\tilde K_p=H^{N/2}$, with $Q$ in the first summand. The other summands contain a null space of rank $k$ orthogonal to $Q$, since $k\le6<7$ for $N=16$ and $k=1<3$ for $N=8$. The quotient of $L_p$ there is $H^{N/2-k}\oplus P_p$. By Lemma~\ref{lem:change}(a) it is the localisation of the quotient $K'$ at an allowed cusp orthogonal to $Q$. By Steps 1 and 2, $K'$ is a multiple $U(c)$ of an even unimodular lattice $U$. In $U(c)$ all W charges have norm $2c$, and $Q$ has norm $2$, so $c=1$. So $H^{N/2-k}\oplus P_p$ is even and unimodular, and so is $P_p$.
+
+Hence $L=\tilde K\oplus P$ is even, unimodular and indefinite. Such a lattice is determined by its signature $(N_V,k)$.
+\end{proof}
+
+\section{Eight dimensions}\label{sec:eight}
+In this section $d=8$, so $k=2$, and $N=N_V-2$. We write $H$ for $U\otimes\Z_p$, $\langle b\rangle$ for the lattice generated by one vector of norm $b$, and $O^+(L)$ for the subgroup of $O(L)$ that preserves the period domain
+\[
+\{Z\in L\otimes\C:\ Z^2=0,\ Z\cdot\bar Z<0\}/\C^\times
+\]
+(one connected component). The mirror of $Q$ is the set $Q\cdot Z=0$, which is the set $Q_R=0$.
+\begin{description}[leftmargin=1.2em]
+\item[\hyp{A8}] There is a holomorphic modular form $\Psi$ on the period domain, of weight $(246+N_V)/2$ for $\Gamma$, with a multiplier system of finite order. Its divisor is the sum of the mirrors of the W charges, one for each pair $\pm Q$, with multiplicity one.
+\end{description}
+The phase of $\Psi$ is the counterterm that cancels the composite $U(1)$ anomaly \cite{LM,BLM}. For $N_V=2$ the weight and the simple zero at a point with gauge algebra $\mathfrak{su}(2)$ are derived in \cite{BLM}, where the weight is $(248+n)/2$ for a gauge group of dimension $n$. Our weight is this formula with $n=N_V-2$ vector multiplets that are neutral at a generic point. For $N_V>2$ we take \hyp{A8} as a hypothesis. It includes the absence of poles and of further zeros. For odd $N_V$ one can use $\Psi^2$.
+
+\subsection{Lattices}
+Let $\Lambda$ be allowed. By Section~\ref{sec:list}, $N\in\{7,8,9,16\}$. The images of the W charges are, up to a common scale: for $N=9$, $A_1+E_8$. For $N=8$, either $E_8$, or $\pm e_i\pm e_j$ and $\pm2e_i$ with $(p,s)=(1,0)$. For $N=7$, $\pm e_i\pm e_j$, $\pm e_i$ and $\pm2e_i$ with $(p,s)=(1,2)$. If $2e_i$ is a W charge, \eqref{eq:integer} gives $x_i\in\Z$ for $x\in K$. So $K=D_8$ or $\Z^8$ in the second case with $N=8$, and $K=\Z^7$ for $N=7$. As in Step~1 of Section~\ref{sec:lattice}, $K=E_8$ in the first case with $N=8$, and $K=E_8\oplus\langle b\rangle$ for $N=9$.
+
+\begin{lemma}\label{lem:eightlat}
+Let $N\in\{7,8,9\}$. Scale $L$ so that the roots of $E_8$, or the $\pm e_i\pm e_j$, have norm $2$. Then $L\cong U\oplus U\oplus K$ with $K=\Z^7$, $K\in\{E_8,D_8,\Z^8\}$, or $K=E_8\oplus\langle b\rangle$.
+\end{lemma}
+\begin{proof}
+Let $Q$ be a W charge over a root of $E_8$, or over $e_1-e_2$. Lifts of simple roots to W charges span a copy $\tilde R\subset L$ of $R=E_8$, $D_8$ or $D_7$. By \eqref{eq:integer} their products with $L$ are integers. So every unimodular sublattice of $\tilde R_p$ splits off from $L_p$.
+
+\emph{Claim: $Q^\perp\cap\tilde R_p$ contains $H^2$.} $E_8$ is $H^4$ at every prime, and $D_8$ is $H^4$ at odd primes and $H^3\oplus H(2)$ at $2$. We can put $Q$ in one summand $H$. At odd $p$, $D_7$ is $H^3$ plus a unit form of rank one, and the same holds. At $p=2$ the vectors $e_3+e_5$, $-e_1-e_2-e_4+e_7$, $e_1+e_2-e_3+e_4$ and $-e_4+e_5+e_6+e_7$ of $D_7$ are orthogonal to $e_1-e_2$. Their Gram matrix is even with determinant $1$ modulo $8$, so they span $H^2$.
+
+Hence $L_p=H^2\oplus K'_p$, where $K'_p$ is the quotient at a null plane in $H^2$ orthogonal to $Q$. By Lemma~\ref{lem:change}(a), whose proof does not use the assumption on $N$ made there, it is the completion at $p$ of the quotient $K'$ at an allowed cusp orthogonal to $Q$, and $K'$ is isometric to $K$ at the other primes. So $K'$ is one of the lattices listed above, up to a scale $c$.
+
+\emph{The scale.} In $K'$, $Q$ has norm $2$. Let $N\ne9$. This norm is $c$, $2c$ or $4c$, so $c\in\{2,1,\frac12\}$. If $p$ is odd, $K'_2\cong K_2$ gives $c=1$. If $N=9$, $L_p\supset E_8$ has a unimodular Jordan component of rank at least $8$, so $K'_p$ has one of rank at least $4$, and $c$ is a unit at $p$, and also at the other primes, where $K$ is unchanged. So $c=1$. Let $p=2$ and $N\ne9$. $\tilde R_2$ has an even unimodular sublattice of rank $6$ or $8$, so $L_2$ has a unimodular component of rank at least $6$ and $K'_2$ one of rank at least $2$. This leaves $c=1$, or $K'=D_8(\frac12)$, which is $H(\frac12)^3\oplus H$ at $2$. In the last case $L_2=H^3\oplus H(\frac12)^3$. Write $L_2=H^3\oplus R_0$ with $H^3\subset\tilde R_2$. (For $R=E_8$ even $H^4$ splits off, which is impossible here.) $\Lambda_2$ is a primitive null plane in $R_0$, and $R_0(2)$ is even unimodular. So $(\Lambda^\perp\cap R_0)/\Lambda$ is unimodular up to the scale $\frac12$, and is a summand of $K_2$. But $K$ is integral, a contradiction.
+
+So $L$ is isometric to $U\oplus U\oplus K''$ at every prime, where $K''$ is in the list. (At odd primes the three lattices with $N=8$ agree, and $b$ is fixed by the determinant.) A genus of this form has one class.
+\end{proof}
+
+The scale is fixed by the Jordan components of $L$. So a W charge has norm $2$, or norm $4$ if $N=8$, or norm $1$ or $4$ if $N=7$, or, if $N=9$, norm $b'$ or $4b'$, where $E_8\oplus\langle b'\rangle$ is the quotient at some allowed cusp. By \eqref{eq:integer} a W charge $Q$ of norm $4$ has $Q/2\in L^*$ if $N=7,8$.
+
+\subsection{The weight formula}
+Let $M\subset L$ be an even sublattice of the form $U\oplus U\oplus K_0$ and $\Gamma(M)$ the discriminant kernel of $O^+(M)$. Pass to a normal subgroup $\Gamma'\subset\Gamma\cap\Gamma(M)$ of finite index $n$ in $\Gamma(M)$. The product $\Phi=\prod_g\Psi|g$ over $g\in\Gamma(M)/\Gamma'$ is a modular form for $\Gamma(M)$ of weight $n(246+N_V)/2$. For primitive $\lambda\in M^*$ let $\delta(\lambda)\in[0,1]$ be the fraction of the $g$ for which $\R g\lambda$ contains a W charge. By \hyp{A8}, $\Phi$ vanishes on the mirror of $\lambda$ to the order $n\delta(\lambda)$. By Eichler's criterion $\delta(\lambda)$ depends only on $\lambda^2$ and on the class of $\lambda$ in $M^*/M$. So the divisor of $\Phi$ is a combination of special divisors, and by Bruinier's converse theorem \cite[Theorem 1.2]{Bruinier} $\Phi$ is a Borcherds product \cite{Borcherds}. Dividing the input by $n$ we obtain a weakly holomorphic vector-valued modular form of weight $-N/2$, for the Weil representation dual to that of the theta function of $K_0$. Let $c(\beta,t)$, with $\beta\in M^*/M$, be its coefficient at the exponent $-t$. Then
+\begin{equation}\label{eq:input}
+c(0,0)=246+N_V,\qquad \sum_{j\ge1}c\bigl(j\lambda,\tfrac12j^2\lambda^2\bigr)=\delta(\lambda)\quad(\lambda\in M^*\text{ primitive},\ \lambda^2>0).
+\end{equation}
+For $\ell\in K_0^*$ and $j\ge0$ put $f_j(\ell)=c(\ell,\frac12\ell^2+j)$.
+
+\begin{lemma}\label{lem:weight}
+Let $C=\frac1{2N}\sum_\ell f_0(\ell)\,\ell^2$. Then $\sum_\ell f_0(\ell)(\ell\cdot x)^2=2C\,x^2$, and
+\begin{equation}\label{eq:weight}
+246+N_V=24\,C+24\sum_{j\ge1}\sigma_1(j)\sum_\ell f_j(\ell)-\sum_{\ell\ne0}f_0(\ell).
+\end{equation}
+\end{lemma}
+Identities of this kind are known, see for instance \cite{WangJ}.
+\begin{proof}
+Pair the input form with the theta function of $K_0$ with the harmonic polynomial $(\ell\cdot x)^2-\ell^2x^2/N$. The result is weakly holomorphic of weight $2$ for $\mathrm{SL}(2,\Z)$, so its constant term vanishes. This is the first claim. For the second, pair it with $q\frac{d}{dq}\Theta-\frac N{24}E_2\Theta$, which is modular of weight $\frac N2+2$. The constant term is
+\[
+\sum_\ell f_0(\ell)\tfrac{\ell^2}2-\tfrac N{24}\Bigl[\sum_\ell f_0(\ell)-24\sum_{j\ge1}\sigma_1(j)\sum_\ell f_j(\ell)\Bigr]=0 .
+\]
+The term $\ell=0$ in the first sum in brackets is $c(0,0)$.
+\end{proof}
+
+\begin{proposition}\label{prop:eightweights}
+$N_V=9$ is impossible. If $N_V=18$, all vectors of norm $2$ in $L$ are W charges. If $L=U\oplus U\oplus D_8$ or $U\oplus U\oplus\Z^8$, the W charges are those of Theorem~\ref{thm:eight}(ii).
+\end{proposition}
+\begin{proof}
+\emph{$N_V=18$.} $L=M=\II_{18,2}$ by Theorem~\ref{thm:lattice}. By \eqref{eq:integer} all W charges are primitive of norm $2$, and such vectors form one orbit of $O^+(L)$. The $480$ roots of $E_8\oplus E_8$ and the term $j=1$, $\ell=0$ give $264\,\delta$ on the right of \eqref{eq:weight}. The left side is $264$. So $\delta=1$.
+
+\emph{$N_V=10$ and $9$.} Let $M=U\oplus U\oplus D_N$, the even sublattice of $U\oplus U\oplus\Z^N$. The W charges lie on the lines of two orbits: vectors of norm $2$ in $M$, and vectors of norm $1$ in $M^*$ in the class of $e_i$. (For a W charge of norm $4$, $Q/2$ is in $M^*$ and has norm $1$. The spinor classes of $D_8^*$ and $D_7^*$ have norm $0$ and $\frac74$ modulo $2$.) Let $\delta_1,\delta_2\le1$ be their densities. Then $C=2(N-1)\delta_1+\delta_2$, only $\ell=0$ occurs for $j=1$, and nothing for $j\ge2$. So \eqref{eq:weight} reads
+\[
+246+N_V=\bigl[48(N-1)+24-2N(N-1)\bigr]\delta_1+(24-2N)\,\delta_2 .
+\]
+For $N=7$ the right side is $228\,\delta_1+10\,\delta_2\le238$, but the left side is $255$. For $N=8$ it is $248\,\delta_1+8\,\delta_2$, and the left side is $256$. So $\delta_1=\delta_2=1$. As $s=0$, the charge on a line of the second kind is twice the vector of norm $1$.
+\end{proof}
+
+\subsection{Eleven vector multiplets}
+\begin{proposition}
+$N_V=11$ is impossible.
+\end{proposition}
+\begin{proof}
+Consider an allowed cusp with $K=E_8\oplus\langle b\rangle$, and let $g$ generate $\langle b\rangle$. By \eqref{eq:integer} the images on the $A_1$ line are $\pm g$ and possibly $\pm2g$, or $\pm2g$ alone. Let $s_E>0$, $s_1$ and $s_2$ be the densities in $\Lambda$ of the sets of charges over a root of $E_8$, over $g$ and over $2g$. Each set lies in one coset of $\Lambda$, so all three are at most $1$. Lemma~\ref{lem:two} gives
+\[
+b^3(s_1+64s_2)=15\,s_E .
+\]
+The leading Fourier--Jacobi coefficient $\psi$ of $\Psi$ at $\Lambda$ gives a second relation. Near the boundary component of $\Lambda$ only mirrors of charges in $\Lambda^\perp$ occur, by Lemma~\ref{lem:kept}(a), and they do not depend on the variable that goes to infinity. So the divisor of $\psi$ consists of these mirrors, with multiplicity one. For a fixed elliptic curve $E$, $\psi$ is a section of a line bundle on an abelian variety isogenous to $E^N$, whose first Chern class is a multiple of the form $x^2$. The class of its divisor is the sum of the densities times $(q\cdot x)^2$. Hence
+\[
+b\,(s_1+4s_2)=30\,s_E .
+\]
+Subtracting, $60\,b\,s_2=15\,s_E(b^{-2}-2)\ge0$. So $b^2\le\frac12$, and $s_E\le b/6$. As this holds at every allowed cusp, all W charges have norm at most $2\sqrt2$.
+
+Now choose an integer $n_0$ with $n_0b\in\Z$ and $n_0^2b\in2\Z$, and $M=U\oplus U\oplus E_8\oplus\Z n_0g$. Then $L\subset M^*$. Let $\lambda\in M^*$ be primitive with $\delta(\lambda)\ne0$ and with component $w$ in $U\oplus U\oplus E_8$. So there are $g'\in\Gamma(M)$ and a W charge $Q=j'g'\lambda$. If $w$ is primitive, there is $X\in U\oplus U\oplus E_8\subset M$ with $\lambda\cdot X=1$. Then $g'X\in M\subset L$ and $g'\lambda\cdot g'X=1$, and \eqref{eq:integer} gives $\lambda^2\le2$. In \eqref{eq:weight} the terms with $j\ge1$ have norm $2j+\ell^2\le2\sqrt2$. So $j=1$, the component in $U\oplus U$ is primitive, and $\ell=0$. In the terms with $j=0$, let the component of $\ell$ in $E_8$ be non-zero. It is primitive, as otherwise $\ell^2\ge8$. So $\ell$ is a root of $E_8$. The other terms have $\ell\in\R g$, and by \eqref{eq:input} each line contributes $2\delta\ge0$ to $\sum f_0$. Let $D$ be the value of $\delta$ for the roots of $E_8$. Averaging $s_E$ over $\Gamma(M)/\Gamma'$ gives $D\le\frac1{6\sqrt2}$, since $s_E\le b'/6$ with $b'\le\frac1{\sqrt2}$ at each allowed cusp, and the other cusps contribute zero. (If $b'=\frac12$, the image can also be $\pm2g'$. Then $s_2=s_E$ by the relation above, and the bound is the same.) Lemma~\ref{lem:weight} gives $C=30D$, with $x\in E_8$. So
+\[
+257\le720D+24D-240D=504D\le\tfrac{84}{\sqrt2}<60,
+\]
+a contradiction.
+\end{proof}
+
+\subsection{\texorpdfstring{The lattice $\II_{10,2}$}{The lattice II(10,2)}}
+\begin{proposition}\label{prop:ii}
+$L=\II_{10,2}$ is impossible.
+\end{proposition}
+Here $M=L$, $K=E_8$ at every allowed cusp, and \eqref{eq:weight} gives $504\,\delta=256$, so $\delta=\frac{32}{63}$. This is not yet a contradiction. For a root $w$, the set of all $r$ with $r^2=2$ and $r\cdot w$ even is mapped to itself by its own reflections and has just this density. But at a cusp orthogonal to $w$ it has only the roots $E_7+A_1$. We use that all $240$ roots of $E_8$ occur at each allowed cusp.
+
+Let $\mathcal W$ be the set of W charges, all of norm $2$, and $G_{\mathcal W}$ the group generated by their reflections. It maps $\mathcal W$ to itself. For a null vector $e$ and $x\in e^\perp$ let
+\[
+E_{e,x}(z)=z+(z\cdot e)x-(z\cdot x)e-\tfrac{x^2}2(z\cdot e)e .
+\]
+It is additive in $x$. If $q$ and $q+e$ have norm $2$ and $q\cdot e=0$, the product of their reflections is $E_{e,q}$ or its inverse.
+
+\emph{Step 0: $\mathcal W$ spans $L$.} The span $L'$ has full rank, since $\Gamma$ preserves it and is Zariski dense. The proof of Lemma~\ref{lem:eightlat} applies to $L'$, which contains the lifts used there. The quotients of $L'$ at allowed cusps contain all roots of $E_8$, so they are $E_8$. So $L'$ is unimodular and $L'=L$.
+
+\emph{Step 1: a cusp with all roots.} Fix a null plane $\Lambda$ and $r\in\Lambda^\perp$ of norm $2$. All vectors of norm $2$ are equivalent under $O^+(L)$. So for random $g\in O^+(L)/\Gamma'$ the probability of $g(r+\lambda)\in\mathcal W$ is $\delta$ for each $\lambda\in\Lambda$. Average over $\lambda$ modulo a multiple of $\Lambda$. For fixed $g$ the fraction of $\lambda$ with $g(r+\lambda)\in\mathcal W$ is zero if $g\Lambda$ is not allowed, and $1/[g\Lambda:\Lambda_B]$ if it is. Here $\Lambda_B$ is the lattice of translations, as in the proof of Theorem~\ref{thm:charge}(ii), which applies to $E_8$ because all roots have one length. The mean is $\frac{32}{63}>\frac12$. So the index is $1$ for some $g$.
+
+We rename $g\Lambda$ to $\Lambda$. Now all vectors of norm $2$ in $\Lambda^\perp$ are in $\mathcal W$. Write $L=E_8\oplus\langle e_1,f_1\rangle\oplus\langle e_2,f_2\rangle$ with $\Lambda=\langle e_1,e_2\rangle$ and hyperbolic pairs $e_i\cdot f_i=1$. Then $G_{\mathcal W}$ contains $E_{e,y}$ for $e\in\Lambda$ and $y\in E_8$, and their commutator $E_{e_1,e_2}$.
+
+\begin{lemma}\label{lem:prime}
+For $r\in L$ let $\gamma(r)=(r\cdot e_1,r\cdot e_2)$. Let $r_1,r_2\in\mathcal W$ with $\gamma(r_1),\gamma(r_2)\ne0$, and let $\mathcal P$ be a finite set of primes. There is $r_3\in\mathcal W$ with $\gamma(r_3)=\gamma(r_2)-\kappa\gamma(r_1)$ such that each $p\in\mathcal P$ that divides $\gamma(r_3)$ divides both $\gamma(r_1)$ and $\gamma(r_2)$. Infinitely many integers $\kappa$ occur.
+\end{lemma}
+\begin{proof}
+Let $a_i$ be the component of $r_i$ in $E_8$. For $\nu\in\Lambda$ and $y\in E_8$ let $r_2'=E_{\nu,y}r_2$, and let $r_3=r_2'-(r_1\cdot r_2')r_1$ be its reflection in $r_1$. Then $\gamma(r'_2)=\gamma(r_2)$. With $h_i=\nu\cdot r_i$,
+\[
+\kappa(y)=r_1\cdot r_2'=r_1\cdot r_2+y\cdot(h_2a_1-h_1a_2)-\tfrac{y^2}2h_1h_2 .
+\]
+If $p\in\mathcal P$ divides $\gamma(r_1)$ there is nothing to show. Otherwise at most one residue of $\kappa$ modulo $p$ is forbidden. Choose $\nu$ with $h_1h_2\ne0$ and $h_1$ prime to all these $p$. If $p\nmid h_2$, $\kappa(y)$ is not constant modulo $p$, because of the quadratic term. Let $p\mid h_2$. If $\gamma(r_2)$ is not a multiple of $\gamma(r_1)$ modulo $p$, nothing is forbidden. If it is, then $\gamma(r_2)\equiv0$, so $a_2^2\equiv2$ modulo $2p$. So $a_2\notin pE_8$, and the linear term is not constant. By the Chinese remainder theorem all $p$ can be treated at once.
+\end{proof}
+
+\emph{Step 2: some $r\in\mathcal W$ has $\gamma(r)$ primitive.} If $\gamma(r_1)$ and $\gamma(r_2)$ are independent, every prime that divides $\gamma(r_3)$ divides their determinant. Take these primes as $\mathcal P$. Then the primes dividing $\gamma(r_3)$ divide $\gamma(r_1)$ and $\gamma(r_2)$. Now choose $r\in\mathcal W$ with $\gamma(r)\ne0$ divisible by as few primes as possible, and let $p$ divide $\gamma(r)$. As $\mathcal W$ spans $L$, there is $r'\in\mathcal W$ with $p\nmid\gamma(r')$. If $\gamma(r')$ is parallel to $\gamma(r)$, take $r''\in\mathcal W$ with $\gamma(r'')$ not parallel, and replace $r'$ by a combination of $r''$ and $r'$ as in the lemma, with $\kappa\ne0$. The combination of $r$ and $r'$ then has fewer primes, a contradiction.
+
+\emph{Step 3: all vectors of norm $2$ in $e_2^\perp$ are in $\mathcal W$,} for a suitable basis of $\Lambda$. Choose it such that $\gamma(r)=(1,0)$. Applying some $E_{e_1,y}$ and a power of $E_{e_1,e_2}$ to $r$ gives $f_1+e_1\in\mathcal W$. Let $J=E_8\oplus\langle e_1,f_1\rangle$. The simple roots of $E_8$, $e_1-\theta$ with the highest root $\theta$, and $-(e_1+f_1)$ are simple roots of $E_{10}$ and lie in $\mathcal W$. The Weyl group of $E_{10}$ is transitive on the vectors of norm $2$ in $J=\II_{9,1}$ and fixes $e_2$. Such a vector plus $ce_2$ is therefore equivalent to $q+ce_2$ with a root $q$ of $E_8$, which is in $\mathcal W$. So $G_{\mathcal W}$ contains $E_{e_2,x}$ for all $x\in J$.
+
+\emph{Step 4: some $r\in\mathcal W$ has $r\cdot e_2=1$.} Let $t>0$ be the least non-zero value of $|r\cdot e_2|$ on $\mathcal W$, attained at $r$, and suppose $t>1$. The proof of Lemma~\ref{lem:prime}, with $E_{e_2,x}$ and $x\in J$, applied once for each prime factor of $t$, gives $r'\in\mathcal W$ with $t'=r'\cdot e_2$ prime to $t$. Let $j,j'$ be the components of $r,r'$ in $J$. Then
+\[
+\kappa(x)=r\cdot E_{e_2,x}r'=r\cdot r'+x\cdot(t'j-tj')-\tfrac{x^2}2tt' .
+\]
+This takes every integer value on $J$. Over $\Z_p$ with $p\mid t$ the linear part is $t'x\cdot j$ modulo $p$. It is not zero since $j^2\equiv2$ modulo $2p$, and Hensel's lemma applies. The case $p\mid t'$ is the same. If $p\nmid tt'$, complete the square and use a summand $H$ of $J_p$. Over $\R$ the form is indefinite. By strong approximation for the quadric $\kappa(x)=\kappa$ in ten variables there is an integral solution for every $\kappa$. As $t\nmid t'$, there is $\kappa$ with $0<|t'-\kappa t|<t$. The reflection of $E_{e_2,x}r'$ in $r$ is in $\mathcal W$ and has product $t'-\kappa t$ with $e_2$, a contradiction.
+
+\emph{Step 5.} Take $r\in\mathcal W$ with $r\cdot e_2=1$. Some $E_{e_2,x}$ maps it to $f_2+e_2\in\mathcal W$. The reflection in this vector exchanges $e_2$ and $-f_2$, so $G_{\mathcal W}$ contains all $E_{e_2,x}$ and $E_{f_2,x}$ with $x\in J$. The group generated by these is transitive on the vectors of norm $2$ in $L$ \cite[Prop.~3.3]{GHS}. So $\delta=1$, a contradiction. This proves Proposition~\ref{prop:ii}, and with it Theorem~\ref{thm:eight}.
+
+\section{Four dimensions: the axion-dilaton}\label{sec:four}
+For $d=4$ the scalar manifold has a second factor, the upper half plane of the axion-dilaton $S$ with imaginary part $S_2$. Let $\Gamma_S\subset\mathrm{PSL}(2,\R)$ be the group by which the duality group acts on $S$. An element of $\Gamma_S$ may be accompanied by a duality that acts on the other scalars. We do not use \hyp{M}, \hyp{L}, \hyp{F} and \hyp{W} unless this is said.
+
+\subsection{The anomaly}
+In a suitable gauge the element $S\mapsto\frac{aS+b}{cS+d}$ rotates the fermions and the field strengths of definite helicity by powers of the phase of $cS+d$. This $U(1)$ is anomalous in a gravitational background \cite{Marcus,CKRT}. A massless state of helicity $h$ and charge $u$ contributes in proportion to $(-1)^{2h}u\,h(1-2h^2)$, which gives the known ratios $1:4:-21$ for $h=\frac12,1,\frac32$, including signs. The gravity multiplet has $4$, $6$, $4$ states with $h=\frac32,1,\frac12$ and $u=\frac12,1,\frac32$. A vector multiplet has $1$, $4$ states with $h=1,\frac12$ and $u=-1,-\frac12$. The sums are $3$ and $\frac32$. So the anomaly is proportional to $N_V+2$, as is known. To fix the factor, a Weyl fermion of charge $u$ has two zero modes on a K3 surface, where the integral of $\frac12p_1$ is $24$ in absolute value. The result is that the measure changes as a modular form of weight $\frac12(N_V+2)$ per unit of $\frac12p_1$.
+
+This must be cancelled by the variation of a term $\log\Psi(S)$ multiplied with the curvature squared, where $\Psi$ is holomorphic by supersymmetry \cite{HM}. The coefficient of $R^2$ is then
+\begin{equation}\label{eq:R2}
+-\log\bigl(S_2^{(N_V+2)/2}\,|\Psi(S)|^2\bigr)
+\end{equation}
+up to a constant factor. It is singular only where charged particles become massless. It does not depend on the other scalars. So a singularity at a finite value $S_0$ would be present for all values of the other scalars. A charged half-BPS particle is massless only if $Q_R=0$, and for a given non-zero charge this is false at a generic point. We assume that neutral particles do not become massless at finite $S$ either, so that the massless spectrum at generic values of the other scalars is the same for all $S$. This leads to the following hypothesis.
+\begin{description}[leftmargin=1.2em]
+\item[\hyp{A4}] $\Gamma_S$ is discrete with finite area. There is a holomorphic function $\Psi$ without zeros on the upper half plane with
+\[
+|\Psi(\gamma S)|=|cS+d|^{(N_V+2)/2}\,|\Psi(S)|\qquad(\gamma\in\Gamma_S),
+\]
+and \eqref{eq:R2} grows at most linearly in the inverse coupling at the cusps of $\Gamma_S$.
+\end{description}
+The first sentence of \hyp{A4} follows if the duality group is a lattice in $\mathrm{SL}(2,\R)\times\SO(6,N_V)$, because $\mathfrak{so}(6,N_V)$ has no simple factor that is a form of $\mathfrak{sl}_2$, so an irreducible lattice is excluded. For $N_V=0$ the second factor is compact, and the projection of a lattice along a compact factor is a lattice.
+At a cusp choose $\sigma\in\mathrm{PSL}(2,\R)$ that maps $\infty$ to it, such that the stabiliser in $\sigma^{-1}\Gamma_S\sigma$ is generated by $S\mapsto S+1$. The quotient of $\Psi|\sigma$ at $S+1$ and at $S$ is holomorphic of absolute value one, so it is a constant $e^{2\pi in_0}$. Then $e^{-2\pi in_0S}\,\Psi|\sigma$ is a function of $q=e^{2\pi iS}$ without zeros for $0<|q|<1$, and by the growth condition it is meromorphic at $q=0$. So $\Psi|\sigma=e^{2\pi inS}h(q)$ with a real number $n$ and $h(0)\ne0$. We call $n$ the \emph{$R^2$ charge} of the cusp. It is the coefficient of $\theta\cdot\frac12p_1$ when the axion is normalised to its true period. Let $m$ be the sum of the $R^2$ charges of all inequivalent cusps.
+
+\subsection{Proof of Theorem~\ref{thm:four}}
+(i) The function $\phi=S_2^{w}|\Psi|^2$ with $w=\frac12(N_V+2)$ is invariant under $\Gamma_S$, and has no zeros. Away from cusps, $\Delta\log\phi=-w/S_2^2$ with $\Delta=\partial_{S_1}^2+\partial_{S_2}^2$. Integrate over a fundamental domain cut off at height $Y$ at each cusp. The left side becomes the sum over the cusps of the flux $\partial_{S_2}\log\phi=w/Y-4\pi n+\dots$ through the boundary. For $Y\to\infty$ this gives $-4\pi m=-wv$, that is $N_V+2=8\pi m/v$. As $v$ is finite and positive, $m>0$. If there were no cusp, $m$ would be zero.
+
+(ii) A discrete group with finite area and at least one cusp has
+\[
+\frac v{2\pi}=2g-2+t+\sum_i\Bigl(1-\frac1{e_i}\Bigr),
+\]
+with genus $g$, $t\ge1$ cusps and elliptic orders $e_i\ge2$. We claim $v/2\pi\ge t/6$, with equality only for $g=0$, $t=1$ and orders $2,3$. If $g\ge1$ the value is at least $t$, and if $t\ge3$ it is at least $t-2\ge t/3$. If $g=0$ and $t=2$ it is at least $\frac12$. If $g=0$ and $t=1$, there are at least two elliptic points. Three give at least $\frac12$, and two give at least $\frac16$, with equality only for $2,3$. (For $t=1$ this is Siegel's theorem on the smallest area.) Hence $v\ge\pi t/3$ and $N_V+2=8\pi m/v\le24m/t$, since $m>0$. For equality $\Gamma_S$ is the triangle group with signature $(2,3,\infty)$, which is conjugate to $\mathrm{PSL}(2,\Z)$. Then $\Psi/\Delta^m$ is holomorphic without zeros, its absolute value is invariant, and it tends to a constant at the cusp. By the maximum principle it is constant.
+
+(iii) Now $\bar n\le1$, and $N_V=22$ forces equality in (ii) with $\bar n=1$.
+
+(iv) By (ii), $N_V=24n-2$ with a positive integer $n$. Theorem~\ref{thm:bound} gives $N_V\le22$. So $n=1$, and Theorem~\ref{thm:lattice} gives the lattice. \qed
+
+\subsection{Remarks}
+\begin{enumerate}
+\item The CHL string of order $N\le8$ has $\Psi=\prod_{d\mid N}\eta(dS)^{a_d}$ with $\sum_da_d=N_V+2$ \cite{DDMP,PV}, so its weight agrees with \hyp{A4}. For $\Gamma_0(N)$ all charges are $1$, except for one cusp with $\frac12$ for $N=4$ and two with $\frac12$ for $N=8$. For $N\ne4,8$ the bound (ii) is therefore $22$, whether or not further dualities such as the Fricke involution \cite{PV} are included, while the actual values are $22,14,10,6,6,4$ for $N=1,2,3,5,6,7$. Another test is $N_V=0$. For string islands, without any vector multiplets, the functions $\Psi$ conjectured in \cite{PT} have weight $1$ in all cases, as \hyp{A4} requires. On islands see also \cite{AAF}.
+\item Charges can be zero or fractional in models of this kind, so integrality in (iv) is a real assumption. If $\frac12p_1$ could be varied by one unit, periodicity of the axion would make each $n_c$ an integer. But on closed spin manifolds $\frac12p_1$ is a multiple of $24$, so these give only $24n_c\in\Z$. The charge $\frac12$ for $N=4$ belongs to an irregular cusp, where the shift is accompanied by charge conjugation. So it does not contradict the integrality of $\kappa$ in \cite{KTV}.
+\item Part (ii) bounds $N_V$ in terms of the $R^2$ charges. It does not exclude large charges. For a string of unit charge, $n_c$ is the coefficient $\kappa$ of \cite{KTV}. There unitarity on the string gives $N_V\le24\kappa-2$ in $d=4$, and an argument with integer spins and T-duality gives $\kappa\in\{0,1\}$. Part (ii) obtains the same formula, with the average charge in place of $\kappa$, from the $U(1)$ anomaly without strings. If one accepts $\kappa\le1$, part (iii) is their bound, with the case of equality added.
+\item Another way to see $n_c\le1$ is anomaly inflow on the string around which the axion of the cusp shifts by $q$ periods. It gives $c_L-c_R=12\,n_cq$ for the central charges of its transverse modes. If the light string at the cusp is a critical superstring, then $(c_L,c_R)$ is $(24,12)$ or $(12,12)$, so $n_c=1/q$ or $n_c=0$. This is an assumption on the weakly coupled limit and not a consequence of \hyp{A4}. The CHL strings and the string islands with the groups $\Gamma_0(N)$ are consistent with it: the charges at all their cusps have this form, being $0,\frac16,\frac14,\frac13,\frac12$ or $1$.
+\end{enumerate}
+
+\section{Discussion}
+\subsection{What each hypothesis does}
+\begin{itemize}
+\item \emph{Finite volume} supplies the cusp and, at it, the compact torus of Wilson lines. It carries most of the weight. Physically the cusp is a limit in which ten-dimensional physics appears, although we never use a ten-dimensional theory.
+\item \emph{The W boson} gives a non-zero source. Without any W boson all $w_q$ vanish and \eqref{eq:main} is empty. So the $F^4$ coupling gives no bound for such theories.
+\item \emph{Reflections} replace a completeness assumption. We assume nothing about how the other vector multiplets are charged, and Lemma~\ref{lem:span} shows that each of them couples to some W boson at the cusp.
+\item \emph{The constraint \eqref{eq:null}} is used at finite coupling and for $d=8,9$ as well. It is protected by supersymmetry, but a proof with full rigour is not available (Remark~\ref{rem:F}).
+\end{itemize}
+
+The hypotheses \hyp{A8} and \hyp{A4} are used only for Theorems~\ref{thm:eight} and \ref{thm:four}. The absence of further zeros of $\Psi$ is a strong part of both. In four dimensions it is what excludes a compact axion-dilaton space.
+
+\subsection{Limits of the method}
+For $N_V\le k+3$ the lattice need not have enough null vectors, and nothing follows. For $d\le7$ the ranks are not all settled, since $N_V-k=12$ and most values up to $10$ are not excluded. For $d=8$, the lattice $\II_{10,2}$ has the root system $E_8$ at each allowed cusp, so it passes \hyp{M}, \hyp{L}, \hyp{F} and \hyp{W}. It is excluded only by the anomaly (Theorem~\ref{thm:eight}). For $N_V=10$ two charge lattices with the same W charges remain. We say nothing about theories with less supersymmetry, where the $F^4$ coefficient is not protected in this way.
+
+\subsection{Gravity}
+Gravity enters twice. The local form of the moduli space, with its $k$ negative directions for the vectors of the gravity multiplet, is that of supergravity. And the bound needs a compact torus of Wilson lines, on which the total charge must vanish. With gravity decoupled, the space of scalar vacuum values is not compact, the flux of the W bosons can escape to infinity, and there is no bound. Gauge theories with 16 supercharges and any rank exist.
+
+\appendix
+\section{Machine checks}\label{app:lean}
+The following algebraic steps are proved in Lean~4 with its library Mathlib (v4.37.1), without additional axioms (ancillary file \texttt{Rank.lean}).
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Name in the file & Statement \\
+\midrule
+\texttt{pair\_sum}, \texttt{rank\_relation} & Lemma~\ref{lem:one}: the formula for $P$ and \eqref{eq:AB} in types $B$, $C$, $D$ \\
+\texttt{rank\_le\_sixteen} & Lemma~\ref{lem:one}: $N\le16$, with $A=0$ for $N=16$ \\
+\texttt{root\_sum\_a}, \texttt{no\_type\_a} & Lemma~\ref{lem:one}: type $A_N$, $N\ge2$, fails \\
+\texttt{no\_e7\_e6} & Lemma~\ref{lem:one}: types $E_6$ and $E_7$ fail \\
+\texttt{tt\_ranks} & Section~\ref{sec:list}: the ranks that Theorem~\ref{thm:charge} allows for $k=1,2$ \\
+\texttt{xx\_scale} & Theorem~\ref{thm:lattice}, Step 2: $\ell^4=1$ gives $\ell=1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+No other step is formalised, and the theorems themselves are not. In particular Lemma~\ref{lem:kept}, Proposition~\ref{prop:average}, the classification of reflection groups, the arguments with densities and the arithmetic of Sections~\ref{sec:list} and \ref{sec:lattice} are done by hand or quoted.
+
+Five programs are attached. \texttt{cusp.py} checks the algebra of Proposition~\ref{prop:average} for $k\le6$ at one random null vector each, and the ratios for $F_4$ and $G_2$. \texttt{bound.py} checks Section~\ref{sec:roots} with exact arithmetic. \texttt{ranks.py} checks the lists of Section~\ref{sec:list} and some lattices of Section~\ref{sec:lattice}. In the last two, SS$'$, TT, WW and XX stand for Theorems~\ref{thm:bound}, \ref{thm:charge}, \ref{thm:list} and \ref{thm:lattice}. The Lean file and \texttt{ranks.py} also contain steps that are not used here. \texttt{eight.py} checks the numbers in Section~\ref{sec:eight}, and \texttt{four.py} the anomaly sums and the area formula for the known theories in Section~\ref{sec:four}.
+
+\begin{thebibliography}{99}
+\bibitem{KTV} H.-C. Kim, H.-C. Tarazi and C. Vafa, \emph{Four dimensional $\mathcal N=4$ SYM and the swampland}, Phys. Rev. D \textbf{102}, 026003 (2020) [arXiv:1912.06144].
+\bibitem{MV} M. Montero and C. Vafa, \emph{Cobordism conjecture, anomalies, and the string lamppost principle}, arXiv:2008.11729.
+\bibitem{BHMV} A. Bedroya, Y. Hamada, M. Montero and C. Vafa, \emph{Compactness of brane moduli and the string lamppost principle in $d>6$}, arXiv:2110.10157.
+\bibitem{BRT} A. Bedroya, S. Raman and H.-C. Tarazi, \emph{Non-BPS path to the string lamppost}, arXiv:2303.13585.
+\bibitem{LM} B.-X. Lao and R. Minasian, \emph{Consistency of eight-dimensional supergravities: anomalies, lattices and counterterms}, arXiv:2306.07766.
+\bibitem{Narain} K. S. Narain, \emph{New heterotic string theories in uncompactified dimensions $<10$}, Phys. Lett. B \textbf{169}, 41 (1986).
+\bibitem{CHL} S. Chaudhuri, G. Hockney and J. D. Lykken, \emph{Maximally supersymmetric string theories in $D<10$}, Phys. Rev. Lett. \textbf{75}, 2264 (1995) [arXiv:hep-th/9505054].
+\bibitem{GS} M. B. Green and J. H. Schwarz, \emph{Anomaly cancellations in supersymmetric $D=10$ gauge theory and superstring theory}, Phys. Lett. B \textbf{149}, 117 (1984).
+\bibitem{BFKOV} C. Bachas, C. Fabre, E. Kiritsis, N. A. Obers and P. Vanhove, \emph{Heterotic/type I duality and D-brane instantons}, Nucl. Phys. B \textbf{509}, 33 (1998) [arXiv:hep-th/9707126].
+\bibitem{BLM} G. Bossard, B. Lao and R. Minasian, \emph{Uniqueness of $D=8$ minimal supergravity with two vector multiplets}, JHEP 2026, 192 (2026) [arXiv:2605.19002].
+\bibitem{BCP1} G. Bossard, C. Cosnier-Horeau and B. Pioline, \emph{Protected couplings and BPS dyons in half-maximal supersymmetric string vacua}, arXiv:1608.01660.
+\bibitem{BCP2} G. Bossard, C. Cosnier-Horeau and B. Pioline, \emph{Four-derivative couplings and BPS dyons in heterotic CHL orbifolds}, SciPost Phys. \textbf{3}, 008 (2017) [arXiv:1702.01926].
+\bibitem{LSWY2} Y.-H. Lin, S.-H. Shao, Y. Wang and X. Yin, \emph{Supersymmetry constraints and string theory on K3}, arXiv:1508.07305.
+\bibitem{LSWY1} Y.-H. Lin, S.-H. Shao, Y. Wang and X. Yin, \emph{On higher derivative couplings in theories with sixteen supersymmetries}, Phys. Rev. D \textbf{92}, 125017 (2015) [arXiv:1503.02077].
+\bibitem{CDI} C. Cordova, T. T. Dumitrescu and K. Intriligator, \emph{Deformations of superconformal theories}, arXiv:1602.01217.
+\bibitem{Delgado} M. Delgado, D. van de Heisteeg, S. Raman, E. Torres, C. Vafa and K. Xu, \emph{Finiteness and the emergence of dualities}, SciPost Phys. \textbf{19}, 047 (2025) [arXiv:2412.03640].
+\bibitem{Mikhailov} A. Mikhailov, \emph{Momentum lattice for CHL string}, Nucl. Phys. B \textbf{534}, 612 (1998) [arXiv:hep-th/9806030].
+\bibitem{HV} Y. Hamada and C. Vafa, \emph{8d supergravity, reconstruction of internal geometry and the Swampland}, arXiv:2104.05724.
+\bibitem{Bruinier} J. H. Bruinier, \emph{On the converse theorem for Borcherds products}, arXiv:1210.4821.
+\bibitem{Borcherds} R. E. Borcherds, \emph{Automorphic forms with singularities on Grassmannians}, Invent. Math. \textbf{132}, 491 (1998) [arXiv:alg-geom/9609022].
+\bibitem{WangJ} H. Wang, \emph{Reflective modular forms: a Jacobi forms approach}, arXiv:1801.09590.
+\bibitem{GHS} V. Gritsenko, K. Hulek and G. K. Sankaran, \emph{Abelianisation of orthogonal groups and the fundamental group of modular varieties}, arXiv:0810.1614.
+\bibitem{Marcus} N. Marcus, \emph{Composite anomalies in supergravity}, Phys. Lett. B \textbf{157}, 383 (1985).
+\bibitem{CKRT} J. J. M. Carrasco, R. Kallosh, R. Roiban and A. A. Tseytlin, \emph{On the U(1) duality anomaly and the S-matrix of N=4 supergravity}, arXiv:1303.6219.
+\bibitem{HM} J. A. Harvey and G. Moore, \emph{Fivebrane instantons and $R^2$ couplings in N=4 string theory}, arXiv:hep-th/9610237.
+\bibitem{DDMP} A. Dabholkar, F. Denef, G. W. Moore and B. Pioline, \emph{Precision counting of small black holes}, JHEP \textbf{10}, 096 (2005) [arXiv:hep-th/0507014].
+\bibitem{PT} H. Parra De Freitas and H.-C. Tarazi, \emph{4D $\mathcal N=4$ string islands and S-duality}, arXiv:2611.37764.
+\bibitem{AAF} G. Aldazabal, E. C. Andr\'es, A. Font, E. I. Marieni, K. Narain and I. G. Zadeh, \emph{Asymmetric orbifolds and 4-dimensional $\mathcal N=4$ string islands}, arXiv:2611.25020.
+\bibitem{PV} D. Persson and R. Volpato, \emph{Fricke S-duality in CHL models}, arXiv:1504.07260.
+\bibitem{Witten} E. Witten, \emph{Toroidal compactification without vector structure}, JHEP \textbf{02}, 006 (1998) [arXiv:hep-th/9712028].
+\end{thebibliography}
+\end{document}

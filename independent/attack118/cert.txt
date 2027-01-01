@@ -1,0 +1,6 @@
+degree 7 signs exact (True, True)  min(F^2 - fhat) on light grid 7.864532352050827e-08  vacuum 0.9999899999999999  c_onshell = 0.0042206535888431075
+degree 9 signs exact (True, True)  min(F^2 - fhat) on light grid 8.814112307767741e-08  vacuum 0.99999  c_onshell = 0.002881727991992329
+one-derivative on-shell: c, h*, t, K = (np.float64(0.002042875309597165), np.float64(0.4980000000000001), np.float64(0.49982423847606644), 1.007)
+singlet Regge strength / closed bound (c=.0043), N=3: [7047.21634954 2214.83942414]
+one-loop alpha_s (nf=6) at 1e4,1e9,1e13,1e16: [np.float64(0.073), np.float64(0.0377), np.float64(0.0272), np.float64(0.0225)]
+h*=.498, t=.5: max of weight/F^2 = 1.0 at h = 0.0  second peak 0.47718960148430956  c = 0.002043002102974158

@@ -1,0 +1,18 @@
+alpha'k^2=0.05: alpha's=3.9 R/S=27.68 
+alpha'k^2=0.05: alpha's=7.2 R/S=28.12 local exponent of R 1.025
+alpha'k^2=0.05: alpha's=13.7 R/S=28.47 local exponent of R 1.020
+alpha'k^2=0.05: alpha's=26.3 R/S=28.72 local exponent of R 1.013
+alpha'k^2=0.05: alpha's=51.2 R/S=28.88 local exponent of R 1.008
+alpha'k^2=0.05: alpha's=94.3 R/S=28.96 local exponent of R 1.005
+alpha'k^2=0.25: alpha's=5.3 R/S=2.624 
+alpha'k^2=0.25: alpha's=9.0 R/S=2.468 local exponent of R 0.884
+alpha'k^2=0.25: alpha's=16.0 R/S=2.383 local exponent of R 0.939
+alpha'k^2=0.25: alpha's=29.4 R/S=2.338 local exponent of R 0.969
+alpha'k^2=0.25: alpha's=55.4 R/S=2.315 local exponent of R 0.984
+alpha'k^2=0.25: alpha's=100.0 R/S=2.304 local exponent of R 0.992
+alpha'k^2=1.0: alpha's=9.0 R/S=0.04535 
+alpha'k^2=1.0: alpha's=13.3 R/S=0.04007 local exponent of R 0.683
+alpha'k^2=1.0: alpha's=21.2 R/S=0.03582 local exponent of R 0.760
+alpha'k^2=1.0: alpha's=36.0 R/S=0.03284 local exponent of R 0.836
+alpha'k^2=1.0: alpha's=64.0 R/S=0.03095 local exponent of R 0.897
+alpha'k^2=1.0: alpha's=111.1 R/S=0.02992 local exponent of R 0.939

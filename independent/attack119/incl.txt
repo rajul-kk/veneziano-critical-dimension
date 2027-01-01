@@ -1,0 +1,9 @@
+gauge invariance at level 2: [68.21711383  9.94737226] [68.21711383  9.94737226]
+level 0 against F^2 YM^2 (ratio constant): [0.5 0.5]
+level 0 of F_2, rapidity against cos(theta) integral: 1.002781104442736
+S=6.5: F_2,F_3,F_4 (gluon + any Y) = [5.65537391 1.72916445 0.91375035], share of F_4 from k^2 > S/8: 3.0e-01, min/max |A|^2 2e-13
+S=12.5: F_2,F_3,F_4 (gluon + any Y) = [11.74210166  3.8031188   2.17109978], local exponents [1.117 1.205 1.323] share of F_4 from k^2 > S/8: 7.0e-02, min/max |A|^2 2e-16
+S=18.5: F_2,F_3,F_4 (gluon + any Y) = [18.10496015  6.01646126  3.52323363], local exponents [1.104 1.17  1.235] share of F_4 from k^2 > S/8: 4.0e-03, min/max |A|^2 1e-19
+S=24.5: F_2,F_3,F_4 (gluon + any Y) = [24.65287604  8.31937817  4.94981229], local exponents [1.099 1.154 1.21 ] share of F_4 from k^2 > S/8: 5.7e-04, min/max |A|^2 8e-23
+S=34.5: F_2,F_3,F_4 (gluon + any Y) = [35.87624315 12.29685738  7.43748117], local exponents [1.096 1.142 1.19 ] share of F_4 from k^2 > S/8: 2.8e-06, min/max |A|^2 4e-28
+S=48.5: F_2,F_3,F_4 (gluon + any Y) = [52.06204012 18.09599709 11.07605999], local exponents [1.093 1.134 1.169] share of F_4 from k^2 > S/8: 1.3e-09, min/max |A|^2 1e-35
